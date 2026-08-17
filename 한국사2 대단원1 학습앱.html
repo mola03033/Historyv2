@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국사 2 · Ⅰ 일제 식민 통치와 민족 운동</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Pantone 12-4604 Skylight #CEE5E3 계열 */
+  --sky:#CEE5E3;
+  --sky-1:#EAF5F4;
+  --sky-2:#DCEDEC;
+  --sky-3:#A9CCC9;
+  --sky-4:#7FB0AC;
+  --deep:#1E3A3C;
+  --deep-2:#2F5457;
+  --slate:#63807F;
+  --mute:#8AA3A2;
+  --line:#CBDEDC;
+  --line-2:#B4D2CF;
+  --bg:#F6FBFA;
+  --card:#FFFFFF;
+  --accent:#2E6F6B;
+  --warn:#B5653C;
+  --warn-bg:#FBF0EA;
+  --ok:#2F8168;
+  --ok-bg:#E9F5F0;
+  --err:#C0503F;
+  --err-bg:#FBEDEA;
+  --r:16px;
+  --sh:0 1px 2px rgba(30,58,60,.05), 0 8px 24px rgba(30,58,60,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--deep);
+  font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-weight:300;
+  line-height:1.75;letter-spacing:-.01em;padding-bottom:60px;
+}
+h1,h2,h3{font-family:"Hahmlet",serif;font-weight:800;letter-spacing:-.02em;line-height:1.32;margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+:focus-visible{outline:2px solid var(--sky-4);outline-offset:2px}
+button{font-family:inherit}
+
+/* ═══ 홈 ═══ */
+#home{max-width:880px;margin:0 auto;padding:36px 18px 56px}
+.hero{padding-bottom:24px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.hero .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--sky-4);text-transform:uppercase}
+.hero h1{font-size:clamp(23px,5.6vw,34px);margin:9px 0 7px}
+.hero p{font-size:13px;color:var(--slate);margin:0}
+.overall{display:flex;align-items:center;gap:13px;margin-top:20px}
+.obar{flex:1;height:8px;background:var(--sky-2);border-radius:99px;overflow:hidden;display:flex}
+.obar i{display:block;height:100%;width:0;transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.obar .m{background:var(--accent)}
+.obar .p{background:var(--sky-3)}
+.opct{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--slate);min-width:120px;text-align:right}
+
+.ulist{display:grid;gap:11px}
+.ucard{
+  display:flex;align-items:center;gap:15px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;color:var(--deep);transition:all .2s;box-shadow:var(--sh);
+}
+.ucard:hover{border-color:var(--sky-4);transform:translateY(-2px)}
+.ucard .no{
+  flex:0 0 34px;height:34px;border-radius:12px;background:var(--sky-1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--sky-4);transition:all .2s;
+}
+.ucard.started .no{background:var(--sky);color:var(--deep-2)}
+.ucard.done .no{background:var(--accent);color:#fff}
+.ucard .body{flex:1;min-width:0}
+.ucard .t{font-family:"Hahmlet",serif;font-weight:600;font-size:15.5px;line-height:1.4;display:block}
+.ucard .m{font-size:11px;color:var(--mute);font-family:"IBM Plex Mono",monospace;margin-top:4px;display:block}
+.ucard .ring{flex:0 0 auto;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mute);line-height:1.5}
+.ucard .ring b{display:block;font-size:15px;color:var(--accent);font-weight:600}
+.tip{
+  margin-top:26px;padding:17px 19px;background:var(--sky-1);
+  border:1px solid var(--line);border-radius:var(--r);font-size:12.8px;color:var(--deep-2);line-height:1.85;
+}
+.tip b{color:var(--accent);font-weight:500}
+.tip .h{font-family:"Hahmlet",serif;font-weight:600;font-size:14px;display:block;margin-bottom:7px;color:var(--deep)}
+
+/* ═══ 학습 화면 ═══ */
+#study{display:none}
+header{position:sticky;top:0;z-index:30;background:rgba(246,251,250,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:840px;margin:0 auto;padding:12px 18px 0}
+.back{background:none;border:0;color:var(--mute);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;cursor:pointer;padding:0 0 7px}
+.back:hover{color:var(--accent)}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.13em;color:var(--mute);font-family:"IBM Plex Mono",monospace}
+.eyebrow .pill{background:var(--sky);color:var(--deep-2);padding:3px 9px;border-radius:99px;letter-spacing:.08em}
+header h1{font-size:clamp(18px,4.6vw,26px);margin:7px 0 11px}
+.bar{height:5px;background:var(--sky-2);border-radius:99px;overflow:hidden;margin-bottom:10px;display:flex}
+.bar i{display:block;height:100%;width:0;transition:width .5s cubic-bezier(.2,.7,.3,1)}
+.bar .m{background:var(--accent)}
+.bar .p{background:var(--sky-3)}
+nav{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);
+  font-family:"Hahmlet",serif;font-weight:600;font-size:13.5px;padding:9px 10px 10px;cursor:pointer;white-space:nowrap;
+}
+nav button:hover{color:var(--deep-2)}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
+nav button .badge{display:inline-block;min-width:16px;margin-left:5px;padding:0 4px;background:var(--warn);color:#fff;border-radius:99px;font-family:"IBM Plex Mono",monospace;font-size:10px;line-height:16px;vertical-align:1px}
+main{max-width:840px;margin:0 auto;padding:22px 18px 44px}
+.view{display:none;animation:fade .3s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.lead{font-size:13px;color:var(--slate);margin:0 0 20px;padding:12px 14px;background:var(--sky-1);border-radius:12px;border:1px solid var(--line)}
+.lead b{color:var(--accent);font-weight:500}
+
+/* ═══ 이야기 ═══ */
+.rail{position:relative;padding-left:32px}
+.rail::before{content:"";position:absolute;left:9px;top:10px;bottom:26px;width:2px;background:linear-gradient(180deg,var(--sky-3),var(--sky-2));border-radius:2px}
+.scene{position:relative;margin-bottom:26px}
+.knot{position:absolute;left:-32px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--sky-3);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:9px;color:var(--sky-4);transition:all .3s}
+.scene.read .knot{background:var(--accent);border-color:var(--accent);color:#fff}
+.scene .yr{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--sky-4);letter-spacing:.05em}
+.scene h3{font-size:clamp(17px,4.2vw,20px);margin:3px 0 11px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:19px 20px;font-size:14.5px;line-height:1.95;box-shadow:var(--sh)}
+.story p{margin:0 0 11px}
+.story p:last-child{margin:0}
+.story b{font-weight:500;color:var(--accent)}
+.k{border-bottom:2px solid var(--sky-3);cursor:pointer;font-weight:400;padding-bottom:1px;transition:background .2s}
+.k:hover,.k:active{background:var(--sky-2)}
+.k::after{content:"⌄";font-size:9px;color:var(--sky-4);vertical-align:3px;margin-left:2px}
+.done{margin-top:12px;background:var(--card);border:1px solid var(--line-2);color:var(--slate);border-radius:99px;padding:8px 16px;font-size:12.5px;cursor:pointer;transition:all .2s}
+.done:hover{border-color:var(--sky-4);color:var(--accent)}
+.scene.read .done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+
+/* ═══ 연상 카드 ═══ */
+.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fill,minmax(238px,1fr))}
+.card{perspective:1300px;height:250px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;border:1px solid var(--line);overflow:hidden;box-shadow:var(--sh)}
+.front{background:linear-gradient(165deg,var(--sky-1),var(--sky));justify-content:center}
+.front .tag{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--sky-4);letter-spacing:.1em;margin-bottom:9px}
+.hook{font-family:"Hahmlet",serif;font-weight:800;font-size:25px;color:var(--accent);line-height:1.35;margin-bottom:9px;letter-spacing:.01em}
+.front .why{font-size:12.4px;color:var(--deep-2);line-height:1.65}
+.front .tap{position:absolute;right:15px;bottom:13px;font-size:10px;color:var(--sky-4)}
+.back{background:var(--card);transform:rotateY(180deg)}
+.back .t{font-family:"Hahmlet",serif;font-weight:600;font-size:14px;margin-bottom:9px}
+.back ul{margin:0;padding-left:16px;font-size:12.6px;line-height:1.7;color:var(--deep-2)}
+.back li{margin-bottom:4px}
+.back b{color:var(--accent);font-weight:500}
+.mark{display:flex;gap:7px;margin-top:auto;padding-top:10px;align-items:center}
+.mark button{flex:1;border:1px solid var(--line-2);background:var(--card);color:var(--slate);border-radius:10px;padding:8px 0;font-size:12px;cursor:pointer;transition:all .2s}
+.mark button.ok:hover{border-color:var(--ok);color:var(--ok)}
+.mark button.no:hover{border-color:var(--warn);color:var(--warn)}
+.mstr{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--mute);white-space:nowrap;padding-left:2px}
+.mstr b{color:var(--ok)}
+.dots{display:inline-flex;gap:3px;vertical-align:-1px;margin-left:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--sky-2);display:block}
+.dots i.f{background:var(--ok)}
+
+/* ═══ 공통 문항 박스 ═══ */
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 19px;margin-bottom:13px;box-shadow:var(--sh)}
+.q .num{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--sky-4);letter-spacing:.1em;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.q .body{font-size:14.5px;margin-bottom:14px;line-height:1.85}
+.q .body b{color:var(--accent);font-weight:600}
+.exp{margin-top:13px;padding:12px 14px;background:var(--ok-bg);border-radius:12px;font-size:12.8px;color:var(--deep-2);line-height:1.78;display:none}
+.exp.on{display:block}
+.exp b{color:var(--accent);font-weight:500}
+.exp .trap{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(47,129,104,.18);color:var(--warn);font-size:12px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px 19px;margin-bottom:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--sh)}
+.score .big{font-family:"IBM Plex Mono",monospace;font-size:26px;color:var(--accent);font-weight:600}
+.score .lbl{font-size:12.5px;color:var(--slate);flex:1;min-width:150px}
+
+/* ═══ 확신도 ═══ */
+.conf{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.conf span.l{font-family:"IBM Plex Mono",monospace;letter-spacing:.05em}
+.conf button{border:1px solid var(--line-2);background:var(--card);color:var(--slate);border-radius:99px;padding:5px 14px;font-size:12px;cursor:pointer;transition:all .2s}
+.conf button.on[data-c="sure"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.conf button.on[data-c="maybe"]{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.ox{flex-direction:row}
+.opts.locked{opacity:.45;pointer-events:none}
+.opt{flex:1;text-align:left;background:var(--sky-1);border:1px solid var(--line);color:var(--deep);border-radius:12px;padding:11px 14px;font-size:13.5px;cursor:pointer;transition:all .18s}
+.opts.ox .opt{text-align:center;font-family:"Hahmlet",serif;font-weight:600;font-size:16px}
+.opt:hover{border-color:var(--sky-4);background:var(--sky-2)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:500}
+.opt.wrong{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.opt:disabled{cursor:default}
+
+/* ═══ 직접 입력 ═══ */
+.inbox{display:flex;gap:8px;flex-wrap:wrap}
+.inbox input{
+  flex:1;min-width:180px;background:var(--sky-1);border:1px solid var(--line-2);border-radius:12px;
+  padding:11px 14px;font-family:inherit;font-size:14px;color:var(--deep);
+}
+.inbox input:focus{outline:none;border-color:var(--sky-4);background:var(--card)}
+.inbox input.right{border-color:var(--ok);background:var(--ok-bg)}
+.inbox input.part{border-color:var(--warn);background:var(--warn-bg)}
+.inbox input.wrong{border-color:var(--err);background:var(--err-bg)}
+.inbox button{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-size:13.5px;cursor:pointer;transition:opacity .2s}
+.inbox button:hover{opacity:.87}
+.inbox button.ghost{background:var(--card);color:var(--slate);border:1px solid var(--line-2)}
+.verdict{margin-top:11px;font-size:13px;font-weight:500;display:none}
+.verdict.on{display:block}
+.verdict.v-right{color:var(--ok)}
+.verdict.v-part{color:var(--warn)}
+.verdict.v-wrong{color:var(--err)}
+.verdict .ans{color:var(--deep);font-weight:400;margin-left:5px}
+.hintbtn{background:none;border:0;color:var(--sky-4);font-size:11.5px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.hinttxt{display:none;font-size:12px;color:var(--mute);margin-top:8px}
+.hinttxt.on{display:block}
+
+/* ═══ 함정 고치기 ═══ */
+.fixs{font-size:15px;line-height:2.1;background:var(--sky-1);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-bottom:13px}
+.tok{border-bottom:2px dashed var(--sky-4);cursor:pointer;padding:2px 3px;border-radius:4px;transition:all .18s;font-weight:400}
+.tok:hover{background:var(--sky-2)}
+.tok.picked{background:var(--err-bg);border-bottom-color:var(--err);color:var(--err);font-weight:500}
+.tok.iscorrect{background:var(--ok-bg);border-bottom-color:var(--ok);color:var(--ok);font-weight:500}
+.tok.dead{border-bottom-color:var(--line-2);cursor:default;color:var(--mute)}
+.fixq{font-size:12.5px;color:var(--slate);margin-bottom:10px}
+.step2{display:none;margin-top:12px}
+.step2.on{display:block}
+
+/* ═══ 사료 + 루브릭 ═══ */
+.src{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 21px;margin-bottom:15px;box-shadow:var(--sh)}
+.src h4{font-family:"Hahmlet",serif;font-size:15.5px;margin:0 0 4px}
+.src .from{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--mute);margin-bottom:13px}
+.src .art{font-size:13.4px;line-height:1.9;padding:13px 15px;background:var(--sky-1);border-radius:12px;margin-bottom:14px;color:var(--deep-2)}
+.src .art div{margin-bottom:5px}
+.src .art div:last-child{margin:0}
+.src .ask{font-size:13.5px;font-weight:500;margin-bottom:11px}
+.src textarea{width:100%;min-height:110px;background:var(--sky-1);border:1px solid var(--line-2);border-radius:12px;padding:13px;font-family:inherit;font-size:13.5px;line-height:1.8;color:var(--deep);resize:vertical}
+.src textarea:focus{outline:none;border-color:var(--sky-4);background:var(--card)}
+.rbtn{margin-top:11px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:13px;cursor:pointer}
+.rbtn.ghost{background:var(--card);color:var(--slate);border:1px solid var(--line-2)}
+.rub{display:none;margin-top:14px;padding:15px 16px;background:var(--sky-1);border:1px solid var(--line);border-radius:12px}
+.rub.on{display:block}
+.rub .rt{font-family:"Hahmlet",serif;font-weight:600;font-size:13.5px;margin-bottom:4px}
+.rub .rs{font-size:11.5px;color:var(--mute);margin-bottom:11px}
+.rub label{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.7;padding:7px 0;cursor:pointer;color:var(--deep-2)}
+.rub input[type=checkbox]{margin-top:5px;width:16px;height:16px;accent-color:var(--accent);flex:0 0 auto}
+.rscore{margin-top:11px;padding-top:11px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--accent)}
+.ans{display:none;margin-top:13px;font-size:13px;line-height:1.85;color:var(--deep-2);background:var(--ok-bg);padding:14px 16px;border-radius:12px}
+.ans.on{display:block}
+.ans b{color:var(--accent);font-weight:500}
+
+/* ═══ 백지 복습 ═══ */
+#ta{width:100%;min-height:220px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px;font-family:inherit;font-size:14px;line-height:1.85;color:var(--deep);resize:vertical;box-shadow:var(--sh)}
+#ta:focus{outline:none;border-color:var(--sky-4)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:5px 12px;font-size:12px;transition:all .3s}
+.chip.hit{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.hint{font-size:12.5px;color:var(--slate);margin-top:14px}
+
+/* ═══ 복습 대기 ═══ */
+.rev{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 var(--r) var(--r) 0;padding:16px 18px;margin-bottom:11px;box-shadow:var(--sh)}
+.rev .lab{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--warn);letter-spacing:.1em;margin-bottom:7px}
+.rev .txt{font-size:14px;margin-bottom:7px;line-height:1.75}
+.rev .fix{font-size:12.7px;color:var(--slate);line-height:1.7}
+.empty{text-align:center;padding:56px 20px;color:var(--slate);font-size:13.5px}
+.empty .big{font-family:"Hahmlet",serif;font-size:20px;color:var(--deep);margin-bottom:9px}
+
+
+
+.gr{margin-bottom:30px}
+.gr h2{font-size:15px;margin:0 0 12px;display:flex;align-items:baseline;gap:9px}
+.gr h2 em{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:11px;color:var(--sky-4);letter-spacing:.08em}
+.gr h2 .gp{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);font-weight:400}
+
+/* ═══ 저장 상태 · 백업 ═══ */
+.savebar{position:fixed;right:14px;bottom:14px;z-index:55;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  padding:8px 12px;border-radius:99px;box-shadow:0 6px 20px rgba(30,58,60,.14);display:flex;gap:9px;align-items:center}
+.savebar.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
+.savebar.warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.savebar button{background:none;border:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+#backup{position:fixed;inset:0;z-index:70;background:rgba(30,58,60,.4);display:none;align-items:center;justify-content:center;padding:20px}
+#backup.on{display:flex}
+#backup .win{background:var(--card);border-radius:var(--r);padding:22px;width:min(560px,100%);box-shadow:0 20px 60px rgba(30,58,60,.3)}
+#backup h3{font-size:16px;margin-bottom:6px}
+#backup p{font-size:12.5px;color:var(--slate);margin:0 0 12px;line-height:1.7}
+#backup textarea{width:100%;height:120px;font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--line-2);
+  border-radius:12px;padding:11px;background:var(--sky-1);color:var(--deep);resize:vertical}
+#backup .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#backup .row button{border:0;border-radius:12px;padding:10px 16px;font-size:13px;cursor:pointer;background:var(--accent);color:#fff}
+#backup .row button.ghost{background:var(--card);color:var(--slate);border:1px solid var(--line-2)}
+#bkMsg{font-size:12.5px;color:var(--accent);margin-top:10px;min-height:18px}
+
+/* ═══ 지난 기록 배지 ═══ */
+.past{font-size:12px;padding:7px 11px;border-radius:10px;margin-bottom:11px;line-height:1.6}
+.past b{font-weight:600}
+.past.p-ok{background:var(--ok-bg);color:var(--ok)}
+.past.p-no{background:var(--warn-bg);color:var(--warn)}
+.ago{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--mute);margin-left:5px}
+.again{display:none;margin-top:12px;background:var(--card);border:1px solid var(--line-2);color:var(--slate);
+  border-radius:99px;padding:7px 15px;font-size:12.5px;cursor:pointer}
+.again.on{display:inline-block}
+.again:hover{border-color:var(--sky-4);color:var(--accent)}
+.card.todayed .front{box-shadow:inset 0 0 0 2px var(--ok)}
+.mark{margin-top:auto}
+.back .mstr{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--mute);margin-top:7px;text-align:center}
+.back .mstr b{color:var(--ok)}
+
+/* ═══ 학습 기록 ═══ */
+.rev .mine{font-size:12.5px;color:var(--warn);margin-bottom:6px}
+.rev .mine b{font-weight:600}
+.dayblk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:11px;box-shadow:var(--sh)}
+.dayhd{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.dayhd b{font-family:"Hahmlet",serif;font-size:15px}
+.dayhd span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mute)}
+.dayhd .dstat{margin-left:auto;color:var(--slate)}
+.wrongrow{border-left:3px solid var(--warn);padding:8px 0 8px 12px;margin-bottom:8px;font-size:12.8px;line-height:1.65}
+.wrongrow .wl{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--warn);display:block;letter-spacing:.06em}
+.wrongrow .wq{display:block;color:var(--deep);margin:2px 0}
+.wrongrow .wm{display:block;color:var(--err)}
+.wrongrow .wa{display:block;color:var(--slate)}
+.allok{font-size:12.8px;color:var(--ok)}
+
+/* ═══ 용어 팝 ═══ */
+#pop{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);width:min(560px,calc(100% - 28px));z-index:60;background:var(--card);border:1px solid var(--sky-3);border-radius:var(--r);padding:15px 17px;box-shadow:0 12px 40px rgba(30,58,60,.18);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+#pop.on{transform:translate(-50%,0)}
+#pop .t{font-family:"Hahmlet",serif;font-weight:600;font-size:14.5px;color:var(--accent);margin-bottom:5px}
+#pop .d{font-size:13px;color:var(--deep-2);line-height:1.75}
+#pop .x{position:absolute;top:10px;right:13px;color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+
+@media (max-width:560px){
+  .rail{padding-left:27px}
+  .rail::before{left:8px}
+  .knot{left:-27px;width:17px;height:17px;font-size:8px}
+  .story{padding:16px 17px;font-size:14px}
+  .card{height:262px}
+  .grid{grid-template-columns:1fr}
+  #home{padding:26px 15px 44px}
+  .opct{min-width:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="home">
+  <div class="hero">
+    <div class="eyebrow">한국사 2 · 대단원 Ⅰ</div>
+    <h1>일제 식민 통치와<br>민족 운동</h1>
+    <p>교과서 10 – 68쪽 · 중단원 5개 · 소단원 17개 · 고르는 공부가 아니라 <b>써서 확인하는</b> 공부</p>
+    <div class="overall">
+      <div class="obar"><i class="m" id="obarM"></i><i class="p" id="obarP"></i></div>
+      <span class="opct" id="opct">숙달 0% · 진행 0%</span>
+    </div>
+  </div>
+  <div id="groups"></div>
+  <div class="tip">
+    <span class="h">이번 버전에서 달라진 점</span>
+    ① <b>정확 암기</b> 탭 — 보기 없이 직접 써서 답합니다. 고를 수 있는 것과 쓸 수 있는 것은 다릅니다.<br>
+    ② <b>함정 고치기</b> — 한 군데 틀린 문장에서 틀린 곳을 찾아 바로잡습니다. 내신 오답 선지가 그대로 문제가 됩니다.<br>
+    ③ <b>숙달 판정</b> — ‘외웠어요’ 버튼을 없앴습니다. <b>서로 다른 날 2번</b> 맞혀야 숙달로 인정됩니다.<br>
+    ④ <b>확신도</b> — 답하기 전에 확실/애매를 고릅니다. ‘애매’인데 맞힌 건 찍은 것으로 보고 복습 대기에 남습니다.<br>
+    ⑤ <b>서술형 채점</b> — 사료 답안을 쓴 뒤 채점 항목으로 스스로 점수를 매깁니다.
+  </div>
+</section>
+
+<section id="study">
+  <header>
+    <div class="hwrap">
+      <button class="back" onclick="goHome()">← 목차로</button>
+      <div class="eyebrow"><span class="pill" id="upill"></span><span id="upage"></span></div>
+      <h1 id="utitle"></h1>
+      <div class="bar"><i class="m" id="pbarM"></i><i class="p" id="pbarP"></i></div>
+      <nav id="nav"></nav>
+    </div>
+  </header>
+  <main>
+    <section class="view on" id="v-story">
+      <p class="lead">장면을 순서대로 따라가세요. 밑줄 친 말을 누르면 뜻과 시험 포인트가 나옵니다.</p>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <section class="view" id="v-mnem">
+      <p class="lead">앞면의 연상 고리를 <b>소리 내어 떠올린 뒤</b> 카드를 뒤집으세요. 스스로 ‘외웠다’고 선언하는 대신, <b>서로 다른 날 2번</b> 맞혀야 숙달로 인정됩니다.</p>
+      <div class="grid" id="cards"></div>
+    </section>
+
+    <section class="view" id="v-recall">
+      <div class="score">
+        <span class="big" id="rsc">0 / 0</span>
+        <span class="lbl">보기 없이 직접 씁니다. 띄어쓰기와 가운뎃점은 무시하고 채점합니다.</span>
+      </div>
+      <div id="recall"></div>
+      <h3 style="font-size:16px;margin:30px 0 6px">함정 고치기</h3>
+      <p class="lead">문장에 <b>딱 한 군데</b> 틀린 부분이 있습니다. 밑줄 친 말 중에서 골라 누르고, 바르게 고쳐 쓰세요.</p>
+      <div id="fixes"></div>
+    </section>
+
+    <section class="view" id="v-quiz">
+      <div class="score">
+        <span class="big" id="sc">0 / 0</span>
+        <span class="lbl">답하기 전에 <b>확실/애매</b>를 고르세요. ‘애매’로 맞힌 문항은 숙달로 치지 않습니다.</span>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <section class="view" id="v-src">
+      <p class="lead">먼저 <b>직접 써 본 뒤</b> 채점 항목을 열어 몇 개를 담았는지 세어 보세요. 모범 답안은 그다음입니다.</p>
+      <div id="srcs"></div>
+    </section>
+
+    <section class="view" id="v-blank">
+      <p class="lead">아무것도 보지 않고, 처음 듣는 친구에게 설명하듯 써 보세요. 핵심어가 나오면 아래 칩에 불이 들어옵니다.</p>
+      <textarea id="ta" placeholder="이 단원에서 일제는…"></textarea>
+      <div class="chips" id="chips"></div>
+      <p class="hint" id="bhint"></p>
+    </section>
+
+    <section class="view" id="v-review"><div id="revlist"></div></section>
+  </main>
+</section>
+
+<div class="savebar ok" id="savebar"></div>
+<div id="backup"><div class="win">
+  <h3>학습 기록 백업 · 복원</h3>
+  <p>아래 코드가 지금까지의 기록입니다. 복사해서 메모 앱에 보관해 두면, 기록이 사라졌을 때 여기에 붙여 넣고 ‘복원’을 누르면 그대로 돌아옵니다.</p>
+  <textarea id="bkText" spellcheck="false"></textarea>
+  <div class="row">
+    <button onclick="copyBackup()">복사</button>
+    <button class="ghost" onclick="restoreBackup()">붙여 넣은 코드로 복원</button>
+    <button class="ghost" onclick="closeBackup()">닫기</button>
+  </div>
+  <div id="bkMsg"></div>
+</div></div>
+
+<div id="pop"><span class="x" onclick="closePop()">✕</span><div class="t"></div><div class="d"></div></div>
+
+<script>
+const UNITS = [];
+
+UNITS.push({"group":"Ⅰ-01 제국주의 질서와 일제의 식민 통치 정책","no":1,"title":"제국주의 시대와 일제의 무단 통치","page":10,"id":"I-01-1","scenes":[{"yr":"19세기 후반 – 1910","t":"열강의 시대, 일본이 끼어들다","html":"\n<p>19세기 후반, 제국주의 열강의 아시아·아프리카 식민 통치는 <span class=\"k\" data-t=\"정점(頂點)\" data-d=\"일이나 상황이 가장 높은 수준에 이른 상태.\">정점</span>에 달했습니다. 이들은 식민지를 근대화·문명화한다고 내세웠지만, 실제 목적은 자원과 노동력을 빼앗는 데 있었습니다.</p>\n<p>영국은 인도를 식민지로 삼고 미얀마와 말레이반도로 넓혔고, 프랑스는 베트남·캄보디아·라오스를 묶어 인도차이나 연방을 만들었습니다. 러시아는 베이징 조약을 중재해 준 대가로 연해주를 차지했고, 미국은 에스파냐와의 전쟁에서 이겨 필리핀을, 네덜란드는 인도네시아 대부분을 지배했습니다.</p>\n<p>일본은 <span class=\"k\" data-t=\"메이지 유신\" data-d=\"19세기 후반 일본이 서양식 근대 국가로 전환한 개혁. 이후 일본은 대외 침략으로 방향을 틀어 제국주의 열강에 합류했습니다.\">메이지 유신</span> 이후 뒤늦게 이 대열에 합류했습니다. 1905년 <span class=\"k\" data-t=\"러일 전쟁 승리(1905)\" data-d=\"러시아로부터 사할린 남부와 랴오둥반도 조차지를 넘겨받고, 한국에 대한 지배를 크게 강화했습니다. 연상어 ‘사·랴’로 묶어 외우세요.\">러일 전쟁</span>에서 승리해 사할린 남부와 랴오둥반도 조차지를 넘겨받았고, 한국 지배를 굳혔습니다.</p>\n<p>한국은 자주독립을 지키려 했으나 러일 전쟁 뒤 일본의 보호국을 거쳐 <span class=\"k\" data-t=\"1910년 국권 피탈\" data-d=\"일본의 한국 강제 병합은 제국주의 열강의 묵인 아래 이루어졌습니다. ‘열강의 묵인’이 서술형 단골 표현입니다.\">1910년 식민지로 전락</span>했습니다. 이 병합은 열강이 눈감아 준 결과였습니다.</p>"},{"yr":"1910","t":"총독부, 조선 위에 앉다","html":"\n<p>일제는 식민 통치의 최고 기구로 <span class=\"k\" data-t=\"조선 총독부\" data-d=\"식민 통치의 최고 기구. 일제는 경복궁을 파괴하고 그 자리에 청사를 지었습니다(1916 착공 – 1926 완공, 1995 철거).\">조선 총독부</span>를 설치했습니다. 조선 총독은 육군과 해군 대장 출신 중에서 임명되었고, <span class=\"k\" data-t=\"총독의 권한\" data-d=\"입법 · 사법 · 행정에 더해 군사에 관한 권한까지 행사했습니다. 연상어 ‘입사행군’ — 입사한 군인.\">입법·사법·행정에 더해 군사권까지</span> 한 손에 쥐었습니다. 주요 관리 자리는 대부분 일본인이 차지했습니다.</p>\n<p>일제는 자문 기관으로 <span class=\"k\" data-t=\"중추원\" data-d=\"한국인의 정치 참여를 선전하려고 만든 자문 기관. 그러나 실질적 권한이 없었고, 참여한 한국인도 이완용 · 송병준 등 친일파가 대부분이었습니다.\">중추원</span>을 만들어 한국인도 정치에 참여한다고 선전했습니다. 그러나 실권은 전혀 없었고, 자리에 앉은 한국인도 이완용·송병준 같은 친일파가 대부분이었습니다. 이름만 ‘중추’였을 뿐입니다.</p>\n<p>총독부 청사는 경복궁을 헐고 그 앞을 가로막듯 세워졌습니다. 1916년에 시작해 1926년에 완공되었고, 1995년 ‘역사 바로 세우기’로 철거되었습니다. 지금 충남 천안 독립기념관 뜰에는 그 잔해가 관람객 눈높이보다 낮게 전시되어 있습니다.</p>"},{"yr":"1910 –","t":"군인이 경찰이 되다","html":"\n<p>일제는 군인인 헌병이 경찰 업무를 맡는 <span class=\"k\" data-t=\"헌병 경찰제\" data-d=\"군인(헌병)이 일반 경찰 업무까지 담당한 제도. 일제의 한국 지배가 군사적 성격을 띤 ‘무단 통치’였음을 보여 주는 핵심 증거입니다.\">헌병 경찰제</span>를 실시했습니다. 이 한 가지 사실이 1910년대 지배의 성격을 그대로 말해 줍니다. 지배의 얼굴이 관리가 아니라 군인이었던 것입니다.</p>\n<p>전국에 주재소와 파출소를 두고 독립운동을 탄압했습니다. 그런데 헌병 경찰이 손을 뻗은 곳은 독립운동만이 아니었습니다. 세금을 걷고 위생을 단속하는 일까지 맡아 <span class=\"k\" data-t=\"일상 감시\" data-d=\"납세 강요, 위생 단속 등 한국인의 일상생활 전반을 감시하고 규제했습니다. ‘일상까지 통제했다’가 서술형 포인트입니다.\">한국인의 일상 전반</span>을 감시하고 규제했습니다.</p>\n<p>함경북도 경성에는 경무부와 헌병대 본부라는 두 간판이 한곳에 나란히 걸려 있었습니다. 경찰과 헌병이 사실상 하나의 조직처럼 움직였다는 뜻입니다.</p>"},{"yr":"1910 · 1912","t":"재판 없이 때리다","html":"\n<p>무단 통치는 반인권적 법령이 떠받치고 있었습니다. 일제는 <span class=\"k\" data-t=\"범죄 즉결례(1910)\" data-d=\"헌병 분대장이나 경찰서장이 재판 없이 범죄자를 처벌할 수 있게 한 법령. ‘재판 없이’가 핵심어입니다.\">범죄 즉결례(1910)</span>를 제정해 헌병 분대장이나 경찰서장이 재판 없이 곧바로 처벌할 수 있게 했습니다.</p>\n<p>이어 <span class=\"k\" data-t=\"조선 태형령(1912)\" data-d=\"태(막대)로 볼기를 때리는 형벌. 제13조에서 ‘조선인에 한해 적용한다’고 못 박은 명백한 민족 차별 법령입니다.\">조선 태형령(1912)</span>을 만들어 한국인에게만 태형을 적용했습니다. 조문 마지막 조항에 “조선인에 한해 적용한다”고 적혀 있었습니다. 같은 땅에서 같은 잘못을 해도 매를 맞는 사람은 한국인뿐이었다는 뜻입니다.</p>\n<p>당시 《매일신보》 기사를 보면, 익지 않은 감을 팔다가 태형 15대를 맞은 과일 장수가 있었고, 더위에 웃통을 벗고 일하던 인부 두 사람이 태형 10대씩을 맞았습니다. 탑골 공원에서 사람을 모아 이야기하던 이야기꾼조차 경찰서에 불려가 단속을 받았습니다.</p>"},{"yr":"1910 –","t":"말과 글을 빼앗다","html":"\n<p>일제는 한국인을 ‘새로운 국민’이라 선전했지만, 정작 국민의 권리는 주지 않았습니다. <span class=\"k\" data-t=\"언론 · 출판 · 집회 · 결사의 자유\" data-d=\"1910년대에는 이 네 가지 자유를 아예 허용하지 않았습니다. 1920년대 ‘문화 정치’에서 ‘일부 허용’으로 바뀌는 점과 반드시 구분하세요.\">언론·출판·집회·결사의 자유</span>를 아예 허용하지 않았습니다.</p>\n<p>총독부 기관지인 <span class=\"k\" data-t=\"《매일신보》\" data-d=\"총독부 기관지. 이것만 남기고 한국어 신문은 모두 폐간했습니다. 1920년대에 《동아일보》 · 《조선일보》가 창간되는 것과 대비됩니다.\">《매일신보》</span>만 남기고 한국어 신문은 모두 폐간했으며, 역사서와 잡지 출판도 강하게 규제했습니다.</p>\n<p>사회 활동도 마찬가지였습니다. 애국 계몽 단체와 학회는 물론이고 <span class=\"k\" data-t=\"일진회마저 해산\" data-d=\"친일 단체인 일진회까지 해산시켰습니다. ‘제 편도 해산시켰다’ — 어떤 조직도 남기지 않으려 한 통제의 강도를 보여 주는 시험 단골 소재입니다.\">친일 단체인 일진회마저</span> 해산시켰습니다. 자기편조차 남겨 두지 않은 것입니다.</p>\n<p>거리의 풍경도 달라졌습니다. 총독부 관리뿐 아니라 <span class=\"k\" data-t=\"제복과 칼\" data-d=\"관리와 교사까지 제복을 입고 칼(사벨)을 차게 해 위압적인 분위기를 만들었습니다. 1920년대에 폐지되는 상징적 조치입니다.\">교사까지 제복을 입고 칼을 차게</span> 해 위압적인 분위기를 만들었습니다.</p>"},{"yr":"1911","t":"학교마저 통치의 도구로","html":"\n<p>일제는 식민 통치에 순응하는 한국인을 길러 내려고 <span class=\"k\" data-t=\"제1차 조선 교육령(1911)\" data-d=\"일본어와 일본 역사를 ‘국어’ · ‘국사’로 가르치고, 한국인에게는 주로 초등 교육과 실업 교육을 실시한 법령입니다.\">제1차 조선 교육령(1911)</span>을 공포했습니다. 일본어와 일본 역사를 ‘국어’와 ‘국사’라고 부르며 중심에 두었습니다.</p>\n<p>한국인에게는 주로 초등 교육과 실업 교육만 시키고 <span class=\"k\" data-t=\"고등 교육 차단\" data-d=\"한국인에게 고등 교육의 기회를 거의 주지 않았습니다. 지식인을 길러 내지 않겠다는 의도입니다.\">고등 교육의 기회는 거의 주지 않았습니다</span>. 배움의 사다리를 아래쪽에서 끊어 버린 셈입니다.</p>\n<p>차별은 숫자로도 드러납니다. 일본인이 다닌 소학교는 6년제였지만 한국인이 다닌 <span class=\"k\" data-t=\"보통학교 4년 vs 소학교 6년\" data-d=\"같은 초등 교육인데 한국인은 2년 짧았습니다. 1919년 취학률은 일본인 91.5%, 한국인 3.7%였습니다.\">보통학교는 4년제</span>였고, 1919년 취학률은 일본인 91.5%인 데 비해 한국인은 3.7%에 그쳤습니다.</p>\n<p>민족주의 교육을 하던 사립 학교와 서당도 탄압을 받았습니다. 배울 기회, 배울 내용, 배울 곳이 한꺼번에 막힌 것입니다.</p>"}],"cards":[{"tag":"총독의 권한","hook":"입사행군","why":"입사(入社)한 군인 — 군인 출신 총독이 네 가지를 다 쥐었다","t":"조선 총독이 행사한 권한","li":["<b>입</b>법 · <b>사</b>법 · <b>행</b>정 + <b>군</b>사","육군 · 해군 대장 출신 중에서 임명","주요 관리는 대부분 일본인"]},{"tag":"연도 3종","hook":"즉 · 교 · 태","why":"1910 즉결례 → 1911 교육령 → 1912 태형령. 끝자리가 0-1-2로 나란히","t":"1910년대 3대 법령","li":["191<b>0</b> 범죄 <b>즉</b>결례 — 재판 없이 처벌","191<b>1</b> 제1차 조선 <b>교</b>육령 — 일본어를 ‘국어’로","191<b>2</b> 조선 <b>태</b>형령 — 한국인에게만 태형"]},{"tag":"무단 통치 3종","hook":"칼 · 태 · 헌","why":"칼 찬 선생님이, 태형 틀 옆에서, 헌병과 나란히 서 있는 한 장면","t":"무단 통치를 보여 주는 세 장면","li":["<b>칼</b> — 관리와 교사까지 제복 입고 칼 착용","<b>태</b> — 조선 태형령, 한국인만 볼기","<b>헌</b> — 헌병 경찰제, 군인이 경찰 업무"]},{"tag":"중추원","hook":"중요한 척,<br>추천만","why":"이름은 ‘중추’인데 하는 일은 자문뿐 — 실권 없는 허수아비","t":"중추원의 실체","li":["총독부의 <b>자문</b> 기관 — 실질적 권한 없음","한국인의 정치 참여를 <b>선전</b>하려는 장치","이완용 · 송병준 등 친일파가 대부분"]},{"tag":"러일 전쟁 전리품","hook":"사 · 랴","why":"러시아에서 사할린 남부와 랴오둥을 뜯어냈다","t":"1905년 러일 전쟁 승리로 일본이 얻은 것","li":["<b>사</b>할린 남부","<b>랴</b>오둥반도 조차지","한국에 대한 지배 강화 → 1910년 강제 병합"]},{"tag":"교육 차별","hook":"열에 아홉,<br>백에 셋","why":"1919년 취학률 — 일본인 91.5%, 한국인 3.7%","t":"숫자로 본 교육 차별","li":["취학률 일본인 <b>91.5%</b> vs 한국인 <b>3.7%</b>","소학교(일본인) <b>6년</b> vs 보통학교(한국인) <b>4년</b>","한국인은 초등 · 실업 교육 위주, 고등 교육 차단"]},{"tag":"언론 통제","hook":"매일<br>총독부 말만","why":"《매일신보》= 총독부 기관지. 한국어 신문 중 이것만 남았다","t":"1910년대 언론","li":["언론 · 출판 · 집회 · 결사의 자유 <b>불허</b>","《매일신보》만 남기고 한국어 신문 <b>폐간</b>","역사서 · 잡지 출판도 강하게 규제"]},{"tag":"단체 해산","hook":"제 편도<br>해산시켰다","why":"친일 단체 일진회까지 없앴다 — 통제의 강도를 보여 주는 한 컷","t":"사회 활동 통제","li":["애국 계몽 단체 · 학회 해산","친일 단체 <b>일진회</b>마저 해산","어떤 조직도 남기지 않으려 함"]},{"tag":"차별 조항","hook":"제13조,<br>조선인에 한해","why":"조선 태형령의 마지막 조항이 곧 차별의 증거","t":"조선 태형령(1912)","li":["태(막대)로 볼기를 때려 집행","3개월 이하 징역 · 구류를 태형으로 대체 가능","<b>제13조</b> — 조선인에 한해 적용"]}],"quiz":[{"type":"ox","q":"조선 총독은 입법·사법·행정권은 가졌지만 군사에 관한 권한은 없었다.","a":1,"e":"총독은 입법·사법·행정에 더해 <b>군사권</b>까지 행사했습니다. ‘입사행군’ 네 글자를 떠올리세요.","trap":"권한을 셋으로 줄여 놓는 것이 대표적인 오답 유형입니다."},{"type":"ox","q":"중추원은 한국인이 참여한 기구였으므로 식민 통치에 한국인의 의사가 반영되었다.","a":1,"e":"중추원은 <b>실질적 권한이 없는 자문 기관</b>이었고, 참여한 한국인도 이완용·송병준 등 친일파가 대부분이었습니다.","trap":"‘한국인의 정치 참여’는 일제의 선전 문구일 뿐입니다."},{"type":"choice","q":"조선 태형령(1912)의 성격을 가장 정확히 설명한 것은?","o":["일본인과 한국인 모두에게 똑같이 적용되었다","한국인에게만 적용된 민족 차별 법령이었다","재판을 거쳐야만 집행할 수 있었다","1920년대 문화 정치기에 처음 제정되었다"],"a":1,"e":"제13조에 “조선인에 한해 적용한다”고 명시되어 있습니다. 또 범죄 즉결례에 따라 <b>재판 없이</b> 집행되었습니다.","trap":"‘모두에게 적용’, ‘재판을 거쳐’ 두 표현이 자주 나오는 함정입니다."},{"type":"cloze","q":"군인인 헌병이 경찰 업무를 담당한 <b>( ? )</b>는 일제의 한국 지배가 군사적 성격을 지녔음을 보여 준다.","o":["보통 경찰제","헌병 경찰제","치안 유지법","범죄 즉결례"],"a":1,"e":"<b>헌병 경찰제</b>입니다. 보통 경찰제는 3·1 운동 이후 1920년대 ‘문화 정치’에서 바뀐 형태입니다.","trap":"보통 경찰제로 바뀐 뒤에도 경찰 수는 오히려 늘었습니다."},{"type":"choice","q":"1910년대 헌병 경찰이 담당한 일로 보기 어려운 것은?","o":["독립운동 탄압","납세 강요","위생 단속","한국어 신문 창간 허가"],"a":3,"e":"1910년대에는 《매일신보》만 남기고 한국어 신문을 <b>폐간</b>했습니다. 창간 허가는 1920년대 이야기입니다.","trap":"헌병 경찰이 일상(납세·위생)까지 통제했다는 점은 꼭 서술에 넣으세요."},{"type":"cloze","q":"헌병 분대장이나 경찰서장이 <b>재판 없이</b> 처벌할 수 있게 한 1910년의 법령은?","o":["조선 태형령","범죄 즉결례","제1차 조선 교육령","치안 유지법"],"a":1,"e":"<b>범죄 즉결례(1910)</b>입니다. ‘즉결(卽決)=즉시 결정’이라는 뜻 자체가 재판 생략을 가리킵니다.","trap":"치안 유지법(1925)은 1920년대 문화 정치기 법령입니다."},{"type":"ox","q":"제1차 조선 교육령에 따라 한국인에게도 고등 교육의 기회가 충분히 주어졌다.","a":1,"e":"한국인에게는 주로 <b>초등 교육과 실업 교육</b>을 실시하고 고등 교육 기회는 거의 주지 않았습니다.","trap":"‘실업 교육 중심’이라는 표현이 곧 고등 교육 차단을 뜻합니다."},{"type":"choice","q":"1919년 시점의 취학률로 옳은 것은?","o":["일본인 91.5% · 한국인 3.7%","일본인 3.7% · 한국인 91.5%","일본인 60% · 한국인 30%","둘 다 50% 안팎"],"a":0,"e":"일본인 <b>91.5%</b>, 한국인 <b>3.7%</b>입니다. ‘열에 아홉 대 백에 셋’으로 외우세요.","trap":"숫자를 뒤집어 제시하는 문항이 자주 나옵니다."},{"type":"cloze","q":"일본인이 다닌 소학교는 6년제였으나, 한국인이 다닌 보통학교는 <b>( ? )</b>년제였다.","o":["3","4","5","6"],"a":1,"e":"보통학교는 <b>4년제</b>였습니다. 같은 초등 교육인데 2년이 짧았습니다.","trap":"‘6년 대 4년’ 짝으로 함께 외워야 헷갈리지 않습니다."},{"type":"ox","q":"일제는 친일 단체인 일진회는 그대로 두고 애국 계몽 단체만 해산시켰다.","a":1,"e":"애국 계몽 단체와 학회는 물론 <b>일진회 같은 친일 단체까지</b> 해산시켰습니다.","trap":"‘제 편도 해산’ — 이 한 줄이 통제의 강도를 보여 주는 서술형 소재입니다."},{"type":"choice","q":"일본이 1905년 러일 전쟁 승리로 러시아에게서 넘겨받은 것을 모두 고른 것은?","o":["연해주와 만주","사할린 남부와 랴오둥반도 조차지","필리핀과 괌","타이완과 펑후 제도"],"a":1,"e":"<b>사할린 남부</b>와 <b>랴오둥반도 조차지</b>입니다. ‘사·랴’로 묶으세요.","trap":"연해주는 러시아가 청에게서 얻은 것이고, 필리핀은 미국이 에스파냐에게서 얻었습니다."},{"type":"ox","q":"일본의 한국 강제 병합은 제국주의 열강의 반대 속에 강행되었다.","a":1,"e":"강제 병합은 열강의 <b>묵인</b> 아래 이루어졌습니다. 열강끼리 서로의 식민지를 인정해 준 시대였습니다.","trap":"‘묵인’이라는 단어를 서술형에 그대로 쓰면 좋습니다."}],"sources":[{"h":"조선 태형령","from":"《조선 총독부 관보》, 1912. 3. 18.","art":["제1조 3개월 이하의 징역 또는 구류에 처해야 하는 자는 그 상황에 따라 태형에 처할 수 있다.","제6조 태형은 태로 볼기를 때려 집행한다.","제13조 본령은 조선인에 한해 적용한다."],"ask":"이 법령의 어느 조항이 무단 통치의 성격을 가장 잘 드러내는지, 이유와 함께 설명해 보세요.","ans":"<b>제13조</b>입니다. 적용 대상을 조선인으로 한정했다는 것은 이 형벌이 치안 유지가 아니라 <b>민족 차별</b>을 위한 것임을 보여 줍니다. 여기에 범죄 즉결례(1910)가 결합되어 헌병 분대장·경찰서장이 <b>재판 없이</b> 곧바로 태형을 집행할 수 있었으므로, 사법 절차 자체가 무력화된 폭력적 통치였습니다."},{"h":"제1차 조선 교육령","from":"《조선 총독부 관보》, 1911. 9. 1.","art":["제5조 보통 교육은 보통의 지식 기능을 부여하고 특히 국민다운 성격을 함양하며, 일본어를 보급함을 목적으로 한다.","제6조 실업 교육은 농업·상업·공업 등에 관한 지식과 기능을 가르치는 것을 목적으로 한다."],"ask":"제5조의 ‘국민다운 성격’은 누구의 국민을 뜻할까요? 이 교육령의 목적을 두 가지로 정리해 보세요.","ans":"여기서 ‘국민’은 <b>일본 제국의 신민</b>을 뜻합니다. 목적은 두 가지입니다. 첫째, <b>일본어 보급과 동화</b> — 일본어와 일본 역사를 ‘국어’·‘국사’로 가르쳐 식민 통치에 순응하게 만들려 했습니다. 둘째, <b>낮은 수준의 교육 고착</b> — 보통 교육과 실업 교육만 규정해 한국인이 고등 교육으로 나아갈 길을 사실상 막았습니다. 보통학교 4년제(일본인 소학교 6년제), 1919년 취학률 3.7% 대 91.5%가 그 결과입니다."},{"h":"신문으로 보는 무단 통치","from":"《매일신보》, 1912. 10. 8. / 1913. 7. 26.","art":["과일 장사를 하는 이완우는 익지 않은 감을 팔다가 순사에게 발각되어 태형 15대에 처해졌다.","윤영안과 김사환은 공사장에서 일하다 웃통을 벗은 것이 순사에게 발견되어 태형 10대씩에 처해졌다."],"ask":"두 기사에서 처벌 대상이 된 행동의 공통점은 무엇이며, 이는 무단 통치의 어떤 특징을 보여 주나요?","ans":"둘 다 <b>독립운동과 무관한 일상적인 생계·노동 행위</b>입니다. 감을 팔고 더워서 웃통을 벗은 일까지 처벌 대상이 되었다는 것은, 헌병 경찰의 통제가 정치적 저항을 넘어 <b>한국인의 일상생활 전반</b>에까지 미쳤음을 보여 줍니다. 게다가 이런 처벌이 재판 없이 즉결로 이루어졌다는 점에서 폭력성이 더 두드러집니다."}],"keywords":["조선 총독부","군사","중추원","친일파","헌병 경찰","주재소","범죄 즉결례","조선 태형령","조선인에 한해","매일신보","폐간","일진회","제복","칼","제1차 조선 교육령","일본어","보통학교","4년","91.5","3.7","러일 전쟁","1910","1911","1912"]});
+UNITS.push({"group":"Ⅰ-01 제국주의 질서와 일제의 식민 통치 정책","no":2,"title":"일제의 ‘문화 정치’","page":13,"id":"I-01-2","scenes":[{"yr":"1914 – 1918","t":"세계 대전이 판을 흔들다","html":"\n<p>제국주의 열강의 식민지 쟁탈전에 군비 경쟁과 민족 갈등이 겹치면서 <span class=\"k\" data-t=\"제1차 세계 대전(1914)\" data-d=\"독일 · 오스트리아-헝가리 등 동맹국과 영국 · 프랑스 · 러시아 등 연합국이 맞선 전쟁. 도중에 이탈리아와 미국이 연합국에 가담했습니다.\">제1차 세계 대전</span>이 일어났습니다(1914). 독일·오스트리아-헝가리 등 동맹국과 영국·프랑스·러시아 등 연합국이 맞섰고, 뒤에 이탈리아와 미국이 연합국에 가담했습니다.</p>\n<p><span class=\"k\" data-t=\"영일 동맹\" data-d=\"영국과 맺은 동맹을 근거로 일본도 연합국의 일원으로 참전했습니다. 그 결과 일본은 승전국이 됩니다.\">영일 동맹을 맺은 일본</span>도 연합국으로 참전했고, 전쟁은 1918년 연합국의 승리로 끝났습니다. 일본이 ‘승전국’이 되었다는 사실이 뒤에 중요해집니다.</p>"},{"yr":"1917 – 1919","t":"민족 자결주의, 그러나 절반의 약속","html":"\n<p>전쟁이 끝나자 제국주의를 비판하고 평화를 바라는 목소리가 커졌습니다. 미국 윌슨 대통령은 <span class=\"k\" data-t=\"민족 자결주의\" data-d=\"피지배 민족이 자신의 정치적 미래를 스스로 결정할 수 있어야 한다는 주장. 윌슨의 14개조 평화 원칙에 담겼습니다.\">민족 자결주의</span>를 담은 14개조 평화 원칙을 발표했고, 파리 강화 회의가 이 원칙에 기초해 열렸습니다. 그 결과 베르사유 조약으로 독일은 모든 식민지를 잃고 막대한 배상금을 물게 되었습니다.</p>\n<p>식민지 약소국들은 여기에 기대를 걸었습니다. 그러나 <span class=\"k\" data-t=\"민족 자결주의의 한계\" data-d=\"동유럽 등 일부 지역에만 적용되었고, 승전국의 식민지는 대부분 그대로 유지되었습니다. 한국이 여기에 해당합니다.\">민족 자결주의는 동유럽 등 일부에만 적용</span>되었고, 승전국의 식민지는 그대로 유지되었습니다. 패전국 식민지는 1920년 결성된 국제 연맹이 승전국에 위임 통치를 맡겼는데, <span class=\"k\" data-t=\"일본과 국제 연맹\" data-d=\"승전국 일본은 국제 연맹 상임 이사국이 되었고, 독일의 태평양 식민지를 위임받아 사실상 영토를 넓혔습니다.\">일본은 상임 이사국이 되어 독일의 태평양 식민지까지</span> 넘겨받았습니다.</p>\n<p>한편 1917년 러시아 혁명으로 최초의 사회주의 정부가 들어섰고, 레닌도 민족 자결 원칙을 밝혔습니다. 1919년에는 국제 공산주의 운동 조직인 <span class=\"k\" data-t=\"코민테른(1919)\" data-d=\"‘공산주의 인터내셔널’의 줄임말. 반자본주의 · 반제국주의를 내걸고 식민지 민족 해방 운동을 지원해, 많은 한국인이 사회주의 운동에 참가하는 계기가 되었습니다.\">코민테른</span>이 결성되었고, 1922년에는 소련이 수립되었습니다.</p>"},{"yr":"1919 – ","t":"3·1 운동에 놀란 일제, 얼굴을 바꾸다","html":"\n<p>민족 자결주의에 대한 기대 속에 1919년 <span class=\"k\" data-t=\"3 · 1 운동\" data-d=\"거국적 민족 운동. 이에 놀란 일제가 통치 방식을 바꾸는 직접적 계기가 되었습니다. ‘문화 정치’의 원인을 묻는 문제의 정답은 언제나 3 · 1 운동입니다.\">3·1 운동</span>이 일어났습니다. 놀란 일제는 한국의 문화와 관습을 존중하겠다며 <span class=\"k\" data-t=\"‘문화 정치’\" data-d=\"무단 통치가 한국인의 저항에 부딪히자, 식민 지배를 이어 가기 위해 채택한 새로운 통치 방식입니다. 목적은 지배의 지속이지 개선이 아닙니다.\">‘문화 정치’</span>를 내세웠습니다. 무단 통치로는 더 이상 버틸 수 없다고 판단한 것이지, 통치를 누그러뜨리려던 것이 아니었습니다.</p>\n<p>겉으로 바뀐 것은 많았습니다. <span class=\"k\" data-t=\"문관 총독\" data-d=\"문관도 총독이 될 수 있도록 규정을 바꾸었지만, 식민 통치가 끝날 때까지 문관 총독은 단 한 명도 임명되지 않았습니다.\">문관도 총독이 될 수 있게 규정을 고쳤고</span>, 관리와 교사가 칼을 차던 것을 없앴으며, 헌병 경찰제를 폐지하고 보통 경찰제를 시행했습니다.</p>\n<p>그러나 문관 총독은 끝까지 한 명도 임명되지 않았고, <span class=\"k\" data-t=\"경찰 수 증가\" data-d=\"보통 경찰제로 바뀐 뒤 오히려 경찰의 수는 더 늘었습니다. ‘완화’가 아니라 ‘위장’이었다는 결정적 근거입니다.\">경찰의 수는 오히려 늘었습니다</span>. 게다가 <span class=\"k\" data-t=\"치안 유지법(1925)\" data-d=\"사상과 표현의 자유를 억압하고 민족 운동 · 사회주의 운동 탄압을 강화한 법. 문화 정치기의 대표적 억압 법령입니다.\">치안 유지법(1925)</span>을 만들어 사상과 표현의 자유를 억눌렀습니다.</p>"},{"yr":"1920년대","t":"허용하는 척, 갈라놓기","html":"\n<p>언론·출판·집회·결사의 자유도 ‘일부’ 허용되었습니다. <span class=\"k\" data-t=\"《동아일보》 · 《조선일보》\" data-d=\"1920년대에 창간된 한국어 신문. 그러나 엄격한 검열로 기사가 삭제되고 정간되기도 했습니다. 1910년대에 《매일신보》만 남았던 것과 대비하세요.\">《동아일보》와 《조선일보》</span>가 창간되었지만, 총독부는 이를 엄격히 검열해 비판적이거나 민족의식을 높이는 기사를 삭제했고 심하면 <span class=\"k\" data-t=\"정간(停刊)\" data-d=\"감독관청의 명령으로 신문 · 잡지 발간을 일시 중지시키는 것.\">정간</span>시켰습니다.</p>\n<p>지방 행정 참여도 마찬가지였습니다. 도 평의회, 부·면 협의회의 의원 일부를 선거로 뽑게 했지만 이들 기구는 <span class=\"k\" data-t=\"자문 기구\" data-d=\"의결 권한 없이 자문 역할만 했습니다. 1910년대 중추원과 성격이 같습니다.\">의결 권한 없이 자문 역할만</span> 했고, 선거권은 일정액 이상 세금을 내는 사람에게만 주어져 대부분의 한국인은 참여할 수 없었습니다. 1930년대에 도회·부회·읍회로 개편되어 의결 권한이 일부 주어졌지만 한국인의 참여는 여전히 제한적이었습니다.</p>\n<p>진짜 목적은 따로 있었습니다. 일제는 양반·실업가·교육가·종교인 등 각계에 <span class=\"k\" data-t=\"친일 세력 양성\" data-d=\"자산가를 지방 자문 기구에 끌어들이고 친일 단체를 후원 · 육성했습니다. 문화 정치의 본질은 민족 분열 정책입니다.\">친일 세력을 길러 냈습니다</span>. 민족 운동을 탄압하면서 내부를 갈라놓아 저항을 무력화하려 한 <b>민족 분열 정책</b>이었습니다.</p>"}],"cards":[{"tag":"문화 정치의 계기","hook":"3·1이 바꿨다","why":"통치가 바뀐 원인은 언제나 3·1 운동(1919)","t":"‘문화 정치’ 등장 배경","li":["1919년 <b>3·1 운동</b>이라는 거국적 저항","무단 통치로는 지배 유지 불가 판단","문화 · 관습 존중을 <b>선전</b>하며 방식만 교체"]},{"tag":"기만의 3쌍","hook":"바꿨다 →<br>안 바꿨다","why":"규정만 고치고 실제는 그대로 — 세 쌍으로 외운다","t":"문화 정치의 겉과 속","li":["문관 총독 <b>가능</b> → 끝까지 <b>0명</b>","헌병 경찰 폐지 → 경찰 수는 <b>증가</b>","신문 창간 허용 → <b>검열 · 삭제 · 정간</b>"]},{"tag":"연도","hook":"오(5)에<br>치안","why":"192<b>5</b> 치안 유지법 — ‘문화’ 정치기에 나온 탄압법","t":"치안 유지법(1925)","li":["사상과 표현의 자유 억압","민족 운동 · 사회주의 운동 탄압 강화","문화 정치가 위장임을 보여 주는 증거"]},{"tag":"지방 제도","hook":"뽑아도<br>자문","why":"선거는 있는데 의결권이 없다","t":"1920년대 지방 자문 기구","li":["도 평의회, 부 · 면 협의회 — <b>의결 권한 없음</b>","선거권은 <b>일정액 이상 납세자</b>만","1930년대 도회 · 부회 · 읍회로 개편(참여는 여전히 제한)"]},{"tag":"본질","hook":"나눠서<br>다스린다","why":"친일 세력을 키워 내부를 갈라놓는 민족 분열 정책","t":"문화 정치의 실체","li":["양반 · 실업가 · 교육가 · 종교인 포섭","자산가를 지방 자문 기구에 끌어들임","친일 단체 후원 · 육성"]},{"tag":"국제 정세","hook":"이겼는데<br>더 챙겼다","why":"승전국 일본은 상임 이사국이 되고 식민지까지 늘렸다","t":"제1차 세계 대전과 일본","li":["영일 동맹을 근거로 <b>연합국</b>으로 참전","국제 연맹 <b>상임 이사국</b>","독일의 태평양 식민지 <b>위임 통치</b>"]},{"tag":"민족 자결주의","hook":"패전국만<br>해당","why":"승전국 식민지인 한국에는 적용되지 않았다","t":"민족 자결주의의 한계","li":["윌슨의 14개조 평화 원칙에 포함","동유럽 등 <b>일부 지역</b>에만 적용","승전국 식민지는 그대로 유지"]}],"quiz":[{"type":"cloze","q":"일제가 무단 통치를 접고 이른바 ‘문화 정치’를 내세운 직접적 계기는 <b>( ? )</b>이다.","o":["청산리 대첩","3·1 운동","6·10 만세 운동","광주 학생 항일 운동"],"a":1,"e":"1919년 <b>3·1 운동</b>입니다. 거국적 저항에 놀란 일제가 통치 방식을 바꾼 것입니다.","trap":"6·10 만세 운동(1926), 광주 학생 항일 운동(1929)은 문화 정치기에 일어난 사건입니다."},{"type":"ox","q":"문화 정치기에는 규정이 바뀌어 실제로 문관 출신 총독이 임명되었다.","a":1,"e":"규정은 바꾸었지만 식민 통치가 끝날 때까지 문관 총독은 <b>단 한 명도</b> 임명되지 않았습니다.","trap":"‘규정 변경’과 ‘실제 임명’을 구분해 묻는 것이 단골 문항입니다."},{"type":"ox","q":"헌병 경찰제를 폐지하고 보통 경찰제로 바꾸면서 경찰의 수도 줄었다.","a":1,"e":"제도만 바뀌었을 뿐 경찰 수는 <b>오히려 늘었습니다</b>. 문화 정치가 위장이었다는 대표 근거입니다.","trap":"‘폐지=완화’로 연결하면 틀립니다."},{"type":"choice","q":"1920년대 언론 상황으로 옳은 것은?","o":["《매일신보》만 발행이 허용되었다","《동아일보》·《조선일보》가 창간되었으나 검열을 받았다","검열이 완전히 폐지되었다","한국어 신문이 모두 폐간되었다"],"a":1,"e":"한국어 신문 창간은 허용되었지만 기사 삭제와 <b>정간</b> 등 검열이 계속되었습니다.","trap":"《매일신보》만 남은 것은 1910년대, 동아·조선 폐간은 1940년입니다."},{"type":"cloze","q":"사상과 표현의 자유를 억압하고 민족 운동 탄압을 강화하기 위해 1925년에 제정된 법은 <b>( ? )</b>이다.","o":["조선 태형령","치안 유지법","범죄 즉결례","국가 총동원법"],"a":1,"e":"<b>치안 유지법(1925)</b>입니다. ‘문화’를 표방한 시기에 만들어진 탄압법이라는 점이 핵심입니다.","trap":"태형령(1912)·즉결례(1910)는 무단 통치기, 국가 총동원법(1938)은 전시 동원기입니다."},{"type":"choice","q":"1920년대 도 평의회와 부·면 협의회에 대한 설명으로 옳은 것은?","o":["의결 권한을 가진 자치 기구였다","자문 역할만 했고 선거권도 일정액 이상 납세자에게만 주어졌다","모든 한국인에게 선거권이 있었다","한국인은 전혀 참여할 수 없었다"],"a":1,"e":"의결 권한 없는 <b>자문 기구</b>였고, 선거권은 납세액 기준으로 제한되어 대부분의 한국인은 참여할 수 없었습니다.","trap":"‘선거를 했으니 자치’로 연결하면 함정에 걸립니다."},{"type":"ox","q":"문화 정치의 본질은 친일 세력을 길러 한국인의 저항을 갈라놓으려는 민족 분열 정책이었다.","a":0,"e":"맞습니다. 양반·실업가·교육가·종교인 등을 포섭하고 친일 단체를 후원했습니다.","trap":"서술형에서는 ‘민족 분열 정책’이라는 표현을 그대로 쓰는 것이 좋습니다."},{"type":"choice","q":"제1차 세계 대전 후 일본의 지위로 옳지 않은 것은?","o":["연합국의 일원으로 참전한 승전국이었다","국제 연맹 상임 이사국이 되었다","독일의 태평양 식민지를 위임 통치했다","베르사유 조약으로 식민지를 잃었다"],"a":3,"e":"식민지를 잃고 배상금을 문 것은 <b>독일</b>입니다. 일본은 오히려 지배 영역을 넓혔습니다.","trap":"승전국/패전국을 뒤바꾸는 문항이 자주 나옵니다."}],"sources":[{"h":"윌슨의 14개조 평화 원칙","from":"<우드로 윌슨의 14개조 평화 원칙 선언>, 1918. 1. 8.","art":["제5조 식민지의 주권을 결정할 때는 주민의 이해를 식민 당국의 요구와 동등하게 존중해 열린 자세로 공평하게 조정해야 한다."],"ask":"이 조항이 담고 있는 원칙은 무엇이며, 왜 한국에는 적용되지 않았을까요?","ans":"제5조에는 <b>민족 자결주의</b> 원칙이 담겨 있습니다. 그러나 이 원칙은 <b>동유럽 등 일부 지역</b>에 적용되는 데 그쳤고, 승전국의 식민지는 대부분 그대로 유지되었습니다. 일본은 연합국으로 참전한 <b>승전국</b>이었기 때문에 한국은 적용 대상이 되지 못했습니다. 그럼에도 이 원칙에 대한 기대는 3·1 운동이 일어나는 중요한 배경이 되었습니다."}],"keywords":["3·1 운동","문화 정치","문관 총독","헌병 경찰제 폐지","보통 경찰제","경찰 수","치안 유지법","1925","동아일보","조선일보","검열","정간","도 평의회","부·면 협의회","자문","납세","친일 세력","민족 분열","민족 자결주의","제1차 세계 대전"]});
+UNITS.push({"group":"Ⅰ-01 제국주의 질서와 일제의 식민 통치 정책","no":3,"title":"민족 말살 정책과 전시 동원 체제","page":16,"id":"I-01-3","scenes":[{"yr":"1929 – 1930년대","t":"대공황이 파시즘을 불러오다","html":"\n<p>제1차 세계 대전 뒤 미국 경제는 호황이었지만 과도한 투자와 생산이 소비로 이어지지 않으면서 불황이 닥쳤고, 1929년 뉴욕 증권 거래소의 주가 폭락으로 <span class=\"k\" data-t=\"대공황(1929)\" data-d=\"세계 경제를 혼란에 빠뜨린 대규모 불황. 이후 각국의 대응이 갈리면서 파시즘이 대두합니다.\">대공황</span>이 시작되었습니다.</p>\n<p>미국은 뉴딜 정책으로, 영국·프랑스는 본국과 식민지를 묶는 블록 경제로 위기를 넘겼습니다. 그러나 산업 기반이 약하고 식민지가 적었던 이탈리아·독일·일본에서는 <span class=\"k\" data-t=\"파시즘\" data-d=\"개인의 권리를 부정하고 국가 · 민족 공동체의 이익만 앞세우는 정치 이념. 독일의 나치즘, 일본의 군국주의도 파시즘의 한 갈래입니다.\">파시즘</span>이 대두했습니다. 이들은 내부 결속과 <b>대외 침략</b>으로 위기를 넘으려 했습니다.</p>"},{"yr":"1931 – 1945","t":"일본, 전쟁을 키우다","html":"\n<p>일본은 1931년 <span class=\"k\" data-t=\"만주 사변(1931)\" data-d=\"중국 동북 지역을 점령하고 꼭두각시 국가인 만주국을 세웠습니다. 일본 대외 침략의 출발점입니다.\">만주 사변</span>을 일으켜 중국 동북 지역을 점령하고 꼭두각시 국가 만주국을 세웠습니다. 이어 1937년 <span class=\"k\" data-t=\"중일 전쟁(1937)\" data-d=\"대륙 침략을 본격화한 전쟁. 이 시점부터 한국에 대한 민족 말살 정책과 전시 동원이 강화됩니다. 시기 구분의 기준점입니다.\">중일 전쟁</span>으로 대륙 침략을 본격화했습니다.</p>\n<p>일본은 독일·이탈리아와 <span class=\"k\" data-t=\"방공 협정\" data-d=\"공산주의와의 대결을 내건 협정으로 정식 명칭은 반코민테른 협정. 1936년 일본 · 독일이 맺고 1937년 이탈리아가 참가했습니다.\">방공 협정</span>을 맺어 파시즘 진영을 이루었고, 중국은 미국·소련·영국의 지원으로 반파시즘 진영을 형성하려 했습니다.</p>\n<p>1939년 제2차 세계 대전이 시작되자 일본은 <span class=\"k\" data-t=\"대동아 공영권\" data-d=\"서양 제국주의에 맞서 아시아가 함께 번영해야 한다며 침략을 정당화한 구호입니다.\">대동아 공영권</span> 건설을 내걸고 동남아시아를 침략했고, 미국 등이 경제 압박을 가하자 1941년 하와이 진주만을 기습해 <b>태평양 전쟁</b>을 일으켰습니다. 전쟁은 1945년 연합국의 승리로 끝났습니다.</p>"},{"yr":"1937 – 1945","t":"이름과 말을 빼앗다","html":"\n<p>일제는 한국인의 민족의식을 지우고 전쟁에 동원하기 위해 <span class=\"k\" data-t=\"민족 말살 정책\" data-d=\"한국인을 일왕의 백성(황국 신민)으로 만들어 전쟁에 동원하려는 정책. 목적이 ‘동원’이라는 점이 핵심입니다.\">민족 말살 정책</span>을 폈습니다. <span class=\"k\" data-t=\"내선일체\" data-d=\"내지(일본)와 조선이 하나라는 구호. 차별이 없어진다고 선전했지만 실제 목적은 동화와 동원이었습니다.\">내선일체</span>를 내걸고 차별이 없어진다고 선전하며 한국인을 <b>황국 신민</b>으로 만들려 했습니다.</p>\n<p>1938년 조선 교육령을 개정해 일본인 학교와 한국인 학교를 통합하고 <span class=\"k\" data-t=\"한국어 · 한국사 사실상 폐지(1938)\" data-d=\"과목을 사실상 없애고 학교 · 관공서에서 한국어 사용을 금지했습니다. 1941년에는 초등 교육 기관 명칭을 국민학교로 바꾸었습니다.\">한국어와 한국사 과목을 사실상 폐지</span>했으며, 학교와 관공서에서 한국어 사용을 금지했습니다. 1941년에는 초등 교육 기관 이름을 국민학교로 바꾸었습니다.</p>\n<p>일본에도 없던 <span class=\"k\" data-t=\"황국 신민 서사\" data-d=\"한국인에게만 강제로 외우게 한 맹세문. ‘일본에도 없던 것을 한국인에게 시켰다’는 점이 차별성을 보여 줍니다.\">황국 신민 서사</span>를 강제로 외우게 했고, 매월 1일을 애국일로 정해 <b>신사 참배</b>를 의무화했으며, 아침마다 도쿄 궁성을 향해 절하는 <b>궁성 요배</b>를 시켰습니다. 1940년에는 <span class=\"k\" data-t=\"창씨개명(1940)\" data-d=\"성과 이름을 일본식으로 바꾸도록 강요. 따르지 않으면 식량 배급 제외, 자녀 입학 거부, 취업 불이익 등을 주었습니다.\">창씨개명</span>을 강요하고 따르지 않으면 불이익을 주었습니다.</p>\n<p>탄압 법령도 강화되었습니다. <span class=\"k\" data-t=\"조선 사상범 보호 관찰령(1936)\" data-d=\"형기를 마치고 풀려난 독립운동가를 계속 감시한 법령.\">조선 사상범 보호 관찰령(1936)</span>으로 출소한 독립운동가를 계속 감시했고, <span class=\"k\" data-t=\"조선 사상범 예방 구금령(1941)\" data-d=\"죄를 지을 ‘가능성’만으로 미리 가두게 한 법령. 반인권성의 정점입니다.\">조선 사상범 예방 구금령(1941)</span>으로는 죄를 지을 가능성이 있다는 이유만으로 사람을 미리 가두었습니다. 1940년에는 《동아일보》와 《조선일보》를 폐간했습니다.</p>"},{"yr":"1938 – 1945","t":"사람과 물자를 전쟁터로","html":"\n<p>중일 전쟁 이후 일제는 <span class=\"k\" data-t=\"전시 동원 체제\" data-d=\"전쟁에 필요한 인력 · 물자를 효율적으로 동원하기 위한 체제.\">전시 동원 체제</span>를 구축했습니다. 1938년 <span class=\"k\" data-t=\"국민정신 총동원 조선 연맹\" data-d=\"말단 조직으로 가정을 10호씩 묶은 애국반을 두어 주민을 감시하고 물자를 배급했습니다.\">국민정신 총동원 조선 연맹</span>을 조직하고, 말단에 가정 10호를 묶은 <b>애국반</b>을 두어 주민을 감시하고 물자를 배급했습니다.</p>\n<p>같은 해 <span class=\"k\" data-t=\"국가 총동원법(1938)\" data-d=\"인력과 물자를 전쟁에 동원할 수 있게 한 법. 이후 각종 동원 법령의 근거가 됩니다.\">국가 총동원법</span>을 제정해 한국인을 강제 동원했습니다. 모집·관 알선 방식으로 노동력을 확보했고, <span class=\"k\" data-t=\"국민 징용령(1939)\" data-d=\"대규모 노동력 동원의 근거. 일본 등 국외로만 100만 명 이상이 동원되었습니다.\">국민 징용령(1939)</span>으로 대규모 동원에 나섰습니다. 국외로만 100만 명이 넘게 끌려가 탄광·공사장·공장에서 강제 노동에 시달렸습니다.</p>\n<p>군인 동원도 단계적으로 확대되었습니다. 1938년 <span class=\"k\" data-t=\"육군 특별 지원병제(1938)\" data-d=\"한국인 청년을 ‘지원’ 형식으로 전쟁터에 보낸 제도.\">육군 특별 지원병제</span>, 1943년 전문학교·대학 재학생을 끌어간 <span class=\"k\" data-t=\"학도 지원병제(1943)\" data-d=\"전문학교와 대학에 재학 중인 학생을 강제로 동원했습니다.\">학도 지원병제</span>, 1944년에는 <span class=\"k\" data-t=\"징병제(1944)\" data-d=\"20만 명 이상이 군인 · 군무원으로 동원되어 2만 명 이상이 목숨을 잃었습니다.\">징병제</span>가 실시되어 20만 명 이상이 동원되고 2만 명 이상이 전사했습니다.</p>\n<p>여성도 예외가 아니었습니다. <b>여자 근로 정신대</b> 등의 이름으로 공장에 동원되었고, 많은 여성이 <span class=\"k\" data-t=\"일본군 ‘위안부’\" data-d=\"일본군은 1930년대 초부터 군 위안소를 운영했고, 전쟁이 확대되자 조직적으로 확대했습니다. 동원된 여성들은 중국 · 동남아시아 전선 등에 배치되어 성 노예 생활을 강요받았습니다.\">일본군 ‘위안부’</span>로 끌려가 중국·동남아시아 전선에서 성 노예 생활을 강요받았습니다.</p>"}],"cards":[{"tag":"침략 순서","hook":"만 → 중 → 태","why":"1931 만주 사변 → 1937 중일 전쟁 → 1941 태평양 전쟁","t":"일본의 침략 확대","li":["1931 <b>만</b>주 사변 — 만주국 수립","1937 <b>중</b>일 전쟁 — 대륙 침략 본격화","1941 <b>태</b>평양 전쟁 — 진주만 기습"]},{"tag":"민족 말살 4종","hook":"내 · 황 · 신 · 창","why":"내선일체 · 황국 신민 서사 · 신사 참배 · 창씨개명","t":"민족 말살 정책의 수단","li":["<b>내</b>선일체 — 일본과 조선은 하나라는 구호","<b>황</b>국 신민 서사 — 일본에도 없던 맹세문","<b>신</b>사 참배 · 궁성 요배 — 매월 1일 애국일","<b>창</b>씨개명(1940) — 불응 시 배급 · 입학 · 취업 불이익"]},{"tag":"연도","hook":"38에 둘,<br>41에 둘","why":"1938 교육령 개정+국가 총동원법 / 1941 국민학교+예방 구금령","t":"헷갈리는 연도 묶음","li":["1938 조선 교육령 개정 · <b>국가 총동원법</b> · 지원병제","1939 국민 징용령","1940 <b>창씨개명</b> · 동아 · 조선일보 폐간","1941 국민학교 개칭 · <b>예방 구금령</b>"]},{"tag":"동원 3단계","hook":"지 → 학 → 징","why":"1938 지원병 → 1943 학도 지원병 → 1944 징병","t":"군인 동원의 확대","li":["1938 육군 특별 <b>지</b>원병제","1943 <b>학</b>도 지원병제 — 전문학교 · 대학생","1944 <b>징</b>병제 — 20만 명 이상, 2만 명 이상 전사"]},{"tag":"감시 조직","hook":"열 집이<br>한 반","why":"가정 10호를 묶은 애국반이 감시와 배급의 말단","t":"국민정신 총동원 조선 연맹(1938)","li":["말단 조직 <b>애국반</b> — 가정 10호 단위","주민 감시와 물자 배급 담당","전시 동원 체제의 생활 단위"]},{"tag":"사상 탄압","hook":"나와도 감시,<br>안 해도 구금","why":"1936 보호 관찰령(출소 후 감시) / 1941 예방 구금령(미리 가둠)","t":"사상 통제 법령","li":["조선 사상범 <b>보호 관찰령</b>(1936)","조선 사상범 <b>예방 구금령</b>(1941)","죄를 지을 ‘가능성’만으로 구금"]}],"quiz":[{"type":"choice","q":"일제가 민족 말살 정책을 본격화한 직접적 배경은?","o":["3·1 운동","대공황과 침략 전쟁의 확대","제1차 세계 대전","갑오개혁"],"a":1,"e":"대공황 이후 파시즘이 대두하고 <b>중일 전쟁(1937)</b> 등 침략 전쟁이 확대되면서, 한국인을 전쟁에 동원하려고 민족의식을 지우려 한 것입니다.","trap":"3·1 운동은 ‘문화 정치’의 계기입니다. 시기를 섞지 마세요."},{"type":"cloze","q":"가정을 10호씩 묶어 주민을 감시하고 물자를 배급한 말단 조직은 <b>( ? )</b>이다.","o":["애국반","중추원","보안회","자혜의원"],"a":0,"e":"<b>애국반</b>입니다. 1938년 조직된 국민정신 총동원 조선 연맹의 말단 조직이었습니다.","trap":"‘10호’라는 숫자를 함께 기억하세요."},{"type":"ox","q":"황국 신민 서사는 일본 본토에서도 똑같이 시행되던 것을 한국에 들여온 것이다.","a":1,"e":"황국 신민 서사는 <b>일본에도 없던 것</b>을 한국인에게만 강제로 외우게 한 것입니다.","trap":"‘내선일체’ 구호와 실제 차별이 어긋난다는 점을 보여 주는 소재입니다."},{"type":"choice","q":"창씨개명을 따르지 않은 한국인이 받은 불이익으로 옳지 않은 것은?","o":["식량 배급 제외","자녀의 학교 입학 거부","취업 불이익","태형 집행"],"a":3,"e":"태형(조선 태형령)은 <b>1910년대 무단 통치기</b>의 형벌입니다. 창씨개명 불응에는 배급·입학·취업 불이익을 주었습니다.","trap":"시기가 다른 정책을 섞어 놓는 것이 대표적 함정입니다."},{"type":"cloze","q":"전문학교와 대학에 재학 중인 학생을 강제로 동원한 제도는 <b>( ? )</b>(1943)이다.","o":["육군 특별 지원병제","학도 지원병제","징병제","국민 징용령"],"a":1,"e":"<b>학도 지원병제(1943)</b>입니다. 1938 지원병제 → 1943 학도 지원병제 → 1944 징병제 순서로 확대되었습니다.","trap":"‘지→학→징’ 순서를 뒤바꾸는 문항이 자주 나옵니다."},{"type":"ox","q":"국민 징용령(1939)에 따라 동원된 한국인은 국내에만 배치되었다.","a":1,"e":"일본을 비롯한 <b>국외로만 100만 명 이상</b>이 동원되어 탄광·공사장·공장 등에서 강제 노동에 시달렸습니다.","trap":"하시마섬(군함도) 사례가 대표적입니다."},{"type":"choice","q":"1941년에 있었던 일로 옳은 것은?","o":["국가 총동원법 제정","창씨개명 강요 시작","조선 사상범 예방 구금령 제정","만주 사변 발발"],"a":2,"e":"<b>조선 사상범 예방 구금령(1941)</b>입니다. 같은 해 초등 교육 기관이 국민학교로 개칭되고 태평양 전쟁이 일어났습니다.","trap":"국가 총동원법 1938, 창씨개명 1940, 만주 사변 1931."},{"type":"ox","q":"일본군 ‘위안부’ 문제는 중일 전쟁 이후 처음 시작되었다.","a":1,"e":"일본군은 <b>1930년대 초반부터</b> 군 위안소를 운영했고, 전쟁이 확대되면서 더욱 조직적으로 확대했습니다.","trap":"‘확대’와 ‘시작’을 구분하는 문항입니다."}],"sources":[{"h":"황국 신민 서사(아동용)","from":"조선 총독부, 《시정 삼십년사》","art":["1. 우리들은 대일본 제국의 신민입니다.","2. 우리들은 마음을 합해 천황 폐하에게 충의를 다합니다.","3. 우리들은 인고 단련해 훌륭하고 강한 국민이 되겠습니다."],"ask":"이 맹세문을 아이들에게 외우게 한 목적을 두 가지로 설명해 보세요.","ans":"첫째, <b>민족의식 말살과 동화</b>입니다. 스스로를 ‘대일본 제국의 신민’으로 부르게 해 한국인이라는 정체성을 지우려 했습니다. 둘째, <b>전쟁 동원의 준비</b>입니다. 제3조의 ‘인고 단련’과 ‘강한 국민’은 침략 전쟁에 견딜 인력을 길러 내겠다는 뜻입니다. 특히 이 서사는 일본 본토에는 없던 것으로, ‘내선일체’라는 구호와 달리 실제로는 차별적 강요였다는 점이 중요합니다."}],"keywords":["대공황","파시즘","만주 사변","1931","중일 전쟁","1937","태평양 전쟁","1941","민족 말살","내선일체","황국 신민","황국 신민 서사","신사 참배","궁성 요배","창씨개명","1940","국민학교","예방 구금령","국가 총동원법","1938","국민 징용령","애국반","학도 지원병","징병제","1944","여자 근로 정신대","일본군 ‘위안부’"]});
+UNITS.push({"group":"Ⅰ-02 일제의 수탈 정책과 한국인의 삶","no":1,"title":"식민지 경제 체제의 구축","page":20,"id":"I-02-1","scenes":[{"yr":"1910 – 1918","t":"땅부터 조사한 이유","html":"\n<p>일제는 1910년부터 1918년까지 <span class=\"k\" data-t=\"토지 조사 사업(1910~1918)\" data-d=\"목적은 두 가지 — ① 지세를 안정적으로 확보해 식민 통치의 경제적 기반 마련 ② 일본인의 토지 소유를 쉽게 하기 위함.\">토지 조사 사업</span>을 실시했습니다. 목적은 두 가지였습니다. 지세를 안정적으로 걷어 식민 통치의 재정 기반을 만들고, 일본인이 한국 땅을 쉽게 사들일 수 있게 하는 것이었습니다.</p>\n<p>방식이 문제였습니다. 토지 소유권만 확정하고, <span class=\"k\" data-t=\"경작 관행 불인정\" data-d=\"농민이 여러 세대에 걸쳐 토지를 경작해 온 관행상의 권리를 인정하지 않았습니다. 이 때문에 많은 농민이 권리를 잃었습니다.\">농민이 대대로 땅을 부쳐 먹던 관행상의 권리는 인정하지 않았습니다</span>. 조선 총독부는 많은 토지를 <span class=\"k\" data-t=\"국유지 편입\" data-d=\"명목상 왕실 · 관청 소유였지만 실제로는 농민이 여러 세대에 걸쳐 경작하던 땅이 대거 국유지로 편입되었고, 그 과정에서 소유권 분쟁이 일어났습니다.\">국유지로 편입</span>했고, 그 과정에서 수많은 분쟁이 일어났습니다.</p>\n<p>이렇게 늘어난 국유지는 <span class=\"k\" data-t=\"동양 척식 주식회사\" data-d=\"총독부가 국유지를 넘긴 대표적 기관. 일본인 지주에게도 팔아넘겼습니다.\">동양 척식 주식회사</span>나 일본인 지주에게 팔려 나갔습니다. 세금을 매길 토지 면적이 늘면서 총독부의 <b>지세 수입</b>도 크게 늘었습니다. 1915년 약 977만 원이던 지세 수입은 1922년 약 1,483만 원까지 올라갑니다.</p>"},{"yr":"1910","t":"회사를 세우려면 총독의 허가를","html":"\n<p>일제는 1910년 <span class=\"k\" data-t=\"회사령(1910)\" data-d=\"회사 설립에 조선 총독의 허가를 받도록 한 법령(허가제). 목적은 한국인의 기업 활동 제한과 일본 기업의 선별적 진출 지원입니다.\">회사령</span>을 공포했습니다. 회사를 세우려면 조선 총독의 <b>허가</b>를 받아야 했고, 허가 조건을 어기면 총독이 회사를 해산·폐쇄할 수 있었습니다.</p>\n<p>목적은 분명했습니다. 한국인의 기업 활동을 묶어 두고, 일본 기업의 진출은 <b>선별적으로</b> 지원하는 것이었습니다. 실제로 1911년 17.0%였던 한국인 공업 회사 납입 자본액 비중은 1917년 12.7%로 떨어졌고, 일본인 비중은 32.0%에서 83.2%로 뛰었습니다.</p>\n<p>금융도 장악했습니다. 1909년 통감부가 세운 한국은행을 <span class=\"k\" data-t=\"조선은행\" data-d=\"조선은행권이라는 화폐를 발행한 중앙은행 격 기관. 본점 건물은 광복 후 한국은행 본점으로 쓰였고 지금은 화폐박물관입니다.\">조선은행</span>으로 바꿔 조선은행권을 발행했고, <span class=\"k\" data-t=\"조선 식산 은행\" data-d=\"식민지 산업 개발에 필요한 자금을 조달한 은행.\">조선 식산 은행</span>은 식민지 산업 개발 자금을 댔습니다.</p>"},{"yr":"1899 – 1914","t":"철도는 항구로 이어졌다","html":"\n<p>경부선(1905)과 경의선(1906)에 이어 1914년 <span class=\"k\" data-t=\"경원선 · 호남선(1914)\" data-d=\"두 노선이 1914년 완공되면서 서울을 중심으로 X 자형 간선 철도망이 완성되었습니다.\">경원선과 호남선</span>이 완공되면서 서울을 중심으로 <b>X 자형 간선 철도망</b>이 갖춰졌습니다. 도시를 잇는 도로도 새로 놓였고 부산·인천·목포 등 주요 항구의 항만 시설도 확충되었습니다.</p>\n<p>이 철도와 도로는 하나같이 <span class=\"k\" data-t=\"일본으로 향하는 항구\" data-d=\"철도 · 도로가 항구로 이어지면서 한국의 물자를 실어 내는 수탈의 통로가 되었습니다. ‘근대 시설 = 발전’으로 읽으면 안 되는 이유입니다.\">일본으로 향하는 항구</span>로 이어졌습니다. 사람과 물자의 이동이 빨라졌지만, 그 물자는 한국의 자원이었습니다. 남북으로 길게 뻗은 간선 철도망은 만주까지 닿아 <b>대륙 침략의 발판</b>이 되기도 했습니다.</p>"}],"cards":[{"tag":"토지 조사 사업","hook":"신고 안 하면<br>남의 땅","why":"기한 내 신고주의 + 경작 관행 불인정 = 농민의 권리 상실","t":"토지 조사 사업(1910~1918)","li":["목적 ① <b>지세</b> 안정 확보 ② 일본인 토지 소유 용이","소유권만 확정, <b>경작 관행</b>은 불인정","국유지 편입 → <b>동양 척식 주식회사</b> · 일본인 지주에게 매각"]},{"tag":"회사령","hook":"허 → 신","why":"1910 허가제 → 1920 신고제로 폐지. 화살표 하나로 정리","t":"회사령의 시작과 끝","li":["1910 <b>허가제</b> — 총독 허가 없이 회사 설립 불가","목적: 한국인 기업 제한 + 일본 기업 선별 지원","1920 <b>폐지</b> → 신고제, 일본 자본 본격 침투"]},{"tag":"금융 장악","hook":"조선 · 식산","why":"조선은행(화폐 발행) + 조선 식산 은행(개발 자금) 두 축","t":"식민지 금융 기관","li":["한국은행(1909, 통감부) → <b>조선은행</b>으로 개편","<b>조선은행권</b> 화폐 발행","<b>조선 식산 은행</b> — 식민지 산업 개발 자금 조달"]},{"tag":"철도","hook":"엑스(X)자","why":"경부 · 경의 · 경원 · 호남 네 노선이 서울에서 X로 교차","t":"간선 철도망","li":["경인(1899) · 경부(1905) · 경의(1906)","<b>경원선 · 호남선 1914 완공</b> → X 자형 완성","항구로 연결 = 수탈 통로, 만주 연결 = 침략 발판"]},{"tag":"수치","hook":"17 → 12.7","why":"한국인 공업 자본 비중은 줄고(17.0→12.7%), 일본인은 폭증(32→83.2%)","t":"회사령의 결과","li":["1911년 한국인 17.0% / 일본인 32.0%","1917년 한국인 <b>12.7%</b> / 일본인 <b>83.2%</b>","민족 자본 성장이 억눌린 증거"]}],"quiz":[{"type":"choice","q":"토지 조사 사업의 목적으로 옳은 것을 모두 고른 것은?","o":["지세의 안정적 확보와 일본인의 토지 소유 편의","농민의 경작권 보호","소작료 인하","자작농 육성"],"a":0,"e":"목적은 <b>지세 확보</b>와 <b>일본인의 토지 소유 용이</b>였습니다. 농민 보호와는 정반대입니다.","trap":"‘근대적 소유권 확립’이라는 표현에 속아 농민에게 유리했다고 보면 안 됩니다."},{"type":"ox","q":"토지 조사 사업에서는 농민이 대대로 땅을 경작해 온 관행상의 권리도 인정되었다.","a":1,"e":"소유권만 확정하고 <b>경작 관행은 인정하지 않았습니다</b>. 이 때문에 많은 농민이 권리를 잃었습니다.","trap":"이 한 줄이 사업의 수탈성을 보여 주는 핵심입니다."},{"type":"cloze","q":"총독부가 국유지로 편입한 토지를 넘겨받아 관리·매각한 대표적 기관은 <b>( ? )</b>이다.","o":["조선 식산 은행","동양 척식 주식회사","조선은행","임시 토지 조사국"],"a":1,"e":"<b>동양 척식 주식회사</b>입니다. 일본인 지주에게도 팔아넘겼습니다.","trap":"조선 식산 은행은 산업 개발 자금, 조선은행은 화폐 발행 기관입니다."},{"type":"choice","q":"회사령(1910)에 대한 설명으로 옳은 것은?","o":["회사 설립을 신고제로 바꾸었다","회사 설립에 조선 총독의 허가를 받도록 했다","한국인 기업을 적극 지원했다","1930년대에 처음 제정되었다"],"a":1,"e":"<b>허가제</b>입니다. 한국인의 기업 활동을 제한하려는 목적이었고, 1920년에 폐지되어 신고제로 바뀝니다.","trap":"‘허가제 → 신고제’ 방향을 뒤집는 문항이 자주 나옵니다."},{"type":"cloze","q":"1914년에 경원선과 <b>( ? )</b>이 완공되면서 서울을 중심으로 X 자형 간선 철도망이 갖추어졌다.","o":["경부선","경의선","호남선","함경선"],"a":2,"e":"<b>호남선</b>입니다. 경부(1905)·경의(1906)에 이어 경원·호남이 1914년에 완공되었습니다.","trap":"함경선은 1928년 완공입니다."},{"type":"ox","q":"일제가 건설한 철도와 항만은 한국의 물자를 실어 내고 대륙으로 진출하는 수단으로 이용되었다.","a":0,"e":"맞습니다. 철도는 일본으로 향하는 항구로 이어졌고, 남북으로 뻗은 간선망은 만주까지 닿았습니다.","trap":"‘근대 시설이 들어섰으니 발전’이라는 서술은 감점 요인입니다."}],"sources":[{"h":"토지 조사령 · 회사령","from":"《조선 총독부 관보》, 1912. 8. 13. / 1910. 12. 30.","art":["[토지 조사령] 제4조 토지의 소유자는 조선 총독이 정하는 기간 내에 그 주소, 성명 및 소유지의 소재·지목·지적 등을 임시 토지 조사 국장에게 신고해야 한다.","[회사령] 제1조 회사의 설립은 조선 총독의 허가를 받아야 한다.","[회사령] 제5조 회사가 허가한 조건을 위반하거나 공공질서와 선량한 풍속에 반한 행위를 하는 때에 조선 총독은 회사의 해산을 명할 수 있다."],"ask":"두 법령이 한국인에게 각각 어떤 결과를 가져왔는지 정리해 보세요.","ans":"<b>토지 조사령 제4조</b>는 정해진 기간 안에 직접 신고해야 소유권을 인정하는 <b>기한부 신고주의</b>입니다. 절차를 몰랐거나 신고하지 못한 토지, 그리고 관행상 경작하던 땅이 국유지로 편입되어 농민은 권리를 잃고 소작농으로 떨어졌습니다. 총독부의 지세 수입은 늘었습니다.<br><br><b>회사령 제1·5조</b>는 회사 설립을 <b>허가제</b>로 묶고 위반 시 해산까지 명할 수 있게 했습니다. 그 결과 한국인의 기업 활동은 억제되었고, 공업 회사 납입 자본액에서 한국인 비중은 1911년 17.0%에서 1917년 12.7%로 줄어든 반면 일본인 비중은 32.0%에서 83.2%로 급증했습니다."}],"keywords":["토지 조사 사업","1910","1918","지세","경작 관행","국유지","동양 척식 주식회사","회사령","허가","조선은행","조선 식산 은행","경원선","호남선","1914","간선 철도망","항만","수탈"]});
+UNITS.push({"group":"Ⅰ-02 일제의 수탈 정책과 한국인의 삶","no":2,"title":"수탈과 개발의 식민지 경제","page":23,"id":"I-02-2","scenes":[{"yr":"1920 – 1934","t":"조선의 쌀이 일본으로 건너가다","html":"\n<p>제1차 세계 대전 뒤 일본에서 도시화와 산업화가 빠르게 진행되면서 쌀 수요가 생산을 앞질렀습니다. 쌀값이 폭등해 <b>쌀 소동</b>까지 일어나자, 일제는 자기 나라의 식량 문제를 한국에서 해결하려 했습니다. 이것이 <span class=\"k\" data-t=\"산미 증식 계획(1920~1934)\" data-d=\"한국의 쌀 생산을 늘려 일본으로 가져가려는 정책. 배경은 일본의 쌀 부족과 쌀 소동입니다.\">산미 증식 계획</span>입니다.</p>\n<p>총독부는 일본 벼 품종 보급, <span class=\"k\" data-t=\"수리 조합\" data-d=\"수리 시설을 만들고 관리하는 조합. 그 비용(수리 조합비)이 농민에게 전가되었습니다.\">수리 조합</span> 설치와 수리 시설 확충, 화학 비료 사용, 밭을 논으로 바꾸는 사업을 추진했습니다.</p>\n<p>결과는 어긋났습니다. <span class=\"k\" data-t=\"증산 실패, 반출은 계획대로\" data-d=\"쌀 생산량은 계획만큼 늘지 않았는데 일본으로의 반출은 예정대로 진행되었습니다. 이 어긋남이 곧 수탈입니다.\">쌀 생산량은 계획만큼 늘지 않았는데 일본으로의 반출은 예정대로</span> 이루어졌습니다. 한국인 1인당 쌀 소비량은 줄어 만주에서 들여온 잡곡으로 끼니를 때웠고, 농민은 수리 조합비와 비룟값까지 떠안았으며 지주들은 소작료를 올렸습니다.</p>"},{"yr":"1920 – 1930년대","t":"회사령이 풀리고 자본이 들어오다","html":"\n<p>제1차 세계 대전으로 일본 경제가 성장하고 자본이 쌓이자, 총독부는 정책을 바꿔 <span class=\"k\" data-t=\"회사령 폐지(1920)\" data-d=\"회사 설립을 허가제에서 신고제로 바꾸었습니다. 목적은 한국인을 위한 것이 아니라 일본 자본의 한국 진출을 돕기 위한 것입니다.\">1920년 회사령을 폐지</span>하고 회사 설립을 허가제에서 신고제로 바꾸었습니다. 일본 자본이 본격적으로 들어오는 문이 열린 것입니다.</p>\n<p>1929년 대공황이 일본 경제를 덮치자 일제는 1931년 만주 사변을 일으키고, 한국을 농업 지대 만주와 공업 지대 일본을 잇는 <b>중간 지대</b>로 설정해 <span class=\"k\" data-t=\"식민지 공업화\" data-d=\"일본 본국에 종속된 형태의 공업화. 일본 독점 자본이 총독부 지원을 받아 대거 진출했습니다.\">식민지 공업화</span>를 추진했습니다.</p>\n<p>지하자원과 수력이 풍부한 <b>북부 지방</b>이 중심이 되었습니다. 노구치 재벌이 부전강 수력 발전소를 짓고 함경남도 흥남에 세운 <span class=\"k\" data-t=\"조선 질소 비료 공장(1927)\" data-d=\"일본 노구치 재벌이 흥남에 세운 대규모 공장. 작은 어촌이던 흥남은 신흥 공업 도시가 되었고, 사장이 읍장까지 맡아 자본과 권력의 유착을 보여 주었습니다.\">조선 질소 비료 공장</span>이 대표적입니다. 한국인 자본도 성장했지만 섬유·고무신 같은 <b>소비재</b>나 소규모 가내 공업에 치우쳤습니다.</p>\n<p>일제는 공업 원료 확보를 위해 <span class=\"k\" data-t=\"남면북양 정책\" data-d=\"한반도 남부에서는 면화를 재배하고 북부에서는 양을 사육하게 한 정책. 방직 공장에 원료를 대기 위한 것입니다.\">남면북양 정책</span>도 폈습니다. 남부에서는 면화를, 북부에서는 양을 기르게 한 것입니다.</p>"},{"yr":"1932 – 1934","t":"가난을 농민 탓으로 돌리다","html":"\n<p>1930년대 대공황으로 농민 생활이 더 어려워지고 <span class=\"k\" data-t=\"소작 쟁의\" data-d=\"소작 농민이 소작 조건 개선을 위해 벌인 투쟁. 1930년대에 격화되었습니다.\">소작 쟁의</span>가 격화되자, 일제는 1932년부터 <span class=\"k\" data-t=\"농촌 진흥 운동(1932~)\" data-d=\"근검절약하면 농가 경제가 나아지고 자작농이 될 수 있다고 선전한 관제 운동. 수탈 구조는 그대로 둔 채 가난을 개인 탓으로 돌렸습니다.\">농촌 진흥 운동</span>을 폈습니다. 근검절약하면 자작농이 될 수 있다고 선전했지만, 식민지 수탈 구조는 그대로 둔 채 가난을 <b>게으름과 무지 탓</b>으로 돌린 정책이라 효과가 없었습니다.</p>\n<p>1934년에는 <span class=\"k\" data-t=\"조선 농지령(1934)\" data-d=\"소작 기간을 3년 이상으로 정하도록 의무화하고 지주가 함부로 소작권을 박탈하지 못하게 한 법령. 그러나 고율 소작료와 지세 전가 문제는 다루지 않았습니다.\">조선 농지령</span>을 제정해 소작 기간을 3년 이상으로 정하게 하고 지주가 함부로 소작권을 빼앗지 못하도록 했습니다. 그러나 <b>고율의 소작료</b>나 지세를 소작농에게 떠넘기는 문제는 손대지 않아 한계가 뚜렷했습니다.</p>\n<p>공업화의 그늘도 깊었습니다. 노동자 수는 늘었지만 한국인은 임금과 노동 환경에서 차별받았고, 이익은 일본 자본에 몰렸으며 한국 경제의 일본 종속은 더 심해졌습니다.</p>"},{"yr":"1910년대 – 1945","t":"국경을 넘은 사람들","html":"\n<p>일제의 수탈을 피해 많은 한국인이 국외로 떠났습니다. 일본으로 간 사람들은 대부분 생활고 때문이었고, 토목 공사장과 광산에서 저임금 노동자로 일하며 차별과 멸시를 받았습니다. 1923년 <span class=\"k\" data-t=\"간토 대지진(1923)\" data-d=\"한국인이 방화 · 살인을 저지른다는 허위 사실이 퍼지면서, 일본 군인과 경찰이 방관하는 가운데 한국인 학살이 벌어졌습니다.\">간토 대지진</span> 때는 한국인이 방화와 살인을 저지른다는 허위 사실이 퍼져 <b>학살</b>이 벌어졌습니다.</p>\n<p>연해주에는 19세기 중반부터 함경도 농민들이 이주해 ‘카레이스키’라 불렸고, 1910년경 8만~10만 명에 이르러 독립운동의 주요 근거지가 되었습니다. 그러나 1937년 소련 정부는 한국인이 일본의 첩자가 될 것을 우려해 <span class=\"k\" data-t=\"중앙아시아 강제 이주(1937)\" data-d=\"약 17만 명이 강제 이주되었고, 이주 과정에서 추위와 굶주림으로 11,000여 명이 사망했습니다.\">약 17만 명을 중앙아시아로 강제 이주</span>시켰습니다. 이 과정에서 11,000여 명이 목숨을 잃었습니다.</p>"}],"cards":[{"tag":"산미 증식 계획","hook":"덜 늘고,<br>다 가져갔다","why":"생산은 계획만큼 안 늘었는데 반출은 예정대로 — 이 어긋남이 수탈","t":"산미 증식 계획(1920~1934)","li":["배경: 일본의 쌀 부족과 <b>쌀 소동</b>","수단: 일본 벼 품종 · <b>수리 조합</b> · 화학 비료 · 밭→논","결과: 1인당 쌀 소비 감소, <b>만주 잡곡</b>으로 대체","비용(수리 조합비 · 비룟값)은 농민 부담"]},{"tag":"1930년대 공업화","hook":"북에 공장,<br>남에 목화","why":"북부=중화학·수력·지하자원 / 남면북양=남 면화, 북 양","t":"식민지 공업화와 원료 정책","li":["대공황 → 만주 사변(1931) → 한국을 <b>중간 지대</b>로","북부 중심: 흥남 <b>조선 질소 비료 공장</b>(노구치 재벌)","한국인 자본은 섬유 · 고무신 등 <b>소비재</b> 중심","<b>남면북양</b> — 남부 면화, 북부 양 사육"]},{"tag":"농촌 정책","hook":"네 탓이다","why":"농촌 진흥 운동 = 가난을 게으름 탓으로 돌린 관제 운동","t":"농촌 진흥 운동(1932~)과 조선 농지령(1934)","li":["배경: 대공황과 <b>소작 쟁의</b> 격화","근검절약하면 자작농 된다고 선전 → 효과 없음","조선 농지령 — 소작 기간 <b>3년 이상</b>, 소작권 보호","한계: <b>고율 소작료</b> · 지세 전가는 그대로"]},{"tag":"회사령 폐지","hook":"1920,<br>문을 열다","why":"허가제 → 신고제. 한국인이 아니라 일본 자본을 위한 개방","t":"회사령 폐지(1920)","li":["제1차 세계 대전으로 일본 자본 축적","허가제 → <b>신고제</b>","일본 자본의 본격 침투"]},{"tag":"국외 이주","hook":"23 학살,<br>37 이주","why":"1923 간토 대지진 학살 / 1937 중앙아시아 강제 이주","t":"국외 한국인의 수난","li":["1923 <b>간토 대지진</b> — 허위 사실 유포 후 학살","1937 연해주 한국인 약 <b>17만 명</b> 중앙아시아 강제 이주","이주 과정에서 11,000여 명 사망"]}],"quiz":[{"type":"choice","q":"산미 증식 계획이 실시된 배경으로 옳은 것은?","o":["한국인의 식량 부족 해결","일본의 쌀 부족과 쌀 소동","만주 침략 준비","농민의 소작 조건 개선 요구"],"a":1,"e":"일본에서 도시화·산업화로 쌀이 부족해지고 값이 폭등해 <b>쌀 소동</b>이 일어나자, 이를 한국에서 해결하려 한 것입니다.","trap":"‘한국인의 식량 사정 개선’이라는 선택지는 결과와도 정반대입니다."},{"type":"ox","q":"산미 증식 계획으로 쌀 생산이 계획대로 늘어 한국인의 쌀 소비량도 함께 증가했다.","a":1,"e":"생산은 계획만큼 늘지 않았지만 <b>반출은 예정대로</b> 진행되어, 1인당 쌀 소비량은 오히려 줄고 만주 잡곡으로 끼니를 때웠습니다.","trap":"‘증산=풍요’로 연결하면 틀립니다."},{"type":"cloze","q":"1930년대 일제가 방직 공장 원료 확보를 위해 남부에서는 면화를, 북부에서는 양을 기르게 한 정책은 <b>( ? )</b>이다.","o":["농촌 진흥 운동","남면북양 정책","산미 증식 계획","병참 기지화 정책"],"a":1,"e":"<b>남면북양 정책</b>입니다. ‘남쪽 면화, 북쪽 양’ 그대로입니다.","trap":"병참 기지화는 중일 전쟁(1937) 이후입니다."},{"type":"choice","q":"1930년대 식민지 공업화의 특징으로 옳지 않은 것은?","o":["지하자원과 수력이 풍부한 북부 지방 중심","일본 독점 자본이 주도","한국인 자본은 소비재·가내 공업 중심","한국 경제의 일본 종속이 완화됨"],"a":3,"e":"공업화로 한국 경제의 일본 <b>종속은 더 심해졌고</b>, 이익도 일본 자본에 집중되었습니다.","trap":"‘공업화=경제 발전’으로 읽는 것이 대표적 함정입니다."},{"type":"ox","q":"농촌 진흥 운동은 소작료 등 식민지 수탈 구조를 개선해 농민 생활을 실제로 향상시켰다.","a":1,"e":"수탈 구조는 그대로 둔 채 가난을 <b>게으름과 무지 탓</b>으로 돌리고 근검절약만 요구해 효과가 없었습니다.","trap":"조선 농지령도 소작 기간만 정했을 뿐 고율 소작료는 손대지 않았습니다."},{"type":"cloze","q":"1937년 소련 정부는 한국인 약 <b>( ? )</b>을 연해주에서 중앙아시아로 강제 이주시켰다.","o":["1만 7천 명","17만 명","70만 명","210만 명"],"a":1,"e":"약 <b>17만 명</b>이며, 이주 과정에서 11,000여 명이 추위와 굶주림으로 사망했습니다.","trap":"1945년 일본 거주 한국인 약 210만 명과 숫자를 섞지 마세요."}],"sources":[{"h":"조선 농지령","from":"《조선 총독부 관보》, 1934. 4. 11.","art":["제1조 본령은 경작을 목적으로 하는 토지의 임대차에 적용한다.","제7조 소작지의 임대차 기간은 3년 이상으로 해야 한다."],"ask":"이 법령이 농민에게 준 도움과, 그럼에도 남은 한계를 각각 써 보세요.","ans":"<b>도움</b>은 소작 기간을 3년 이상으로 <b>의무화</b>해 지주가 마음대로 소작권을 빼앗지 못하게 한 점입니다. 최소한의 경작 안정성은 확보된 셈입니다.<br><br><b>한계</b>는 정작 농민을 가장 짓눌렀던 <b>고율의 소작료</b>와, 지주가 부담해야 할 <b>지세를 소작농에게 떠넘기는 관행</b>을 전혀 다루지 않았다는 점입니다. 이 법령은 1930년대 격화된 소작 쟁의를 무마하려는 성격이 강했고, 같은 시기의 농촌 진흥 운동과 마찬가지로 수탈 구조 자체는 그대로 두었습니다."}],"keywords":["산미 증식 계획","1920","쌀 소동","수리 조합","반출","잡곡","회사령 폐지","신고제","식민지 공업화","흥남","조선 질소 비료","남면북양","농촌 진흥 운동","1932","조선 농지령","1934","소작 쟁의","간토 대지진","1923","중앙아시아","17만"]});
+UNITS.push({"group":"Ⅰ-02 일제의 수탈 정책과 한국인의 삶","no":3,"title":"전시 통제 경제와 수탈의 강화","page":26,"id":"I-02-3","scenes":[{"yr":"1937 – ","t":"한국을 병참 기지로","html":"\n<p>1937년 중일 전쟁을 일으킨 일제는 한국의 인적·물적 자원을 전쟁에 동원하기 위해 경제를 <span class=\"k\" data-t=\"전시 통제 경제\" data-d=\"전쟁 수행을 위해 생산 · 유통 · 소비를 국가가 통제하는 경제 체제.\">전시 통제 경제</span>로 재편했습니다. 그리고 한국을 대륙 침략에 필요한 군수 물자를 대는 <span class=\"k\" data-t=\"병참 기지화 정책\" data-d=\"병참은 군사 작전에 필요한 인원과 물자를 관리 · 보급하는 일. 한국을 전쟁 물자 공급 기지로 삼겠다는 정책입니다.\">병참 기지</span>로 삼으려 했습니다.</p>\n<p>공업 구조가 통째로 바뀌었습니다. 전쟁 물자를 만드는 <b>금속·기계·화학 공업</b>이 집중 지원을 받았고, 이 군수 산업 중심의 공업화는 <span class=\"k\" data-t=\"일본인 독점 자본\" data-d=\"군수 산업 중심 공업화를 주도했습니다. 그 결과 한국인 기업은 밀려났습니다.\">일본인 독점 자본</span>이 주도했습니다. 그 결과 소비재 산업은 위축되었고, 군수 산업에 끼지 못한 한국인 공장은 문을 닫았으며 살아남은 기업도 원자재 부족으로 생산이 줄었습니다.</p>"},{"yr":"1938","t":"국가 총동원법, 모든 것을 걷어 가다","html":"\n<p>1938년 일제는 <span class=\"k\" data-t=\"국가 총동원법(1938)\" data-d=\"전시에 인적 · 물적 자원을 통제 · 운용할 수 있도록 한 법. 징용(제4조)과 물자 통제(제8조)의 근거가 되었습니다.\">국가 총동원법</span>을 만들어 모든 인적·물적 자원을 통제할 수 있게 했습니다. 이 법을 근거로 사람뿐 아니라 자원과 식량까지 끌어갔습니다.</p>\n<p>먼저 물자였습니다. 석탄·철광석 같은 지하자원은 물론 금속 제품을 강제로 <span class=\"k\" data-t=\"공출(供出)\" data-d=\"국민이 국가의 수요에 따라 농산물이나 기물을 의무적으로 정부에 내어놓는 것. 강제 수탈의 완곡한 표현입니다.\">공출</span>했습니다. 농기구, 놋그릇, 가마솥을 거두어 갔고 <b>교회의 종과 사찰의 불상</b>까지 빼앗았습니다. 1942년 서울의 한 여학교에서는 학생들이 집에서 가져온 놋그릇을 모아 놓고 사진을 찍기도 했습니다.</p>"},{"yr":"1940년대","t":"밥그릇까지 통제하다","html":"\n<p>한국인을 가장 괴롭힌 것은 <b>식량 수탈</b>이었습니다. 일제는 군량미를 마련하고 식량 부족을 메우려고 <span class=\"k\" data-t=\"산미 증식 계획 재개\" data-d=\"1934년에 중단되었던 산미 증식 계획을 전시에 다시 시행했습니다. ‘재개’라는 점이 시험 포인트입니다.\">산미 증식 계획을 다시 시행</span>했고, <span class=\"k\" data-t=\"미곡 공출제 · 식량 배급제\" data-d=\"생산한 곡식을 헐값에 당국에 넘기게 하고(공출), 대신 정해진 양만 배급받게 한 제도(배급).\">미곡 공출제와 식량 배급제</span>를 단행했습니다.</p>\n<p>농민은 애써 지은 곡식을 헐값에 넘기고, 충분하지 않은 배급으로 버텨야 했습니다. 여기에 <span class=\"k\" data-t=\"강제 저축 · 국방헌금\" data-d=\"전쟁 자금을 끌어모으기 위해 한국인에게 저축과 헌금을 강요했습니다.\">강제 저축과 국방헌금</span>까지 강요당했습니다. 총독부는 “한 알의 쌀이라도 더 나라에 바치자”는 홍보물을 만들어 공출을 마을의 <b>공동 책임</b>처럼 선전했습니다.</p>"}],"cards":[{"tag":"전환점","hook":"37이 기준","why":"1937 중일 전쟁 → 전시 통제 경제 · 병참 기지화가 시작","t":"전시 경제의 시작","li":["1937 <b>중일 전쟁</b> 도발","한국 경제를 <b>전시 통제 경제</b>로 재편","한국을 군수 물자 공급 <b>병참 기지</b>로"]},{"tag":"공업 재편","hook":"금 · 기 · 화","why":"금속 · 기계 · 화학 = 전쟁 물자 3대 공업","t":"군수 산업 중심 공업화","li":["<b>금</b>속 · <b>기</b>계 · <b>화</b>학 공업 집중 지원","일본인 <b>독점 자본</b>이 주도","소비재 산업 위축, 한국인 공장 폐업"]},{"tag":"물적 수탈","hook":"솥 · 종 · 불상","why":"밥솥에서 교회 종, 절의 불상까지 — 금속이면 다 걷어 갔다","t":"금속 공출","li":["석탄 · 철광석 등 지하자원","농기구 · 놋그릇 · <b>가마솥</b>","교회의 <b>종</b>, 사찰의 <b>불상</b>까지"]},{"tag":"식량 수탈","hook":"공출 → 배급","why":"뺏고(공출) 나서 조금 돌려준다(배급)","t":"식량 통제","li":["<b>산미 증식 계획 재개</b>(군량미 조달)","<b>미곡 공출제</b> — 헐값에 강제 매입","<b>식량 배급제</b> — 부족한 양만 지급","강제 저축 · 국방헌금 강요"]},{"tag":"법적 근거","hook":"38이 뿌리","why":"1938 국가 총동원법 하나에서 인력·물자 동원이 모두 뻗어 나온다","t":"국가 총동원법(1938)","li":["제1조 — 인적 · 물적 자원의 <b>통제 · 운용</b>","제4조 — 제국 신민을 <b>징용</b>","제8조 — 물자의 생산 · 배급 · 소비 명령"]}],"quiz":[{"type":"cloze","q":"일제가 한국을 대륙 침략에 필요한 군수 물자 공급 기지로 삼으려 한 정책을 <b>( ? )</b>이라 한다.","o":["산미 증식 계획","병참 기지화 정책","농촌 진흥 운동","남면북양 정책"],"a":1,"e":"<b>병참 기지화 정책</b>입니다. ‘병참’은 군사 작전에 필요한 인원과 물자를 보급하는 일을 뜻합니다.","trap":"1937년 중일 전쟁이 기준 시점입니다."},{"type":"choice","q":"전시 통제 경제기 한국 공업의 변화로 옳은 것은?","o":["소비재 산업이 크게 성장했다","금속·기계·화학 등 군수 산업 중심으로 재편되었다","한국인 자본이 공업화를 주도했다","공장 수가 전국적으로 균등해졌다"],"a":1,"e":"전쟁 물자를 만드는 <b>금속·기계·화학</b> 공업이 집중 지원을 받았고, 일본인 독점 자본이 주도했습니다.","trap":"소비재 산업은 오히려 위축되고 한국인 공장은 문을 닫았습니다."},{"type":"ox","q":"국가 총동원법(1938)은 인적 자원만 통제 대상으로 삼았다.","a":1,"e":"제1조에 <b>인적·물적 자원</b>을 모두 통제·운용한다고 명시되어 있고, 제8조는 물자의 생산·배급·소비까지 명령할 수 있게 했습니다.","trap":"징용(인력)만 떠올리면 틀립니다."},{"type":"choice","q":"전시 동원기 금속 공출의 대상으로 보기 어려운 것은?","o":["놋그릇과 가마솥","교회의 종","사찰의 불상","토지 대장"],"a":3,"e":"공출은 <b>금속</b> 제품이 대상이었습니다. 농기구·놋그릇·가마솥은 물론 교회 종과 사찰 불상까지 빼앗았습니다.","trap":"토지 대장은 1910년대 토지 조사 사업과 관련된 문서입니다."},{"type":"ox","q":"일제는 군량미 조달을 위해 중단되었던 산미 증식 계획을 전시에 다시 시행했다.","a":0,"e":"맞습니다. 여기에 <b>미곡 공출제</b>와 <b>식량 배급제</b>가 더해져 농민은 헐값에 곡식을 넘기고 부족한 배급으로 버텨야 했습니다.","trap":"산미 증식 계획은 1920~1934년과 전시기, 두 번 등장한다는 점을 기억하세요."},{"type":"cloze","q":"생산한 곡식을 당국에 의무적으로 넘기게 한 제도를 <b>( ? )</b>라고 한다.","o":["배급제","공출제","징용제","조합제"],"a":1,"e":"<b>공출제</b>입니다. ‘공출(供出)’은 의무적으로 내어놓는다는 뜻으로, 강제 수탈을 완곡하게 표현한 말입니다.","trap":"공출은 ‘내놓는 것’, 배급은 ‘받는 것’입니다."}],"sources":[{"h":"국가 총동원법","from":"《조선 총독부 관보》, 1938. 5. 10.","art":["제1조 국가 총동원이란 전시에 국방 목적을 달성하기 위해 국가의 전력을 가장 유효하게 발휘하도록 인적·물적 자원을 통제·운용하는 것을 말한다.","제4조 정부는 전시에 국가 총동원상 필요할 때에는 칙령이 정하는 바에 따라 제국 신민을 징용해 총동원 업무에 종사하게 할 수 있다.","제8조 정부는 전시에 국가 총동원상 필요할 때에는 물자의 생산·배급·양도 및 사용·소비 등에 관해 필요한 명령을 내릴 수 있다."],"ask":"제4조와 제8조가 한국인의 삶에 실제로 어떻게 나타났는지 각각 예를 들어 설명해 보세요.","ans":"<b>제4조(인적 동원)</b>는 국민 징용령(1939)으로 구체화되어 탄광·공사장·공장으로 100만 명 이상이 끌려갔고, 지원병제(1938)·학도 지원병제(1943)·징병제(1944)로 군인 동원까지 확대되었습니다. 여자 근로 정신대와 일본군 ‘위안부’ 동원도 이 체제 아래에서 이루어졌습니다.<br><br><b>제8조(물적 동원)</b>는 <b>공출</b>과 <b>배급</b>으로 나타났습니다. 석탄·철광석은 물론 농기구·놋그릇·가마솥, 교회 종과 사찰 불상까지 금속이면 걷어 갔고, 미곡 공출제와 식량 배급제로 농민은 곡식을 헐값에 넘기고 부족한 배급에 의존해야 했습니다."}],"keywords":["중일 전쟁","1937","전시 통제 경제","병참 기지화","군수 산업","금속","기계","화학","국가 총동원법","1938","공출","놋그릇","불상","산미 증식 계획","미곡 공출제","식량 배급제","강제 저축","국방헌금"]});
+UNITS.push({"group":"Ⅰ-03 다양한 민족 운동의 전개","no":1,"title":"1910년대 민족 운동과 3·1 운동","page":30,"id":"I-03-1","scenes":[{"yr":"1910년대","t":"국내에서는 비밀리에, 국외에서는 기지를","html":"\n<p>가혹한 무단 통치 아래에서도 민족 운동은 끊이지 않았습니다. 국내에서는 드러내 놓고 활동할 수 없었기에 <span class=\"k\" data-t=\"비밀 결사\" data-d=\"일제의 감시를 피해 비밀리에 조직된 단체. 무단 통치기 국내 민족 운동의 대표적 형태입니다.\">비밀 결사</span>를 만들어 움직였습니다.</p>\n<p>많은 독립운동가는 탄압을 피해 국외로 망명해 <span class=\"k\" data-t=\"독립운동 기지\" data-d=\"독립군을 기르고 항일 운동의 기반을 마련하기 위해 국외에 세운 근거지. 학교 · 자치 단체 · 산업을 함께 갖춘 것이 특징입니다.\">독립운동 기지</span>를 건설했습니다. 목표는 하나, 독립군을 길러 내는 것이었습니다. 이회영과 6형제 일가처럼 대대로 고위 관료를 지낸 명문가가 전 재산을 처분해 만주로 건너간 경우도 있었습니다.</p>\n<p>북간도에서는 <span class=\"k\" data-t=\"북간도\" data-d=\"명동 학교 등 민족 교육 기관을 운영했고, 국권 피탈 이후 자치 단체 간민회가 활동했습니다. 대종교를 중심으로 조직된 중광단은 뒤에 북로 군정서로 발전합니다.\">명동 학교</span> 같은 민족 교육 기관과 자치 단체 간민회가 활동했고, 대종교 계열의 중광단은 훗날 <b>북로 군정서</b>로 발전했습니다. 연해주 블라디보스토크의 <span class=\"k\" data-t=\"연해주\" data-d=\"한인 집단 거주지 신한촌을 기반으로 자치 단체 권업회가 조직되었고, 이상설 · 이동녕 등이 대한 광복군 정부를 수립했습니다.\">신한촌</span>에서는 권업회가 조직되고 이상설·이동녕 등이 <b>대한 광복군 정부</b>를 세웠습니다.</p>"},{"yr":"1918 – 1919. 2","t":"독립을 선언할 준비가 무르익다","html":"\n<p>제1차 세계 대전이 끝나자 식민지 독립을 요구하는 목소리가 커졌습니다. <span class=\"k\" data-t=\"레닌과 윌슨\" data-d=\"레닌의 식민지 민족 해방 운동 지원 선언과 윌슨의 민족 자결주의는 약소민족에게 희망을 불러일으켰습니다.\">레닌의 민족 해방 운동 지원 선언</span>과 윌슨의 민족 자결주의는 약소민족에게 희망을 주었습니다.</p>\n<p>중국 상하이의 <span class=\"k\" data-t=\"신한 청년당\" data-d=\"파리 강화 회의에 김규식을 대표로 파견해 한국의 독립을 청원하는 외교 활동을 벌였습니다.\">신한 청년당</span>은 <b>김규식</b>을 파리 강화 회의에 대표로 보내 독립을 청원했고, 일본 도쿄에서는 유학생들이 <span class=\"k\" data-t=\"2 · 8 독립 선언(1919)\" data-d=\"도쿄 유학생들이 발표한 독립 선언. 3 · 1 운동의 직접적인 도화선이 되었습니다.\">2·8 독립 선언</span>을 발표했습니다.</p>\n<p>국내에서도 천도교·기독교·불교계 지도자와 학생들이 1919년 1월 갑자기 세상을 떠난 <b>고종의 장례식</b>에 즈음해 3월 1일 만세 시위를 계획했습니다. 손병희·이승훈·한용운 등 <span class=\"k\" data-t=\"민족 대표 33인\" data-d=\"독립 선언서를 작성 · 배포한 종교계 인사들. 3월 1일 태화관에서 독립 선언식을 하고 경찰에 연행되었습니다.\">민족 대표 33인</span>의 이름으로 독립 선언서를 만들어 전국에 뿌렸습니다.</p>"},{"yr":"1919. 3 – 4","t":"거리에서 들판까지","html":"\n<p>1919년 3월 1일, 민족 대표들은 서울 <b>태화관</b>에서 독립 선언식을 한 뒤 경찰에 연행되었습니다. 같은 시각 <span class=\"k\" data-t=\"탑골 공원\" data-d=\"학생과 시민들이 독립 선언식을 진행하고 거리로 나가 만세를 외친 곳. 민족 대표는 태화관, 학생 · 시민은 탑골 공원 — 장소를 구분하세요.\">탑골 공원</span>에서는 학생과 시민이 모여 만세를 외쳤습니다.</p>\n<p>시위가 이어지며 방식도 다양해졌습니다. 상인은 가게 문을 닫았고 노동자는 <b>동맹 파업</b>을 했습니다. 평양·원산·의주 등 주요 도시로 번진 시위는 곧 농촌으로 퍼졌습니다. 서울에서 시위를 경험한 <span class=\"k\" data-t=\"유관순\" data-d=\"도시에서 시위를 경험한 뒤 고향으로 내려가 시위를 주도한 학생의 대표적 사례입니다.\">유관순</span> 같은 학생들이 고향으로 내려가 시위를 이끌었습니다.</p>\n<p>3월 말에서 4월 초에 시위는 절정에 달했고 <span class=\"k\" data-t=\"농민 · 노동자의 참여\" data-d=\"전국적으로 농민과 노동자의 참여가 폭발적으로 늘었습니다. ‘모든 계층이 참여했다’는 평가의 근거입니다.\">농민과 노동자의 참여가 폭발적으로 늘었습니다</span>. 일부 지역에서는 탄압에 맞서 식민 통치 기관을 공격하기도 했습니다. 참여 인원은 100만 명이 넘었습니다.</p>\n<p>일제의 보복은 잔혹했습니다. 1919년 4월 일본군은 경기도 <span class=\"k\" data-t=\"제암리 학살(1919. 4.)\" data-d=\"만세 시위를 한 주민들을 교회에 모아 놓고 학살하고 불태운 사건. 3 · 1 운동 탄압의 잔혹성을 보여 줍니다.\">제암리</span>에서 만세 시위를 한 주민들을 학살했습니다.</p>"},{"yr":"1919 이후","t":"실패했지만, 모든 것을 바꾸었다","html":"\n<p>3·1 운동은 일제의 탄압으로 좌절되었지만 <span class=\"k\" data-t=\"일제 강점기 최대 규모\" data-d=\"모든 계층이 참여해 한국인의 독립 의지를 전 세계에 알린 일제 강점기 최대 규모의 항일 민족 운동입니다.\">모든 계층이 참여해 독립 의지를 세계에 알린 최대 규모의 항일 운동</span>이었습니다.</p>\n<p>결과는 세 갈래로 이어졌습니다. 첫째, 일제는 강압적 방식으로는 지배가 어렵다고 판단해 <b>‘문화 정치’</b>로 통치 방식을 바꾸었습니다. 둘째, 독립운동을 이끌 구심점이 필요하다는 자각이 일어나 <span class=\"k\" data-t=\"대한민국 임시 정부 수립의 계기\" data-d=\"3 · 1 운동을 전후해 여러 임시 정부가 세워졌고, 1919년 9월 상하이에서 통합 임시 정부가 수립됩니다.\">대한민국 임시 정부</span>가 세워졌습니다. 셋째, 제국주의에 반대하는 세계 약소민족의 운동에 자극을 주었습니다.</p>"}],"cards":[{"tag":"배경 3단","hook":"윌 · 이 · 고","why":"윌슨 민족 자결주의 → 2·8 독립 선언 → 고종 서거","t":"3·1 운동의 배경","li":["<b>윌</b>슨의 민족 자결주의 · 레닌의 지원 선언","<b>2·8</b> 독립 선언(도쿄 유학생)","<b>고</b>종의 갑작스러운 서거와 장례식"]},{"tag":"장소 구분","hook":"태화관 vs<br>탑골 공원","why":"민족 대표는 태화관, 학생·시민은 탑골 공원","t":"3월 1일 그날","li":["민족 대표 33인 — <b>태화관</b>, 선언 후 연행","학생 · 시민 — <b>탑골 공원</b>, 거리로 진출","상인 철시 · 노동자 <b>동맹 파업</b>으로 확산"]},{"tag":"확산 경로","hook":"도시 → 농촌","why":"도시에서 시위를 겪은 학생이 고향으로 내려가 불씨를 옮겼다","t":"3·1 운동의 전개","li":["서울 · 평양 · 원산 · 의주 등 도시에서 시작","학생(<b>유관순</b> 등)이 귀향해 농촌으로 확산","3월 말~4월 초 절정, <b>농민 · 노동자</b> 폭발적 참여","제암리 학살(1919. 4.) 등 잔혹한 탄압"]},{"tag":"의의 3가지","hook":"문 · 임 · 세","why":"문화 정치 전환 · 임시 정부 수립 · 세계 약소민족에 영향","t":"3·1 운동의 결과와 의의","li":["<b>문</b>화 정치로 통치 방식 전환","대한민국 <b>임</b>시 정부 수립의 계기","<b>세</b>계 약소민족 운동에 자극","일제 강점기 최대 규모, 모든 계층 참여"]},{"tag":"국외 기지","hook":"북 · 서 · 연","why":"북간도 · 서간도 · 연해주 — 만주와 연해주에 줄줄이","t":"1910년대 독립운동 기지","li":["북간도 — 명동 학교, 간민회, 중광단→<b>북로 군정서</b>","연해주 — <b>신한촌</b> · 권업회 · 대한 광복군 정부","상하이 — <b>신한 청년당</b>, 김규식을 파리에 파견"]}],"quiz":[{"type":"choice","q":"3·1 운동의 배경으로 보기 어려운 것은?","o":["윌슨의 민족 자결주의","2·8 독립 선언","고종의 서거","광주 학생 항일 운동"],"a":3,"e":"광주 학생 항일 운동은 <b>1929년</b>에 일어난 사건으로, 3·1 운동보다 10년 뒤입니다.","trap":"시기가 뒤인 사건을 배경으로 끼워 넣는 문항이 자주 나옵니다."},{"type":"ox","q":"1919년 3월 1일 민족 대표 33인은 탑골 공원에서 독립 선언식을 열고 만세 시위를 이끌었다.","a":1,"e":"민족 대표는 <b>태화관</b>에서 선언식을 하고 연행되었습니다. 탑골 공원에서는 <b>학생과 시민</b>이 선언식을 하고 거리로 나섰습니다.","trap":"장소를 바꿔 놓는 것이 가장 흔한 함정입니다."},{"type":"cloze","q":"파리 강화 회의에 <b>( ? )</b>을 대표로 파견해 한국의 독립을 청원한 단체는 신한 청년당이다.","o":["김규식","김원봉","이회영","안창호"],"a":0,"e":"<b>김규식</b>입니다. 뒤에 대한민국 임시 정부 전권 대사로도 임명됩니다.","trap":"김원봉은 의열단, 이회영은 서간도 기지 건설과 관련됩니다."},{"type":"choice","q":"3·1 운동의 전개에 대한 설명으로 옳은 것은?","o":["도시에서만 전개되었다","농민과 노동자의 참여는 거의 없었다","도시에서 시작해 농촌으로 확산되었다","무력 저항은 전혀 없었다"],"a":2,"e":"도시에서 시작해 농촌으로 퍼졌고, 3월 말~4월 초 절정기에는 <b>농민·노동자의 참여가 폭발적으로</b> 늘었으며 일부 지역에서는 식민 통치 기관을 공격하기도 했습니다.","trap":"‘평화적 시위’로만 기억하면 후반부 양상을 놓칩니다."},{"type":"cloze","q":"1919년 4월 일본군이 만세 시위를 한 주민들을 학살한 사건이 일어난 경기도의 지역은 <b>( ? )</b>이다.","o":["암태도","제암리","나주","용산"],"a":1,"e":"<b>제암리</b> 학살입니다. 3·1 운동 탄압의 잔혹성을 보여 주는 대표 사례입니다.","trap":"암태도는 1923년 소작 쟁의가 일어난 곳입니다."},{"type":"ox","q":"3·1 운동은 일제가 통치 방식을 이른바 ‘문화 정치’로 바꾸고 대한민국 임시 정부가 수립되는 계기가 되었다.","a":0,"e":"맞습니다. 여기에 더해 제국주의에 반대하는 세계 약소민족의 운동에도 자극을 주었습니다.","trap":"‘좌절되었으니 의미 없다’는 서술은 감점됩니다. 결과 세 가지를 반드시 쓰세요."}],"sources":[{"h":"3·1 운동 참여 규모","from":"국사편찬위원회, 《삼일 운동 데이터베이스로 보는 1919, 그날의 기록》, 2019","art":["3·1 운동 참여자 총 1,067,866명","관련 피고인의 종사 업종 — 농업이 가장 큰 비중, 그 밖에 상업 및 교통업, 공업(546명), 어업(50명), 공무 및 자유업(종교인·교사·학생), 무직(1,588명) 등"],"ask":"이 통계에서 3·1 운동의 어떤 성격을 읽어 낼 수 있을까요?","ans":"참여자가 <b>100만 명</b>을 넘고, 피고인의 직업이 농업·상업·공업·어업·종교인·교사·학생 등 거의 모든 분야에 걸쳐 있다는 점에서 3·1 운동이 특정 계층의 운동이 아니라 <b>모든 계층이 참여한 거국적 민족 운동</b>이었음을 알 수 있습니다. 특히 농업 종사자의 비중이 크다는 것은 시위가 도시에서 시작해 <b>농촌으로 확산</b>되었고 후반부에 농민의 참여가 폭발적으로 늘었다는 서술을 뒷받침합니다."}],"keywords":["비밀 결사","독립운동 기지","북로 군정서","신한촌","권업회","신한 청년당","김규식","2·8 독립 선언","고종","민족 대표 33인","태화관","탑골 공원","유관순","제암리","문화 정치","대한민국 임시 정부","1919"]});
+UNITS.push({"group":"Ⅰ-03 다양한 민족 운동의 전개","no":2,"title":"대한민국 임시 정부의 수립과 활동","page":34,"id":"I-03-2","scenes":[{"yr":"1917 – 1919","t":"주권은 국민에게 있다","html":"\n<p>1917년 상하이에서 발표된 <span class=\"k\" data-t=\"<대동단결 선언>(1917)\" data-d=\"황제권이 소멸되었으니 대한의 주권은 국민에게 있다며, 독립운동의 중심이 될 최고 기관을 세우자고 제안한 선언입니다.\">〈대동단결 선언〉</span>은 이제 황제권이 소멸했으니 주권은 <b>국민</b>에게 있다고 밝히고, 독립운동의 중심이 될 최고 기관을 세우자고 제안했습니다.</p>\n<p>3·1 운동을 전후해 구심점이 필요하다는 목소리가 커지면서 각지에서 임시 정부가 세워졌습니다. 연해주 블라디보스토크의 <b>대한 국민 의회</b>(1919. 3.), 국내에서 선포된 <b>한성 정부</b>(1919. 4.), 중국 상하이의 <b>대한민국 임시 정부</b>였습니다.</p>\n<p>여럿으로 나뉜 힘을 모으려는 노력 끝에 1919년 9월 <span class=\"k\" data-t=\"통합 임시 정부(1919. 9.)\" data-d=\"여러 임시 정부를 통합해 상하이에 수립되었습니다. 삼권 분립에 기초한 민주 공화제 정부였습니다.\">통합 대한민국 임시 정부</span>가 상하이에 수립되었습니다.</p>"},{"yr":"1919 – 1920년대 초","t":"연통제와 교통국, 그리고 외교","html":"\n<p>임시 정부는 국내외를 잇기 위해 비밀 행정 조직인 <span class=\"k\" data-t=\"연통제\" data-d=\"서울과 국내 각 지역에 설치한 비밀 행정 조직. 문서 · 명령 전달, 자금 조달, 정보 수집을 맡았으나 일제에 발각되어 1921년 사실상 붕괴했습니다.\">연통제</span>를 운영하고 통신 기관 <span class=\"k\" data-t=\"교통국\" data-d=\"국내 인사와의 연락, 독립운동가의 해외 망명, 독립운동 자금 모금을 도운 통신 기관입니다.\">교통국</span>을 설치했습니다. 기관지 《독립신문》을 펴내 소식을 전했고, 임시 사료 편찬회를 두어 《한일 관계 사료집》을 발간했습니다.</p>\n<p>가장 힘을 쏟은 것은 <b>외교 활동</b>이었습니다. 김규식을 전권 대사로 임명해 파리 강화 회의에 독립 청원서를 내게 했고, 미국에는 <span class=\"k\" data-t=\"구미 위원부\" data-d=\"미국 · 유럽을 상대로 외교를 담당한 기구. 임시 대통령 이승만이 미국에 주재하며 한국 독립 문제를 국제 여론화하려 했습니다.\">구미 위원부</span>를 두었습니다.</p>\n<p>군사 활동도 시도했습니다. 남만주의 <b>육군 주만 참의부</b>를 직속 부대로 편성했고, 자금을 마련하려고 <span class=\"k\" data-t=\"독립 공채\" data-d=\"독립운동 자금을 마련하기 위해 발행한 채권. 의연금도 함께 거두었습니다.\">독립 공채</span>를 발행하고 의연금을 거두었습니다.</p>"},{"yr":"1923 – 1925","t":"길이 갈리다 — 국민 대표 회의","html":"\n<p>1921년을 전후해 임시 정부는 침체에 빠졌습니다. 일제의 탄압으로 <span class=\"k\" data-t=\"연통제 · 교통국 붕괴\" data-d=\"일제에 발각되어 1921년 사실상 붕괴했습니다. 국내와의 연결선이 끊긴 것이 침체의 직접적 원인입니다.\">연통제와 교통국이 무너졌고</span>, 외교에서도 뚜렷한 성과가 없었습니다. 무장 투쟁론·외교 운동론·실력 양성론 사이의 갈등도 커졌습니다.</p>\n<p>결정적으로 임시 대통령 이승만이 미국 대통령에게 보낸 <span class=\"k\" data-t=\"위임 통치 청원서\" data-d=\"국제 연맹의 위임 통치 아래 두어 달라는 내용의 청원서. 이동휘 · 박용만 등은 독립 정신을 훼손하는 행위라며 크게 비판했습니다.\">위임 통치 청원서</span>가 문제가 되었습니다. 이동휘·박용만 등은 독립 정신을 훼손했다며 강하게 비판했습니다.</p>\n<p>1923년 <span class=\"k\" data-t=\"국민 대표 회의(1923)\" data-d=\"임시 정부의 활동 방향과 개편 방안을 논의한 회의. 창조파와 개조파가 대립하다 성과 없이 결렬되었습니다.\">국민 대표 회의</span>가 열렸습니다. 임시 정부를 해산하고 새 정부를 세우자는 <b>창조파</b>와, 존속시키되 개조하자는 <b>개조파</b>가 맞서다 결국 성과 없이 결렬되었고, 실망한 많은 독립운동가가 떠나면서 세력이 크게 약해졌습니다.</p>\n<p>임시 정부는 조직을 정비했습니다. 1925년 이승만을 <b>탄핵</b>하고 박은식을 제2대 임시 대통령으로 추대했으며, 헌법을 고쳐 대통령제를 <b>국무령제</b>로 바꾸고 집단 지도 체제를 도입했습니다.</p>"}],"cards":[{"tag":"세 임시 정부","hook":"연 · 한 · 상","why":"연해주 대한 국민 의회 · 국내 한성 정부 · 상하이 임시 정부 → 1919. 9. 통합","t":"임시 정부의 통합","li":["연해주 <b>대한 국민 의회</b>(1919. 3.)","국내 <b>한성 정부</b> 선포(1919. 4.)","상하이 <b>대한민국 임시 정부</b> → 1919. 9. 통합"]},{"tag":"국내 연결망","hook":"연통 · 교통","why":"연통제(행정) + 교통국(통신) = 국내와 이어 준 두 개의 줄","t":"임시 정부의 국내 조직","li":["<b>연통제</b> — 비밀 행정 조직, 명령 전달 · 자금 조달","<b>교통국</b> — 통신 · 연락 · 자금 모금","1921년 일제에 발각되어 사실상 붕괴"]},{"tag":"자금과 외교","hook":"공채 팔고<br>대사 보내고","why":"독립 공채·의연금(자금) + 파리·구미 위원부(외교)","t":"임시 정부의 활동","li":["<b>독립 공채</b> 발행, 의연금 모금","김규식을 전권 대사로 파리에 파견","미국에 <b>구미 위원부</b> 설치","《독립신문》 · 《한일 관계 사료집》 발간"]},{"tag":"1923 대립","hook":"창조 vs 개조","why":"부수고 새로 짓자(창조) vs 고쳐 쓰자(개조)","t":"국민 대표 회의(1923)","li":["배경: 연통제 · 교통국 붕괴, 외교 성과 부진, <b>위임 통치 청원서</b> 논란","<b>창조파</b> — 해산하고 새 정부 수립","<b>개조파</b> — 존속시키되 개조","결렬 → 독립운동가 이탈, 세력 약화"]},{"tag":"1925 정비","hook":"탄핵하고<br>국무령","why":"이승만 탄핵 → 박은식 추대 → 대통령제를 국무령제로","t":"임시 정부의 개편","li":["1925 이승만 <b>탄핵</b>, 박은식 제2대 임시 대통령","헌법 개정 — 대통령제 → <b>국무령제</b>","집단 지도 체제 도입"]}],"quiz":[{"type":"choice","q":"1919년 9월 통합 대한민국 임시 정부가 수립된 곳은?","o":["블라디보스토크","상하이","서울","충칭"],"a":1,"e":"중국 <b>상하이</b>입니다. 연해주의 대한 국민 의회, 국내의 한성 정부를 통합한 것입니다.","trap":"충칭은 1940년대 임시 정부의 마지막 근거지입니다."},{"type":"cloze","q":"임시 정부가 국내와 연결하기 위해 운영한 비밀 행정 조직은 <b>( ? )</b>이다.","o":["교통국","연통제","구미 위원부","권업회"],"a":1,"e":"<b>연통제</b>입니다. 통신 기관은 교통국으로, 두 조직 모두 1921년 일제에 발각되어 사실상 붕괴했습니다.","trap":"연통제(행정)와 교통국(통신)의 역할을 바꿔 묻는 문항이 나옵니다."},{"type":"ox","q":"국민 대표 회의(1923)는 창조파와 개조파의 합의로 임시 정부를 성공적으로 개편했다.","a":1,"e":"두 세력이 대립하다 <b>성과 없이 결렬</b>되었고, 실망한 독립운동가들이 떠나면서 임시 정부의 세력은 크게 약화되었습니다.","trap":"‘회의가 열렸다=문제가 해결됐다’로 연결하면 틀립니다."},{"type":"choice","q":"국민 대표 회의가 소집된 배경으로 옳지 않은 것은?","o":["연통제·교통국의 붕괴","외교 활동의 성과 부진","이승만의 위임 통치 청원서 논란","한국광복군의 창설"],"a":3,"e":"한국광복군 창설은 <b>1940년</b>의 일로, 1923년 국민 대표 회의와는 시기가 다릅니다.","trap":"임시 정부 관련 사건의 순서를 흐트러뜨리는 함정입니다."},{"type":"cloze","q":"1925년 임시 정부는 이승만을 탄핵하고 <b>( ? )</b>을 제2대 임시 대통령으로 추대했다.","o":["박은식","안창호","김구","이동휘"],"a":0,"e":"<b>박은식</b>입니다. 이후 헌법을 고쳐 대통령제를 국무령제로 바꾸었습니다.","trap":"김구는 1930년대 이후 임시 정부를 이끕니다."},{"type":"ox","q":"대한민국 임시 정부는 초기에 무장 투쟁보다 외교 활동에 주력했다.","a":0,"e":"맞습니다. 파리 강화 회의 청원, 구미 위원부 설치 등 외교에 힘을 쏟았고, 이 노선을 둘러싼 갈등이 뒤에 국민 대표 회의로 이어졌습니다.","trap":"다만 육군 주만 참의부 편성처럼 군사 활동도 시도했다는 점을 함께 기억하세요."}],"sources":[{"h":"위임 통치 청원서","from":"국사편찬위원회, 《한민족독립운동사 7》, 1919","art":["우리는 당신에게 청원서를 평화 회의에 제출할 것과, 그 회의에 참석한 연합국들이 한국을 현재의 일본 지배로부터 자유롭게 해 주고 장래 한국의 완전 독립을 보장하면서 국제 연맹의 위임 통치하에 두어 줄 것을 간절히 청원합니다."],"ask":"이 청원서가 임시 정부 안에서 큰 논란이 된 이유는 무엇일까요?","ans":"청원의 내용이 <b>즉각적 · 완전한 독립</b>이 아니라 <b>국제 연맹의 위임 통치</b>를 거치는 방식이었기 때문입니다. 위임 통치는 사실상 다른 나라의 통치를 다시 받는 것이므로, 이동휘·박용만 등은 이를 <b>독립 정신을 훼손하는 행위</b>라며 강하게 비판했습니다. 이 논란은 연통제·교통국의 붕괴, 외교 성과 부진과 겹치면서 1923년 국민 대표 회의가 소집되는 직접적 계기가 되었고, 결국 1925년 이승만 탄핵으로 이어집니다."}],"keywords":["대동단결 선언","대한 국민 의회","한성 정부","상하이","1919","연통제","교통국","독립신문","독립 공채","구미 위원부","김규식","위임 통치","국민 대표 회의","1923","창조파","개조파","이승만","탄핵","박은식","국무령"]});
+UNITS.push({"group":"Ⅰ-03 다양한 민족 운동의 전개","no":3,"title":"무장 투쟁과 의열 투쟁","page":37,"id":"I-03-3","scenes":[{"yr":"1920","t":"봉오동과 청산리","html":"\n<p>3·1 운동 이후 <span class=\"k\" data-t=\"조직적인 무장 투쟁\" data-d=\"맨몸의 만세 시위만으로는 독립을 이룰 수 없다는 자각에서, 조직적 무장 투쟁의 필요성이 확산되었습니다.\">조직적인 무장 투쟁</span>이 필요하다는 인식이 퍼졌습니다. 만주에서는 서로 군정서, <b>북로 군정서</b>, <b>대한 독립군</b> 등이 조직되어 압록강·두만강을 건너 식민 통치 기관을 습격하는 <b>국내 진공 작전</b>을 벌였습니다.</p>\n<p>일본군이 두만강을 건너 독립군 근거지를 공격하자, 1920년 6월 <span class=\"k\" data-t=\"봉오동 전투(1920. 6.)\" data-d=\"홍범도가 이끄는 대한 독립군 등이 일본군을 격파한 전투.\">봉오동 전투</span>에서 홍범도가 이끄는 부대가 일본군을 격파했습니다. 이어 같은 해 10월 김좌진의 북로 군정서와 홍범도 부대 등이 <span class=\"k\" data-t=\"청산리 대첩(1920. 10.)\" data-d=\"독립군이 일본군을 상대로 거둔 최대 규모의 승리. 간도 지역 주민들이 식량과 군자금을 제공하며 함께 싸웠습니다.\">청산리</span>에서 큰 승리를 거두었습니다.</p>\n<p>이 승리는 독립군만의 것이 아니었습니다. 이범석은 회고록 《우둥불》에서 총알이 빗발치는 사이로 밥을 싸 들고 산에 올라온 마을 아낙네들을 기록했습니다. <b>이름 없는 독립군</b>들이 있었던 것입니다.</p>"},{"yr":"1920 – 1925","t":"보복, 시련, 그리고 재정비","html":"\n<p>청산리 대첩을 전후해 일본군은 보복으로 간도의 한인 마을을 습격해 학살하고 불태웠습니다. 1920년 10월부터 1921년 초까지 이어진 이 만행이 <span class=\"k\" data-t=\"간도 참변(1920. 10.~)\" data-d=\"청산리 대첩에 대한 보복으로 일본군이 간도 지역 한인을 학살한 사건.\">간도 참변</span>입니다.</p>\n<p>독립군은 북만주 밀산으로 물러나 <b>대한 독립 군단</b>을 조직하고, 러시아 혁명 세력의 지원을 기대하며 <span class=\"k\" data-t=\"자유시 참변(1921. 6.)\" data-d=\"여러 부대를 통합하는 과정에서 지휘권을 놓고 내부 갈등이 일어나 큰 피해를 입은 사건. 이후 독립군은 만주로 돌아옵니다.\">자유시(스보보드니)</span>로 이동했습니다. 그러나 부대 통합 과정에서 <b>지휘권 갈등</b>이 일어나 큰 피해를 입었습니다(자유시 참변, 1921. 6.).</p>\n<p>만주로 돌아온 독립군은 조직을 정비해 <span class=\"k\" data-t=\"3부\" data-d=\"참의부 · 정의부 · 신민부. 각각 관할 지역을 나누어 행정과 군사를 함께 담당한 자치 조직입니다.\">참의부·정의부·신민부</span>의 3부를 이루었습니다.</p>"},{"yr":"1919 – 1926","t":"한 사람의 폭탄이 민족을 깨우다","html":"\n<p>3·1 운동 이후 암살과 파괴로 일제에 맞서는 <span class=\"k\" data-t=\"의열 투쟁\" data-d=\"일제의 고관 · 친일파를 처단하고 식민 통치 기관을 파괴하는 방식의 민족 운동입니다.\">의열 투쟁</span>이 전개되었습니다. 강우규가 조선 총독에게 폭탄을 던졌고(1919), 남자현·조명하 등도 의거를 벌였습니다.</p>\n<p>대표적인 단체가 <span class=\"k\" data-t=\"의열단\" data-d=\"김원봉이 조직한 의열 투쟁 단체. 신채호가 김원봉의 요청으로 <조선 혁명 선언>(1923)을 써 활동 지침으로 삼았습니다.\">의열단</span>입니다. <b>김익상</b>은 조선 총독부에(1921), <b>김상옥</b>은 종로 경찰서에(1923), <b>나석주</b>는 조선 식산 은행과 동양 척식 주식회사에(1926) 폭탄을 던졌습니다. 김지섭은 일본 왕궁에 폭탄을 투척했습니다(1924).</p>\n<p>의열단의 활동 지침이 된 것은 신채호가 쓴 <span class=\"k\" data-t=\"<조선 혁명 선언>(1923)\" data-d=\"김원봉의 요청으로 신채호가 작성. 오직 혁명과 민중의 직접 폭력(암살 · 파괴 · 폭동)으로 일제를 쫓아내야 한다고 주장했습니다.\">〈조선 혁명 선언〉</span>(1923)입니다. 외교론과 실력 양성론을 비판하고, 민중의 직접 혁명으로 일제를 몰아내야 한다고 주장했습니다.</p>"},{"yr":"1931 – 1932","t":"침체를 뚫은 한 발","html":"\n<p>국민 대표 회의 이후 침체에 빠진 대한민국 임시 정부에 활력을 불어넣기 위해 <span class=\"k\" data-t=\"한인 애국단(1931)\" data-d=\"김구가 조직한 의열 투쟁 단체. 침체된 임시 정부의 활로를 열기 위한 것이었습니다.\">김구가 한인 애국단</span>을 조직했습니다(1931).</p>\n<p><b>이봉창</b>은 1932년 일본 도쿄에서 일왕의 행렬에 폭탄을 던졌습니다. 같은 해 <b>윤봉길</b>은 상하이 훙커우 공원에서 열린 일본군 전승 축하 기념식에 폭탄을 던져 일본군 장성과 고관들을 처단했습니다.</p>\n<p>윤봉길 의거는 파장이 컸습니다. <span class=\"k\" data-t=\"중국 국민당 정부의 지원\" data-d=\"윤봉길 의거를 계기로 중국 국민당 정부가 대한민국 임시 정부를 적극 지원하게 되었고, 이후 한중 연합 작전의 바탕이 되었습니다.\">중국 국민당 정부가 임시 정부를 지원</span>하기 시작해, 이후 한중 연대와 한국광복군 창설의 발판이 되었습니다.</p>"}],"cards":[{"tag":"1920년 두 승리","hook":"6월 봉오동,<br>10월 청산리","why":"같은 해 6월과 10월, 순서와 인물까지 한 묶음","t":"봉오동 · 청산리","li":["1920. 6. <b>봉오동 전투</b> — 홍범도, 대한 독립군","1920. 10. <b>청산리 대첩</b> — 김좌진 북로 군정서 + 홍범도 등","간도 주민들이 식량 · 군자금 지원"]},{"tag":"두 참변","hook":"간도 → 자유시","why":"1920 간도 참변(일본군의 보복) → 1921 자유시 참변(내부 갈등)","t":"독립군의 시련","li":["<b>간도 참변</b>(1920. 10.~1921 초) — 한인 학살","밀산에서 <b>대한 독립 군단</b> 조직 → 자유시로 이동","<b>자유시 참변</b>(1921. 6.) — 지휘권 갈등으로 큰 피해"]},{"tag":"3부","hook":"참 · 정 · 신","why":"참의부 · 정의부 · 신민부","t":"만주 3부","li":["<b>참</b>의부 — 남만주(임시 정부 직속 계열)","<b>정</b>의부","<b>신</b>민부","행정과 군사를 함께 맡은 자치 조직"]},{"tag":"의열단 의거","hook":"익 · 상 · 주","why":"김<b>익</b>상(총독부) · 김<b>상</b>옥(종로 경찰서) · 나석<b>주</b>(동척)","t":"의열단의 주요 의거","li":["김익상 — <b>조선 총독부</b> 폭탄 투척(1921)","김상옥 — <b>종로 경찰서</b>(1923)","나석주 — 조선 식산 은행 · <b>동양 척식 주식회사</b>(1926)","김지섭 — 일본 왕궁(1924)"]},{"tag":"한인 애국단","hook":"이봉창 · 윤봉길","why":"1931 김구가 조직 → 1932 도쿄와 상하이에서 두 의거","t":"한인 애국단(1931)","li":["<b>김구</b>가 침체된 임시 정부의 활로를 위해 조직","<b>이봉창</b>(1932) — 도쿄, 일왕 행렬에 폭탄","<b>윤봉길</b>(1932) — 상하이 훙커우 공원 의거","결과 — <b>중국 국민당 정부</b>의 임시 정부 지원"]},{"tag":"지침","hook":"신채호가<br>썼다","why":"<조선 혁명 선언>(1923) = 의열단의 활동 지침","t":"〈조선 혁명 선언〉","li":["김원봉의 요청으로 <b>신채호</b>가 작성(1923)","외교론 · 실력 양성론 비판","민중의 직접 혁명 — 암살 · 파괴 · 폭동"]}],"quiz":[{"type":"choice","q":"1920년 6월 홍범도가 이끄는 부대가 일본군을 격파한 전투는?","o":["청산리 대첩","봉오동 전투","자유시 참변","간도 참변"],"a":1,"e":"<b>봉오동 전투</b>(1920. 6.)입니다. 같은 해 10월에는 청산리 대첩이 이어집니다.","trap":"두 전투의 시기와 인물(홍범도/김좌진)을 바꿔 묻는 문항이 단골입니다."},{"type":"ox","q":"간도 참변은 청산리 대첩에 대한 일본군의 보복으로 일어났다.","a":0,"e":"맞습니다. 1920년 10월부터 1921년 초까지 간도의 한인 마을을 습격해 학살하고 건물을 파괴했습니다.","trap":"자유시 참변(1921. 6.)은 부대 통합 과정의 내부 갈등이 원인입니다. 성격이 다릅니다."},{"type":"cloze","q":"자유시 참변 이후 만주로 돌아온 독립군은 참의부·정의부·<b>( ? )</b>의 3부를 이루었다.","o":["신민부","권업회","중광단","광복군"],"a":0,"e":"<b>신민부</b>입니다. 3부는 행정과 군사를 함께 맡은 자치 조직이었습니다.","trap":"중광단은 1910년대 북간도 대종교 계열 조직입니다."},{"type":"choice","q":"의열단원과 의거 대상이 바르게 연결된 것은?","o":["김익상 – 종로 경찰서","김상옥 – 조선 총독부","나석주 – 동양 척식 주식회사","강우규 – 일본 왕궁"],"a":2,"e":"<b>나석주</b>는 조선 식산 은행과 <b>동양 척식 주식회사</b>에 폭탄을 던졌습니다(1926). 김익상은 조선 총독부, 김상옥은 종로 경찰서입니다.","trap":"인물과 대상을 뒤섞는 문항이 매우 자주 나옵니다."},{"type":"choice","q":"1932년 상하이 훙커우 공원에서 의거를 일으켜 중국 국민당 정부가 임시 정부를 지원하는 계기를 만든 인물은?","o":["이봉창","윤봉길","나석주","김상옥"],"a":1,"e":"<b>윤봉길</b>입니다. 같은 해 이봉창은 도쿄에서 일왕 행렬에 폭탄을 던졌습니다. 두 사람 모두 김구가 조직한 <b>한인 애국단</b> 소속입니다.","trap":"의열단(김원봉)과 한인 애국단(김구)의 소속을 뒤바꾸는 문항이 자주 나옵니다."},{"type":"cloze","q":"의열단의 활동 지침이 된 <조선 혁명 선언>(1923)을 작성한 인물은 <b>( ? )</b>이다.","o":["신채호","박은식","김원봉","안창호"],"a":0,"e":"<b>신채호</b>가 김원봉의 요청으로 작성했습니다. 민중의 직접 혁명을 주장했습니다.","trap":"김원봉은 의열단을 조직한 인물이지 선언문의 필자가 아닙니다."},{"type":"ox","q":"〈조선 혁명 선언〉은 외교 활동과 실력 양성을 독립운동의 가장 효과적인 방법으로 제시했다.","a":1,"e":"오히려 외교론과 실력 양성론을 <b>비판</b>하고, 오직 혁명과 민중의 직접 폭력으로 일제를 몰아내야 한다고 주장했습니다.","trap":"의열단의 노선은 무장·의열 투쟁 계열입니다."}],"sources":[{"h":"〈조선 혁명 선언〉","from":"1923년, 신채호 작성","art":["강도 일본을 쫓아내려면 오직 혁명으로써 할 뿐이니, 끊임없는 폭력 — 암살·파괴·폭동으로써 강도 일본의 통치를 타도하고 우리 생활에 불합리한 일체 제도를 개조해야 한다."],"ask":"이 선언이 비판한 독립운동 노선은 무엇이며, 대신 무엇을 주장했나요?","ans":"이 선언은 <b>외교 운동론</b>(강대국에 호소해 독립을 얻자)과 <b>실력 양성론</b>(먼저 힘을 기른 뒤 독립하자)을 비판했습니다. 강대국에 기대는 청원은 스스로의 힘을 포기하는 것이고, 일제 지배 아래서의 실력 양성은 결국 지배를 인정하는 결과가 된다고 보았기 때문입니다.<br><br>대신 <b>민중의 직접 혁명</b>을 주장했습니다. 암살·파괴·폭동 같은 직접 행동으로 식민 통치 기구를 무너뜨려야 한다는 것으로, 이 선언은 김원봉이 이끈 <b>의열단</b>의 활동 지침이 되었습니다."}],"keywords":["봉오동 전투","1920","홍범도","청산리 대첩","김좌진","북로 군정서","국내 진공 작전","간도 참변","대한 독립 군단","자유시 참변","1921","참의부","정의부","신민부","의열단","김원봉","김익상","김상옥","나석주","조선 혁명 선언","신채호","1923","한인 애국단","김구","이봉창","윤봉길","1932"]});
+UNITS.push({"group":"Ⅰ-03 다양한 민족 운동의 전개","no":4,"title":"민족 운동의 분화","page":41,"id":"I-03-4","scenes":[{"yr":"1917 – 1920년대","t":"사회주의가 들어오다","html":"\n<p>제1차 세계 대전과 러시아 혁명을 거치며 <span class=\"k\" data-t=\"사회주의 사상의 수용\" data-d=\"러시아와 코민테른이 약소민족 해방을 지원하겠다고 선언한 것이 큰 영향을 주었습니다.\">사회주의 사상</span>이 민족 운동가들에게 본격적으로 받아들여졌습니다. 러시아와 코민테른이 약소민족 해방을 돕겠다고 선언한 영향이 컸습니다.</p>\n<p>만주·연해주의 독립운동가와 일본 유학생들이 여러 사회주의 단체를 만들었습니다. 특히 1918년 이동휘를 중심으로 조직된 <span class=\"k\" data-t=\"한인 사회당(1918)\" data-d=\"한국인이 세운 최초의 사회주의 정당. 이동휘가 중심이었습니다.\">한인 사회당</span>은 한국인이 세운 최초의 사회주의 정당이었습니다.</p>\n<p>3·1 운동을 전후해 국내에도 사회주의가 빠르게 퍼졌고, 민족 운동은 <span class=\"k\" data-t=\"민족 운동의 분화\" data-d=\"민족주의 운동과 사회주의 운동의 두 진영으로 나뉘었습니다. 이 분화가 뒤에 ‘민족 유일당 운동’과 신간회로 이어집니다.\">민족주의 진영과 사회주의 진영</span>으로 나뉘었습니다. 사회주의 세력은 농민·노동자의 현실에 주목해 농민 운동과 노동 운동을 이끌었습니다.</p>"},{"yr":"1920 – 1923","t":"내 살림 내 것으로","html":"\n<p>3·1 운동 이후 일부 민족주의 세력은 먼저 힘을 길러 독립을 준비해야 한다며 <span class=\"k\" data-t=\"실력 양성 운동\" data-d=\"민족 산업의 육성과 교육을 통한 인재 양성을 강조한 운동. 물산 장려 운동, 민립 대학 설립 운동, 야학 운동 등으로 나타났습니다.\">실력 양성 운동</span>을 폈습니다.</p>\n<p>회사령이 폐지되고 일본 상품의 관세까지 없어질 움직임이 나타나자 한국인 자본가들은 위기를 느꼈습니다. 1920년 평양에서 <span class=\"k\" data-t=\"조만식과 조선 물산 장려회\" data-d=\"1920년 평양에서 조만식 등이 조직했습니다. ‘내 살림 내 것으로’, ‘조선 사람 조선 것’이 구호였습니다.\">조만식 등이 조선 물산 장려회</span>를 만들어 <b>물산 장려 운동</b>을 시작했습니다. ‘내 살림 내 것으로’, ‘조선 사람 조선 것’을 내걸고 토산품을 애용해 민족 산업을 지키자는 운동이었고, 전국으로 퍼졌습니다.</p>\n<p>그러나 한계가 뚜렷했습니다. <span class=\"k\" data-t=\"물산 장려 운동의 한계\" data-d=\"한국인 기업의 생산력이 약해 늘어난 수요를 감당하지 못했고, 상품 가격이 올라 소비자의 외면을 받았습니다. 일부 사회주의 세력은 자본가만의 이익을 위한 운동이라고 비판했습니다.\">생산력이 약해 늘어난 수요를 감당하지 못했고 가격만 올라</span> 소비자가 등을 돌렸습니다. 일부 사회주의 세력은 이 운동이 자본가의 이익만을 위한 것이라고 비판했고, 운동은 결실을 맺지 못한 채 쇠퇴했습니다.</p>\n<p>교육 분야에서는 우리 손으로 대학을 세우자는 <span class=\"k\" data-t=\"민립 대학 설립 운동\" data-d=\"이상재 등이 중심이 되어 모금 운동을 벌였습니다. 총독부의 방해와 자연재해로 어려움을 겪었고, 총독부가 경성 제국 대학을 세우면서 사실상 좌절되었습니다.\">민립 대학 설립 운동</span>이 일어났고, 학교 교육에서 소외된 사람들을 위한 <b>야학</b>도 곳곳에 세워졌습니다.</p>"},{"yr":"1924 – ","t":"타협이라는 갈림길","html":"\n<p>실력 양성 운동이 뚜렷한 성과를 내지 못하자, 이광수·김성수·최린 등 일부 민족주의 세력은 <span class=\"k\" data-t=\"자치 운동\" data-d=\"법률이 허락하는 범위 안에서 합법적 정치 운동을 하자는 주장. 일제의 지배를 인정한 채 자치 정부 · 자치 의회를 구성하려 했습니다.\">자치 운동</span>을 주장했습니다. 독립은 당장 불가능하니 일제의 지배를 받아들인 채 총독부와 협력해 자치 정부나 자치 의회를 만들자는 것이었습니다.</p>\n<p>총독부와 일부 일본인은 민족 운동 진영을 갈라놓기 위해 이 흐름을 <b>부추겼습니다</b>. 그러나 <span class=\"k\" data-t=\"비타협적 민족주의 세력\" data-d=\"자치 운동을 격렬히 비판한 민족주의 세력. 뒤에 사회주의 세력과 손잡고 신간회를 만듭니다.\">비타협적 민족주의 세력</span>과 사회주의 세력은 자치 운동을 격렬히 비판했습니다.</p>\n<p>결국 자치 운동은 좌절되었고, 이를 주장하던 이들 중 일부는 <b>친일의 길</b>로 들어섰습니다. 그리고 자치 운동에 함께 반대한 두 세력이 손을 잡으면서 신간회로 가는 길이 열립니다.</p>"}],"cards":[{"tag":"분화의 축","hook":"민족 vs 사회","why":"3·1 운동 이후 민족 운동이 두 진영으로 갈라진다","t":"민족 운동의 분화","li":["러시아 혁명 · <b>코민테른</b>의 지원 선언이 배경","1918 <b>한인 사회당</b>(이동휘) — 최초의 사회주의 정당","민족주의 진영 / 사회주의 진영으로 분화"]},{"tag":"물산 장려 운동","hook":"내 살림<br>내 것으로","why":"1920 평양, 조만식, 조선 물산 장려회","t":"물산 장려 운동","li":["1920 <b>평양</b>에서 <b>조만식</b> 등이 시작","구호 — ‘내 살림 내 것으로’, ‘조선 사람 조선 것’","한계 — 생산력 부족, <b>가격 상승</b>, 소비자 외면","사회주의 세력의 비판 — 자본가만의 이익"]},{"tag":"교육 운동","hook":"대학은 못 세우고<br>제대만 섰다","why":"민립 대학 좌절 → 총독부가 경성 제국 대학 설립","t":"민립 대학 설립 운동","li":["1923 <b>조선 민립 대학 기성회</b> 조직","<b>1천만 원</b> 모금 운동 — ‘한국인 본위 교육’","총독부의 방해와 자연재해로 난항","총독부의 <b>경성 제국 대학</b> 설립으로 좌절"]},{"tag":"자치 운동","hook":"허락하는<br>범위 안에서","why":"이광수 <민족적 경륜>의 논리 — 일제 지배를 인정한 정치 운동","t":"자치 운동","li":["<b>이광수 · 김성수 · 최린</b> 등이 주장","자치 정부 · 자치 의회 구성 목표","총독부가 분열을 노리고 부추김","비타협적 민족주의 + 사회주의 세력이 격렬히 비판"]},{"tag":"이어지는 흐름","hook":"같이 반대 →<br>같이 뭉침","why":"자치 운동 반대라는 공통분모가 신간회(1927)로 이어진다","t":"신간회로 가는 길","li":["비타협적 민족주의 세력 + 사회주의 세력","공통 과제 — 자치 운동 반대","1926 6·10 만세 운동에서 연대 경험 → 1927 신간회"]}],"quiz":[{"type":"cloze","q":"1918년 이동휘를 중심으로 조직된, 한국인이 세운 최초의 사회주의 정당은 <b>( ? )</b>이다.","o":["한인 사회당","조선 공산당","신한 청년당","권업회"],"a":0,"e":"<b>한인 사회당</b>입니다. 조선 공산당은 1925년 국내에서 결성됩니다.","trap":"‘최초의 사회주의 정당’이라는 표현이 나오면 한인 사회당입니다."},{"type":"choice","q":"물산 장려 운동에 대한 설명으로 옳지 않은 것은?","o":["1920년 평양에서 조만식 등이 시작했다","‘조선 사람 조선 것’을 구호로 내걸었다","한국인 기업의 생산력 부족으로 한계에 부딪혔다","일부 사회주의 세력의 적극적 지원으로 성공했다"],"a":3,"e":"일부 사회주의 세력은 이 운동이 <b>자본가만의 이익</b>을 위한 것이라며 비판했습니다. 결국 운동은 쇠퇴했습니다.","trap":"‘민족 운동이니 모두가 지지했다’고 보면 틀립니다."},{"type":"ox","q":"물산 장려 운동은 상품 가격 상승으로 소비자의 외면을 받기도 했다.","a":0,"e":"맞습니다. 생산력이 취약해 수요를 감당하지 못했고 가격이 올라 소비자가 등을 돌렸습니다.","trap":"운동의 한계를 묻는 서술형에서 반드시 들어가야 할 내용입니다."},{"type":"choice","q":"민립 대학 설립 운동이 좌절된 배경으로 옳은 것은?","o":["총독부의 방해와 경성 제국 대학 설립","일본 유학생의 반대","물산 장려회의 해산","치안 유지법 폐지"],"a":0,"e":"1923년 조선 민립 대학 기성회가 1천만 원 모금 운동을 폈으나 총독부의 방해와 자연재해로 어려움을 겪었고, 총독부가 <b>경성 제국 대학</b>을 세우면서 사실상 좌절되었습니다.","trap":"총독부가 대학을 세운 것은 요구를 들어준 것이 아니라 운동을 무력화한 조치입니다."},{"type":"cloze","q":"일제의 지배를 인정한 채 합법적 정치 활동을 하자며 자치 정부 구성을 주장한 흐름을 <b>( ? )</b>이라 한다.","o":["실력 양성 운동","자치 운동","민족 유일당 운동","의열 투쟁"],"a":1,"e":"<b>자치 운동</b>입니다. 이광수의 〈민족적 경륜〉이 대표적 주장이며, 총독부가 이를 부추겼습니다.","trap":"실력 양성 운동과 자치 운동은 이어지지만 성격이 다릅니다. 자치 운동은 ‘타협’ 노선입니다."},{"type":"ox","q":"자치 운동은 비타협적 민족주의 세력과 사회주의 세력 모두에게 비판받았다.","a":0,"e":"맞습니다. 그리고 이 공통의 반대가 두 세력을 묶어 <b>신간회</b> 창립으로 이어집니다.","trap":"자치 운동 좌절 후 주장하던 이들 중 일부가 친일로 돌아섰다는 점도 함께 기억하세요."}],"sources":[{"h":"이광수 〈민족적 경륜〉","from":"《동아일보》, 1924. 1. 3.","art":["왜 지금의 조선 민족에게는 정치적 생활이 없나? …… 우리는 조선 내에서 (일본이) 허용하는 범위 내에서 일대 정치적 결사를 조직해야 한다."],"ask":"이 글이 주장하는 바는 무엇이며, 다른 민족 운동 세력은 왜 이를 비판했을까요?","ans":"이 글은 일본이 <b>허용하는 범위 안에서</b> 정치 결사를 만들어 활동하자는 <b>자치 운동</b>을 주장합니다. 즉 당장의 독립은 불가능하다고 보고, 일제의 지배를 전제로 자치권을 얻자는 것입니다.<br><br>비타협적 민족주의 세력과 사회주의 세력은 이를 격렬히 비판했습니다. ‘허용하는 범위’를 인정하는 순간 <b>식민 지배 자체를 승인</b>하는 것이 되고, 총독부 역시 민족 운동 진영을 분열시키기 위해 자치 운동을 <b>부추기고</b> 있었기 때문입니다. 실제로 자치 운동이 좌절된 뒤 주장하던 이들 중 일부는 친일의 길을 걸었습니다."}],"keywords":["사회주의","코민테른","한인 사회당","이동휘","민족주의","실력 양성 운동","물산 장려 운동","조만식","평양","조선 사람 조선 것","민립 대학","조선 민립 대학 기성회","1천만 원","경성 제국 대학","야학","자치 운동","이광수","민족적 경륜","비타협적"]});
+UNITS.push({"group":"Ⅰ-03 다양한 민족 운동의 전개","no":5,"title":"신간회와 학생 운동","page":44,"id":"I-03-5","scenes":[{"yr":"1926","t":"순종의 장례식, 다시 만세","html":"\n<p>1926년 순종이 세상을 떠나자 천도교를 비롯한 민족주의 세력과 <span class=\"k\" data-t=\"조선 공산당\" data-d=\"1925년 국내에서 결성된 사회주의 정당. 6 · 10 만세 운동을 함께 준비했습니다.\">조선 공산당</span> 중심의 사회주의 세력이 학생 단체와 함께 만세 시위를 계획했습니다.</p>\n<p>제2의 3·1 운동을 우려한 일제의 감시 속에 계획이 발각되어 지도부가 검거되었습니다. 그러나 발각되지 않은 <span class=\"k\" data-t=\"학생 단체\" data-d=\"1925년 설립된 조선 학생 과학 연구회 등이 6 · 10 만세 운동을 이끌었습니다.\">학생 단체</span>들이 예정대로 만세를 불렀습니다. 이것이 <b>6·10 만세 운동</b>입니다.</p>\n<p>이 운동의 가장 큰 의미는 준비 과정 자체에 있었습니다. 사회주의와 민족주의 세력이 <span class=\"k\" data-t=\"민족 유일당 운동\" data-d=\"이념을 넘어 하나의 단체로 뭉치자는 흐름. 6 · 10 만세 운동의 연대 경험이 신간회 창립으로 이어집니다.\">함께 손을 잡는 경험</span>을 했고, 이것이 민족 유일당 운동으로 이어졌습니다.</p>"},{"yr":"1927 – 1931","t":"신간회, 가장 큰 항일 단체","html":"\n<p>민족 유일당 운동의 결과 1927년 비타협적 민족주의 세력과 사회주의 세력이 <span class=\"k\" data-t=\"신간회(1927)\" data-d=\"일제 강점기 최대 규모의 항일 단체. 회장 이상재, 부회장 홍명희, 최대 회원 수 4만여 명에 이르렀습니다.\">신간회</span>를 창립했습니다. 회장은 <b>이상재</b>, 부회장은 <b>홍명희</b>였습니다.</p>\n<p>신간회는 최대 회원 수 <b>4만여 명</b>에 이르는 대규모 단체로 성장했습니다. 서울에 본부를 두고 전국 각지는 물론 만주와 일본에도 지회를 두었습니다. 같은 해 여성 운동 단체인 <b>근우회</b>도 만들어졌습니다.</p>\n<p>주장은 분명했습니다. 식민 통치 정책 비판, <span class=\"k\" data-t=\"한국인 본위 교육\" data-d=\"일본인 중심의 차별적 식민지 교육에 맞서 한국인을 중심에 둔 교육을 요구한 것입니다.\">한국인 본위 교육</span> 실시, <b>타협적 정치 운동 반대</b>였습니다. 강연회로 민중을 계몽하고 각종 대중 운동을 적극 지원했습니다.</p>"},{"yr":"1929 – 1931","t":"광주에서 시작해 전국으로","html":"\n<p>1929년 <span class=\"k\" data-t=\"광주 학생 항일 운동(1929)\" data-d=\"광주에서 시작해 전국으로 확산된 학생 중심의 항일 운동. 3 · 1 운동 이후 최대 규모의 민족 운동으로 평가됩니다.\">광주 학생 항일 운동</span>이 일어나자 신간회는 현지에 <b>진상 조사단</b>을 파견하고, 이를 전국적 항일 운동으로 키우기 위해 <span class=\"k\" data-t=\"민중 대회\" data-d=\"광주 학생 항일 운동을 전국으로 확산시키려 계획했으나 사전에 발각되어 신간회 간부들이 대거 체포되었습니다.\">민중 대회</span>를 열려 했습니다. 그러나 사전에 발각되어 간부들이 대거 체포되면서 계획은 무산되었습니다.</p>\n<p>이후 새로 구성된 집행부가 <b>타협적인 합법 운동</b>을 모색하자 전국의 지회가 반발했습니다. 여기에 코민테른의 노선 변화까지 겹치면서 사회주의 세력이 이탈했고, 신간회는 1931년 <span class=\"k\" data-t=\"신간회 해소(1931)\" data-d=\"새 집행부의 타협 노선에 대한 지회의 반발과 코민테른 노선 변화에 따른 사회주의 세력의 이탈이 겹쳐 해소되었습니다.\">해소</span>되었습니다.</p>"},{"yr":"1920년대","t":"교실에서 시작된 저항","html":"\n<p>1920년대 학생들은 단체를 만들어 교육 환경 개선과 교육 기회 확대를 요구하며 <span class=\"k\" data-t=\"민족 차별적 교육 반대\" data-d=\"한국인 학생에 대한 차별적 교육에 반대한 학생 운동. 1920년대를 거치며 동맹 휴학 건수가 크게 늘었습니다.\">민족 차별적 교육</span>에 반대했습니다. 저항의 대표적 방식이 <b>동맹 휴학</b>이었고, 그 건수는 1920년대를 거치며 크게 늘었습니다.</p>\n<p>1927년 김제 만경 공립 보통학교에서는 학생들이 “조선 역사를 가르쳐 달라”고 요구했다가 일본인 교사에게 “너희는 일본 국민이니 일본 역사를 배우면 그만”이라는 답을 듣고 5학년 40여 명이 동맹 휴학에 들어갔습니다.</p>\n<p>1925년 설립된 <b>조선 학생 과학 연구회</b>는 6·10 만세 운동을 이끌었고, 이후 학생들은 <b>독서회</b> 같은 비밀 결사를 만들어 활동했습니다. 6·10 만세 운동과 광주 학생 항일 운동은 모두 <span class=\"k\" data-t=\"학생이 주체가 된 민족 운동\" data-d=\"두 운동 모두 학생이 중심이 되어 일어났다는 공통점이 있습니다.\">학생이 주체가 된 민족 운동</span>이었습니다.</p>"}],"cards":[{"tag":"연도 3점","hook":"26 · 27 · 29","why":"1926 6·10 만세 → 1927 신간회 → 1929 광주 학생 항일 운동","t":"흐름 한 줄","li":["1926 <b>6·10 만세 운동</b> — 좌우 연대의 경험","1927 <b>신간회</b> 창립 — 민족 유일당 운동의 결실","1929 <b>광주 학생 항일 운동</b> — 신간회 진상 조사단 파견","1931 신간회 해소"]},{"tag":"신간회 인물","hook":"이상재 위,<br>홍명희 아래","why":"회장 이상재 · 부회장 홍명희","t":"신간회(1927)","li":["비타협적 민족주의 + 사회주의 세력의 연합","회장 <b>이상재</b>, 부회장 <b>홍명희</b>","최대 회원 <b>4만여 명</b>, 만주 · 일본에도 지회","일제 강점기 <b>최대 규모</b>의 항일 단체"]},{"tag":"신간회 강령","hook":"비판 · 본위 · 반대","why":"식민 통치 비판 / 한국인 본위 교육 / 타협적 정치 운동 반대","t":"신간회의 주장","li":["일제 식민 통치 정책 <b>비판</b>","한국인 <b>본위</b> 교육 실시","타협적 정치 운동(자치 운동) <b>반대</b>","강연회 · 대중 운동 지원"]},{"tag":"해소 원인","hook":"안에서 타협,<br>밖에서 이탈","why":"새 집행부의 타협 노선 + 코민테른 노선 변화로 사회주의 이탈","t":"신간회 해소(1931)","li":["민중 대회 계획 발각 → 간부 대거 체포","새 집행부의 <b>타협적 합법 운동</b> 모색 → 지회 반발","<b>코민테른</b> 노선 변화 → 사회주의 세력이 <b>해소 주장</b>","비타협적 민족주의 세력은 반대했으나 전체 대회에서 해소 결정"]},{"tag":"학생 운동","hook":"동맹 휴학","why":"교실에서 시작된 저항, 1920년대에 건수가 급증","t":"1920년대 학생 운동","li":["교육 환경 개선 · 기회 확대 요구","<b>동맹 휴학</b> 건수 증가","1925 <b>조선 학생 과학 연구회</b> → 6·10 만세 주도","독서회 등 비밀 결사 활동"]}],"quiz":[{"type":"choice","q":"6·10 만세 운동에 대한 설명으로 옳은 것은?","o":["고종의 장례식을 계기로 일어났다","민족주의·사회주의 세력이 함께 준비해 민족 유일당 운동으로 이어졌다","신간회가 주도했다","일제의 감시가 없어 계획대로 전개되었다"],"a":1,"e":"<b>순종</b>의 장례를 계기로 두 진영이 함께 준비했고, 이 연대 경험이 민족 유일당 운동과 신간회 창립으로 이어졌습니다.","trap":"고종=3·1 운동, 순종=6·10 만세 운동입니다."},{"type":"cloze","q":"1927년 창립된 신간회의 회장은 <b>( ? )</b>, 부회장은 홍명희였다.","o":["이상재","김원봉","조만식","안창호"],"a":0,"e":"회장 <b>이상재</b>, 부회장 홍명희입니다. 최대 회원 수는 4만여 명에 달했습니다.","trap":"조만식은 물산 장려 운동과 관련된 인물입니다."},{"type":"ox","q":"신간회는 자치 운동과 같은 타협적 정치 운동에 반대했다.","a":0,"e":"맞습니다. 식민 통치 정책 비판, 한국인 본위 교육 실시와 함께 <b>타협적 정치 운동 반대</b>가 핵심 주장이었습니다.","trap":"신간회는 ‘비타협적’ 민족주의 세력과 사회주의 세력의 연합이라는 점을 기억하세요."},{"type":"choice","q":"광주 학생 항일 운동에 대한 신간회의 대응으로 옳은 것은?","o":["진상 조사단을 파견하고 민중 대회를 계획했다","일제와 협상해 사건을 마무리했다","해산을 선언했다","관련 학생들을 처벌했다"],"a":0,"e":"<b>진상 조사단</b>을 보내고 전국적 항일 운동으로 확산시키려 <b>민중 대회</b>를 열려 했으나, 사전에 발각되어 간부들이 대거 체포되었습니다.","trap":"민중 대회는 ‘계획’ 단계에서 무산되었습니다. ‘개최했다’로 쓰면 틀립니다."},{"type":"choice","q":"신간회가 1931년 해소된 배경으로 옳지 않은 것은?","o":["새 집행부의 타협적 합법 운동 모색","전국 지회의 반발","코민테른 노선 변화에 따른 사회주의 세력 이탈","회원 수 급감으로 조직이 소멸함"],"a":3,"e":"신간회는 최대 <b>4만여 명</b>에 이르는 대규모 단체였습니다. 해소의 원인은 노선 갈등과 사회주의 세력의 이탈입니다.","trap":"‘해소’는 자연 소멸이 아니라 노선 대립의 결과입니다."},{"type":"ox","q":"1920년대 학생들의 대표적 저항 방식은 동맹 휴학이었으며, 그 건수는 1920년대를 거치며 늘어났다.","a":0,"e":"맞습니다. 조선 역사를 가르쳐 달라는 요구가 묵살되자 동맹 휴학에 들어간 김제 만경 공립 보통학교 사례가 대표적입니다.","trap":"6·10 만세 운동과 광주 학생 항일 운동 모두 학생이 주체였다는 공통점도 기억하세요."}],"sources":[{"h":"6·10 만세 운동 재판 당시 학생의 발언","from":"조선 총독부 경무국, 《최근 조선의 치안 상황》, 1936 수록 자료","art":["이병립: 6월 10일 국장에서 격문을 뿌리며 만세를 부른 목적은 세 살 난 어린아이라도 다 알 일인데 물을 필요가 없다."],"ask":"이 발언에서 학생들이 만세를 부른 목적은 무엇이었을까요? 그리고 6·10 만세 운동이 갖는 의의를 설명해 보세요.","ans":"“세 살 난 어린아이라도 다 알 일”이라는 말은 목적이 <b>독립</b>임을 굳이 설명할 필요조차 없다는 뜻입니다. 재판정에서도 당당하게 답한 데서 학생들의 결의를 읽을 수 있습니다.<br><br>의의는 두 가지입니다. 첫째, 준비 과정에서 천도교 등 <b>민족주의 세력과 조선 공산당 중심의 사회주의 세력이 처음으로 함께</b>했다는 점입니다. 이 연대 경험이 민족 유일당 운동으로 이어져 1927년 <b>신간회</b> 창립의 바탕이 되었습니다. 둘째, 지도부가 검거된 뒤에도 학생들이 예정대로 시위를 이어 가면서 <b>학생이 항일 운동의 주역</b>으로 떠올랐다는 점입니다."}],"keywords":["6·10 만세 운동","1926","순종","조선 공산당","민족 유일당","신간회","1927","이상재","홍명희","4만","한국인 본위 교육","근우회","광주 학생 항일 운동","1929","진상 조사단","민중 대회","해소","1931","동맹 휴학","조선 학생 과학 연구회"]});
+UNITS.push({"group":"Ⅰ-04 사회·문화의 변화와 대중 운동","no":1,"title":"도시와 농촌의 변화","page":48,"id":"I-04-1","scenes":[{"yr":"1920 – 1930년대","t":"전차가 다니는 거리","html":"\n<p>개항 이후 식민지 시기를 거치며 전국적으로 근대 도시가 성장했습니다. 특히 <span class=\"k\" data-t=\"철도 교통의 중심지\" data-d=\"철도가 지나는 곳에 도시가 발달했고 항만 도시도 성장했습니다. 1930년대 이후에는 북부 지방의 공업 도시가 커졌습니다.\">철도 교통의 중심지</span>와 항구에 도시가 발달했고, 1930년대 이후에는 북부 지방의 <b>공업 도시</b>가 성장했습니다.</p>\n<p>도시에는 <span class=\"k\" data-t=\"신작로\" data-d=\"일제가 효율적인 식민 지배를 위해 낸 새 도로. 전차 · 버스 · 자동차 같은 새로운 교통수단이 다녔습니다.\">신작로</span>가 놓이고 전차·버스·자동차가 다녔습니다. 전차 노선을 따라 시가지가 넓어지며 도시화가 진행되었고, 전신과 전화가 보급되었으며 콘크리트와 석조 건물, 번화한 상점가와 <b>백화점</b>이 들어섰습니다.</p>\n<p>그러나 경성의 화려함은 균등하지 않았습니다. 도시는 일본인이 주로 사는 <b>남촌</b>과 한국인이 사는 <b>북촌</b>으로 나뉘었고, 북촌에는 대부분 초가 형태의 가옥이 들어선 가운데 일부 부유층만 신식 주택에 살았습니다.</p>"},{"yr":"1920 – 1930년대","t":"토막집과 화전","html":"\n<p>도시 외곽에는 농촌을 떠나 일자리를 찾아온 사람들의 빈민촌이 생겼습니다. 이들은 땅을 파거나 나뭇가지·가마니로 <span class=\"k\" data-t=\"토막민\" data-d=\"땅을 파거나 나뭇가지 · 가마니로 지은 움집(토막)에 살던 도시 빈민. 날품팔이 · 지게꾼 · 인력거꾼 등 일용 노동에 종사했습니다.\">토막</span>을 짓고 살아 <b>토막민</b>이라 불렸고, 날품팔이·지게꾼·인력거꾼 같은 일용 노동으로 생계를 이었습니다. 자동차가 늘면서 인력거꾼은 일자리를 잃기도 했습니다.</p>\n<p>농촌도 피폐했습니다. 1910년대 <b>토지 조사 사업</b>과 1920년대 <b>산미 증식 계획</b> 같은 수탈적 농업 정책으로 대다수 농민이 토지를 잃고 높은 소작료와 세금, 빚에 시달렸습니다.</p>\n<p>견디다 못한 농민들은 산속으로 들어가 불을 질러 밭을 일구는 <span class=\"k\" data-t=\"화전민\" data-d=\"불을 질러 밭을 일구는 농민. 빈농 중에서도 가장 빈곤한 계층이었습니다.\">화전민</span>이 되거나, 도시로 나가 토막민이 되었고, 아예 국외로 이주하기도 했습니다.</p>"},{"yr":"1920 – 1930년대","t":"장터라는 창구","html":"\n<p>농촌 사람들에게 5일장 같은 <span class=\"k\" data-t=\"장시\" data-d=\"농촌 사람들이 물건을 사고팔며 정보를 교환하고 새로운 문물을 접한 장소. 순회 극단의 공연이나 영화도 즐겼습니다.\">장시</span>는 단순한 시장이 아니었습니다. 물건을 사고팔고 정보를 나누는 자리였고, 순회 극단의 공연이나 영화를 볼 수 있는 <b>오락의 공간</b>이기도 했습니다.</p>\n<p>도시의 백화점과 농촌의 장터, 화려한 근대 도시와 토막집이 같은 시대에 함께 있었다는 점이 이 단원의 핵심입니다. <b>근대적 외양이 곧 한국인의 삶의 향상은 아니었습니다.</b></p>"}],"cards":[{"tag":"도시 발달 조건","hook":"철도 · 항구 ·<br>공업","why":"철도 교통 중심지 → 항만 도시 → 1930년대 북부 공업 도시","t":"근대 도시의 성장","li":["<b>철도</b> 교통의 중심지에 도시 발달","<b>항만</b> 도시 성장","1930년대 이후 북부 <b>공업</b> 도시"]},{"tag":"도시 풍경","hook":"신작로 위<br>전차","why":"신작로 · 전차 · 전신 · 백화점 = 근대 도시의 겉모습","t":"도시의 변화","li":["<b>신작로</b>, 전차 · 버스 · 자동차","전차 노선 따라 시가지 확장","전신 · 전화 보급, 콘크리트 · 석조 건물","상점가와 <b>백화점</b>(화신 백화점 등)"]},{"tag":"이중 도시","hook":"남촌 vs 북촌","why":"일본인 남촌, 한국인 북촌 — 한 도시 안의 두 세계","t":"경성의 두 얼굴","li":["<b>남촌</b> — 일본인 거주지, 신식 상권","<b>북촌</b> — 한국인 거리, 대부분 초가","같은 도시 안의 뚜렷한 격차"]},{"tag":"밀려난 사람들","hook":"토막민 ·<br>화전민","why":"땅 잃은 농민이 도시로 가면 토막민, 산으로 가면 화전민","t":"빈민이 된 사람들","li":["<b>토막민</b> — 도시 빈민, 날품팔이 · 지게꾼 · 인력거꾼","<b>화전민</b> — 산속에서 불을 질러 밭을 일굼","원인 — 토지 조사 사업 · 산미 증식 계획, 고율 소작료 · 빚","국외 이주 선택도 늘어남"]}],"quiz":[{"type":"choice","q":"일제 식민지 시기 도시 발달의 조건으로 보기 어려운 것은?","o":["철도 교통의 중심지","항만","1930년대 북부 지방의 공업","토지 조사 사업의 실시"],"a":3,"e":"토지 조사 사업은 농민의 토지 상실을 낳은 농업 정책으로, 도시 발달의 직접적 조건은 아닙니다. 도시는 <b>철도·항만·공업</b>을 축으로 성장했습니다.","trap":"다만 토지를 잃은 농민이 도시 빈민이 되었다는 연결은 성립합니다."},{"type":"cloze","q":"땅을 파거나 나뭇가지·가마니로 지은 집에 살던 도시 빈민을 <b>( ? )</b>이라 불렀다.","o":["화전민","토막민","소작농","자소작농"],"a":1,"e":"<b>토막민</b>입니다. 날품팔이·지게꾼·인력거꾼 같은 일용 노동에 종사했습니다.","trap":"화전민은 산속에서 불을 질러 밭을 일군 농민입니다."},{"type":"ox","q":"근대 도시의 발달로 대부분의 한국인 생활 수준도 함께 향상되었다.","a":1,"e":"도시의 화려한 외양 뒤에서 <b>토막민</b>과 농민은 극심한 빈곤에 시달렸습니다. 근대적 외양이 곧 삶의 향상은 아니었습니다.","trap":"‘식민지 근대화’로 읽는 서술은 감점 요인입니다."},{"type":"choice","q":"농민들이 농촌을 떠나게 된 배경으로 옳지 않은 것은?","o":["토지 조사 사업으로 토지 상실","산미 증식 계획에 따른 부담 증가","높은 소작료와 빚","조선 농지령으로 소작료가 크게 인하됨"],"a":3,"e":"조선 농지령(1934)은 소작 기간만 정했을 뿐 <b>고율 소작료</b> 문제는 다루지 않았습니다.","trap":"법령의 ‘한계’를 묻는 문항과 연결해 기억하세요."},{"type":"ox","q":"5일장 같은 장시는 물건 거래뿐 아니라 정보 교환과 오락의 공간이기도 했다.","a":0,"e":"맞습니다. 순회 극단의 공연이나 영화를 관람하는 등 새로운 문물을 접하는 창구였습니다.","trap":"‘농촌은 변화가 없었다’로 단정하면 틀립니다."}],"sources":[{"h":"경성의 세 장면","from":"교과서 48~50쪽 도시 사진 자료","art":["화신 백화점 일대 — 카페와 상점이 늘어서고 도로에는 자동차가 다녔다.","북촌 한국인 거리 — 대부분 초가 형태의 가옥이 들어선 가운데 일부 부유층만 신식 주택을 지었다.","도시 외곽 — 나뭇가지와 가마니로 지은 토막에서 살아가는 사람들."],"ask":"세 장면이 같은 도시에 동시에 존재했다는 사실은 무엇을 말해 줄까요?","ans":"근대 도시의 <b>발전과 빈곤이 한 공간에 공존</b>했음을 보여 줍니다. 백화점과 자동차라는 근대적 외양은 주로 일본인 거주지인 <b>남촌</b>과 일부 부유층에 집중되었고, 한국인 거리인 <b>북촌</b>과 도시 외곽의 <b>토막촌</b>은 그 혜택에서 배제되었습니다.<br><br>따라서 이 시기의 도시화를 ‘한국이 발전했다’로 읽으면 안 됩니다. 도시 시설은 효율적인 식민 지배와 물자 수송을 위해 만들어진 것이었고, 도시 빈민의 상당수는 토지 조사 사업과 산미 증식 계획으로 <b>농촌에서 밀려난 농민</b>이었습니다."}],"keywords":["근대 도시","철도","항만","공업 도시","신작로","전차","백화점","남촌","북촌","토막민","화전민","토지 조사 사업","산미 증식 계획","소작료","장시"]});
+UNITS.push({"group":"Ⅰ-04 사회·문화의 변화와 대중 운동","no":2,"title":"일상의 변화와 대중문화","page":51,"id":"I-04-2","scenes":[{"yr":"1920 – 1930년대","t":"모던 걸, 모던 보이","html":"\n<p>1920~1930년대를 거치며 서양식 근대 문화가 빠르게 퍼졌습니다. 도시를 중심으로 들어온 근대 문물은 <span class=\"k\" data-t=\"의식주 생활의 변화\" data-d=\"옷 · 음식 · 집 등 일상생활 전반이 서양식 근대 문화의 영향을 받았습니다.\">의식주 생활</span>을 크게 바꾸었습니다.</p>\n<p>서양식 옷차림을 한 <span class=\"k\" data-t=\"모던 걸 · 모던 보이\" data-d=\"서양식 차림과 생활 방식을 따른 젊은이들. 일부 사람들은 이들을 ‘못된 걸’, ‘못된 보이’라 부르며 비판했습니다.\">모던 걸과 모던 보이</span>가 거리에 등장했습니다. 나팔 통바지와 폭넓은 넥타이, 붉은 입술과 굽 높은 구두는 화제인 동시에 비판의 대상이 되어, 일부에서는 이들을 <b>‘못된 걸’, ‘못된 보이’</b>라고 불렀습니다.</p>"},{"yr":"1920년대","t":"신문과 잡지의 시대","html":"\n<p>1910년대 한국인의 언론 활동을 금지했던 일제는 3·1 운동 이후 신문·잡지 발행을 허가했습니다. 《조선일보》·《동아일보》 같은 한국어 신문과 <span class=\"k\" data-t=\"잡지\" data-d=\"《개벽》, 《신여성》, 《별건곤》, 《삼천리》 등 다양한 한국어 잡지가 발행되었습니다.\">《개벽》·《신여성》·《별건곤》·《삼천리》</span> 등 잡지가 쏟아졌습니다.</p>\n<p>언론은 기사와 광고, 독자란을 통해 문화를 넓히고 새로운 사상을 소개했으며 민족 운동을 지원했습니다. 그러나 일제는 <span class=\"k\" data-t=\"언론 통제\" data-d=\"정간 · 압수 · 삭제로 신문과 잡지를 통제했습니다. ‘허용하되 통제한다’는 문화 정치의 방식 그대로입니다.\">정간·압수·삭제</span>로 끊임없이 통제했습니다.</p>"},{"yr":"1926 – 1930년대","t":"아리랑, 라디오, 유행가","html":"\n<p>1920년대 축음기와 음반이 보급되며 대중가요가 퍼졌습니다. <b>〈사의 찬미〉</b>(윤심덕), 〈목포의 눈물〉, 〈눈물 젖은 두만강〉이 대표적입니다. 1927년에는 라디오 방송국인 <span class=\"k\" data-t=\"경성 방송국(1927)\" data-d=\"1927년 개국한 라디오 방송국. 라디오 보급으로 대중가요의 인기가 더욱 높아졌습니다.\">경성 방송국</span>이 문을 열었습니다.</p>\n<p>공연 예술도 활발했습니다. 일본의 영향을 받은 <b>신파극</b>이 유행하는 가운데 토월회와 극예술 연구회 같은 극단이 생겼고, 전통 무용의 현대화에 힘쓴 <b>최승희</b>가 인기를 끌었습니다.</p>\n<p>가장 영향력이 컸던 대중오락은 <b>영화</b>였습니다. 1926년 단성사에서 개봉한 <span class=\"k\" data-t=\"나운규의 <아리랑>(1926)\" data-d=\"민족 정서를 바탕으로 식민지 현실의 아픔을 담아 큰 인기를 끈 영화입니다.\">나운규의 〈아리랑〉</span>은 민족 정서를 바탕으로 식민지 현실의 아픔을 담아 큰 인기를 얻었습니다.</p>\n<p>그러나 <span class=\"k\" data-t=\"중일 전쟁 이후의 간섭\" data-d=\"일제는 침략 전쟁을 선전하는 가요를 만들어 부르게 하는 등 대중문화에 직접 간섭했습니다.\">중일 전쟁 이후</span> 일제는 침략 전쟁을 선전하는 가요를 만들어 부르게 하는 등 대중문화에 노골적으로 간섭했습니다.</p>"}],"cards":[{"tag":"연도","hook":"26 영화,<br>27 라디오","why":"1926 <아리랑> 개봉 → 1927 경성 방송국 개국","t":"대중문화의 두 사건","li":["1926 나운규 <b><아리랑></b> — 단성사 개봉","1927 <b>경성 방송국</b> 개국","축음기 · 음반으로 대중가요 확산"]},{"tag":"유행가","hook":"사 · 목 · 두","why":"<사의 찬미> · <목포의 눈물> · <눈물 젖은 두만강>","t":"대표 대중가요","li":["<b><사의 찬미></b> — 윤심덕","<b><목포의 눈물></b>","<b><눈물 젖은 두만강></b>"]},{"tag":"잡지","hook":"개 · 신 ·<br>별 · 삼","why":"《개벽》·《신여성》·《별건곤》·《삼천리》","t":"1920년대 언론","li":["3·1 운동 이후 신문 · 잡지 발행 허가","《조선일보》 · 《동아일보》 창간","잡지 《개벽》 · 《신여성》 · 《별건곤》 · 《삼천리》","일제의 <b>정간 · 압수 · 삭제</b>는 계속"]},{"tag":"공연 예술","hook":"신파 · 토월 ·<br>최승희","why":"신파극 유행 / 토월회·극예술 연구회 / 무용가 최승희","t":"연극과 무용","li":["일본 영향의 <b>신파극</b> 유행","<b>토월회</b> · 극예술 연구회 등 극단","전통 무용의 현대화 — <b>최승희</b>"]},{"tag":"전시기 변화","hook":"노래도<br>징발되다","why":"중일 전쟁 이후 전쟁 선전 가요를 만들어 부르게 했다","t":"대중문화에 대한 간섭","li":["중일 전쟁(1937) 이후 통제 강화","침략 전쟁 선전 가요 제작 · 보급","문화 영역까지 전시 동원 대상"]}],"quiz":[{"type":"cloze","q":"1926년 단성사에서 개봉해 민족 정서로 큰 인기를 끈 나운규의 영화는 <b>( ? )</b>이다.","o":["<아리랑>","<사의 찬미>","<목포의 눈물>","<임자 없는 나룻배>"],"a":0,"e":"<b><아리랑></b>입니다. 식민지 현실의 아픔을 담아 당시 가장 영향력 있는 대중오락이 되었습니다.","trap":"<사의 찬미>는 윤심덕이 부른 대중가요입니다."},{"type":"choice","q":"1927년에 있었던 일로 옳은 것은?","o":["경성 방송국 개국","영화 <아리랑> 개봉","조선어 학회 사건","축음기 최초 도입"],"a":0,"e":"<b>경성 방송국</b>이 1927년 개국했습니다. <아리랑>은 1926년, 조선어 학회 사건은 1942년입니다.","trap":"1926/1927을 붙여 기억하되 순서를 헷갈리지 마세요."},{"type":"ox","q":"3·1 운동 이후 신문·잡지 발행이 허가되면서 일제의 언론 통제도 사라졌다.","a":1,"e":"발행은 허가되었지만 <b>정간·압수·삭제</b>를 통한 통제는 계속되었습니다.","trap":"‘허용하되 통제한다’는 문화 정치의 방식 그대로입니다."},{"type":"choice","q":"모던 걸·모던 보이에 대한 설명으로 옳은 것은?","o":["일제가 만들어 보급한 관제 조직이다","서양식 옷차림과 생활 방식을 따른 젊은이들로, ‘못된 걸·못된 보이’라 비판받기도 했다","농촌 계몽 운동의 주역이다","독립운동 단체의 별칭이다"],"a":1,"e":"서양식 근대 문화를 앞서 받아들인 젊은이들로, 화제인 동시에 <b>비판</b>의 대상이 되었습니다.","trap":"근대 문화 수용에 대한 당대의 시선이 엇갈렸다는 점이 출제 포인트입니다."},{"type":"ox","q":"중일 전쟁 이후 일제는 침략 전쟁을 선전하는 가요를 만들어 부르게 하는 등 대중문화에 간섭했다.","a":0,"e":"맞습니다. 전시 동원 체제는 인력·물자뿐 아니라 <b>문화</b>까지 통제 대상으로 삼았습니다.","trap":"민족 말살 정책과 묶어 기억하면 좋습니다."}],"sources":[{"h":"《동아일보》 독자란 ‘때의 소리’ 안내","from":"《동아일보》, 1921. 7. 8.","art":["독자의 소식을 모아서, 한편으로는 독자의 소식을 세상에 소개하며, 또 한편으로는 독자와 독자 사이의 의견을 소개하기 위해 ‘때의 소리’를 시작합니다. …… 한문을 섞지 말고 조선말로만 간단히 기록해 주시오."],"ask":"‘한문을 섞지 말고 조선말로만’ 써 달라고 한 이유는 무엇일까요?","ans":"더 많은 사람이 <b>읽고 쓸 수 있게</b> 하기 위해서입니다. 한문을 아는 사람은 소수였으므로, 조선말로만 쓰게 하면 보통 사람들도 신문에 참여할 수 있었습니다.<br><br>이는 두 가지를 보여 줍니다. 첫째, 1920년대 언론이 단순한 정보 전달을 넘어 <b>독자가 참여하는 공론의 장</b>을 만들려 했다는 점입니다. 둘째, 우리말과 글의 사용을 넓히려는 노력이 신문 지면에서부터 이루어졌다는 점으로, 이는 뒤에 살펴볼 <b>문맹 퇴치 운동</b>과 이어집니다."}],"keywords":["모던 걸","모던 보이","개벽","신여성","삼천리","정간","축음기","사의 찬미","목포의 눈물","경성 방송국","1927","신파극","토월회","최승희","나운규","아리랑","1926","단성사"]});
+UNITS.push({"group":"Ⅰ-04 사회·문화의 변화와 대중 운동","no":3,"title":"민족 문화 수호 운동","page":54,"id":"I-04-3","scenes":[{"yr":"1929 – 1931","t":"아는 것이 힘이다","html":"\n<p>1920년대 후반부터 언론 기관과 한글 연구 단체가 함께 <span class=\"k\" data-t=\"문맹 퇴치 운동\" data-d=\"한글을 보급해 글을 읽지 못하는 사람을 줄이려는 운동. 신문사가 앞장섰습니다.\">문맹 퇴치 운동</span>을 벌였습니다. 《조선일보》는 1929년부터 <b>‘아는 것이 힘이다, 배워야 산다’</b>는 구호 아래 한글 교재 《한글 원본》을 보급하고 강연회를 열었습니다.</p>\n<p>《동아일보》는 1931년부터 <span class=\"k\" data-t=\"브나로드 운동(1931)\" data-d=\"‘브나로드’는 ‘민중 속으로’를 뜻하는 러시아어. 문맹 퇴치와 미신 타파, 근검절약을 강조했습니다.\">브나로드 운동</span>을 폈습니다. ‘브나로드’는 러시아어로 <b>‘민중 속으로’</b>라는 뜻입니다.</p>\n<p>3·1 운동 이후 교육열은 높아졌지만 학교는 적고 수업료는 비쌌습니다. 그래서 학생과 청년들이 마을마다 <b>야학</b>과 한글 강습소를 열어 농촌을 계몽했습니다. 그러나 일제는 <span class=\"k\" data-t=\"운동 중단\" data-d=\"민족의식을 고취한다는 이유로 일제가 문맹 퇴치 운동을 중단시켰습니다.\">민족의식을 고취한다는 이유로 이 운동을 중단</span>시켰습니다.</p>"},{"yr":"1921 – 1942","t":"우리말을 지킨 사람들","html":"\n<p>일제는 일본어를 ‘국어’로 보급하며 일본어 교육을 강화했습니다. 그럼에도 우리말과 글이 지켜진 것은 학자들의 끈질긴 노력 덕분이었습니다.</p>\n<p>1921년 주시경의 제자들을 중심으로 <span class=\"k\" data-t=\"조선어 연구회(1921)\" data-d=\"주시경의 제자들이 조직. 《세종실록》 기록을 근거로 음력 9월 29일을 ‘가갸날’로 정했고, 이것이 오늘날 한글날의 시초입니다.\">조선어 연구회</span>가 조직되었습니다. 이들은 《세종실록》의 기록을 근거로 음력 9월 29일을 <b>‘가갸날’</b>로 정했는데, 이것이 한글날의 시초입니다. 뒤에 《훈민정음》 해례본이 발견되어 9월 상순 반포 사실이 밝혀지면서 광복 후 양력 10월 9일로 바뀌었습니다.</p>\n<p>조선어 연구회는 <span class=\"k\" data-t=\"조선어 학회\" data-d=\"조선어 연구회를 이어받은 단체. 한글 맞춤법 통일안과 표준어를 제정하고 《우리말 큰사전》 편찬을 추진했습니다.\">조선어 학회</span>로 이어져 <b>한글 맞춤법 통일안</b>과 표준어를 정하고 《우리말 큰사전》 편찬에 나섰습니다. 그러나 1942년 <span class=\"k\" data-t=\"조선어 학회 사건(1942)\" data-d=\"일제가 회원들을 대거 검거해 조선어 학회가 강제 해산되고 사전 편찬 작업도 중단되었습니다.\">조선어 학회 사건</span>으로 회원들이 검거되고 학회는 강제 해산되었습니다.</p>"},{"yr":"1920 – 1930년대","t":"역사를 두고 벌인 싸움","html":"\n<p>일제는 <span class=\"k\" data-t=\"식민 사관\" data-d=\"한국사의 주체적 · 발전적 측면을 부정한 왜곡된 역사관. 타율성론 · 정체성론 · 당파성론이 대표적입니다.\">식민 사관</span>으로 한국사를 왜곡해 식민 통치를 정당화하려 했습니다. 한국사가 주변국의 지배와 간섭으로 이루어졌다는 <b>타율성론</b>, 발전 없이 정체되어 있었다는 <b>정체성론</b>, 붕당 정치를 당파 싸움으로 규정한 <b>당파성론</b>이 그것입니다. 총독부는 <b>조선사 편수회</b>를 두고 《조선사》를 편찬했습니다.</p>\n<p>이에 맞서 한국 역사학계도 움직였습니다. <span class=\"k\" data-t=\"민족주의 사학\" data-d=\"‘민족’을 주체로 역사를 서술. 박은식은 《한국통사》 · 《한국독립운동지혈사》를, 신채호는 고대사 연구를 통해 민족의 주체성을 강조했습니다.\">민족주의 사학</span>의 박은식은 《한국통사》와 《한국독립운동지혈사》로 일제의 침략 과정과 독립운동을 기록했고, 신채호는 고대사 연구로 민족의 주체성을 밝혔습니다. 정인보·문일평·안재홍 등은 <b>조선학 운동</b>을 폈습니다.</p>\n<p><span class=\"k\" data-t=\"사회 경제 사학\" data-d=\"백남운 등이 한국사도 세계사의 보편적 발전 과정을 거쳤음을 밝혀 정체성론을 반박했습니다.\">사회 경제 사학</span>의 백남운은 한국사도 세계사의 보편적 발전 단계를 거쳤음을 밝혀 <b>정체성론</b>을 정면으로 반박했고, 실증 사학 계열은 <b>진단 학회</b>(1934)를 만들어 사료에 근거한 연구를 이어 갔습니다.</p>"},{"yr":"1926 – 1940년대","t":"붓으로 저항하다","html":"\n<p>문학에서도 갈림길이 뚜렷했습니다. 식민지 현실을 비판하고 독립의 염원을 담은 <span class=\"k\" data-t=\"저항 문학\" data-d=\"이상화 <빼앗긴 들에도 봄은 오는가>(1926), 심훈 <그날이 오면>(1930), 이육사 · 윤동주 등이 대표적입니다.\">저항 문학</span>이 있었던 한편, 일제의 식민 정책에 협조하거나 찬양한 <b>친일 문학</b>도 있었습니다.</p>\n<p>이상화의 〈빼앗긴 들에도 봄은 오는가〉(1926), 심훈의 〈그날이 오면〉(1930)이 대표적이며, <span class=\"k\" data-t=\"이육사\" data-d=\"일제에 저항하는 시로 식민지 민족의 슬픔과 광복의 염원을 알렸습니다. 여러 차례 옥살이를 했습니다.\">이육사</span>와 윤동주는 저항 시인의 상징이 되었습니다.</p>"}],"cards":[{"tag":"두 신문","hook":"조선 29,<br>동아 31","why":"《조선일보》 1929 문자 보급 운동 / 《동아일보》 1931 브나로드 운동","t":"문맹 퇴치 운동","li":["《조선일보》(1929) — ‘<b>아는 것이 힘이다, 배워야 산다</b>’, 《한글 원본》","《동아일보》(1931) — <b>브나로드</b>(‘민중 속으로’) 운동","야학 · 한글 강습소 운영","일제가 민족의식 고취를 이유로 중단시킴"]},{"tag":"한글 단체","hook":"21 연구회 →<br>42 사건","why":"1921 조선어 연구회 → 조선어 학회 → 1942 강제 해산","t":"우리말 지키기","li":["1921 <b>조선어 연구회</b>(주시경의 제자들)","‘<b>가갸날</b>’ 제정 → 한글날의 시초","조선어 학회 — <b>한글 맞춤법 통일안</b> · 표준어 · 《우리말 큰사전》","1942 <b>조선어 학회 사건</b>으로 강제 해산"]},{"tag":"식민 사관","hook":"타 · 정 · 당","why":"타율성론 · 정체성론 · 당파성론","t":"일제의 역사 왜곡","li":["<b>타</b>율성론 — 주체성 없이 지배받아 왔다","<b>정</b>체성론 — 발전 없이 정체되어 있었다","<b>당</b>파성론 — 늘 편을 갈라 싸웠다","조선사 편수회 · 《조선사》 편찬"]},{"tag":"우리 역사학","hook":"민족 · 사회 ·<br>실증","why":"민족주의 사학 / 사회 경제 사학 / 실증 사학 세 갈래","t":"식민 사관에 맞선 연구","li":["<b>민족주의</b> 사학 — 박은식(《한국통사》), 신채호, 조선학 운동","<b>사회 경제</b> 사학 — 백남운, <b>정체성론</b> 반박","<b>실증</b> 사학 — 진단 학회(1934)"]},{"tag":"저항 문학","hook":"들 · 날","why":"<빼앗긴 들에도 봄은 오는가>(1926) / <그날이 오면>(1930)","t":"문학의 저항과 협력","li":["이상화 <b><빼앗긴 들에도 봄은 오는가></b>(1926)","심훈 <b><그날이 오면></b>(1930)","<b>이육사</b> · 윤동주 — 저항 시인","일제에 협력한 <b>친일 문학</b>도 존재"]}],"quiz":[{"type":"cloze","q":"《동아일보》가 1931년부터 전개한, ‘민중 속으로’라는 뜻의 문맹 퇴치 운동은 <b>( ? )</b>이다.","o":["문자 보급 운동","브나로드 운동","물산 장려 운동","농촌 진흥 운동"],"a":1,"e":"<b>브나로드 운동</b>입니다. 《조선일보》의 문자 보급 운동(1929)과 구분하세요.","trap":"농촌 진흥 운동(1932)은 총독부가 편 관제 운동으로 성격이 정반대입니다."},{"type":"choice","q":"조선어 연구회·조선어 학회의 활동으로 옳지 않은 것은?","o":["‘가갸날’ 제정","한글 맞춤법 통일안 제정","《우리말 큰사전》 편찬 추진","《조선사》 편찬"],"a":3,"e":"《조선사》는 총독부의 <b>조선사 편수회</b>가 식민 사관에 따라 편찬한 것입니다.","trap":"‘조선어 학회’와 ‘조선사 편수회’는 이름만 비슷할 뿐 정반대 성격입니다."},{"type":"cloze","q":"1942년 일제가 회원들을 검거해 조선어 학회를 강제 해산시킨 사건을 <b>( ? )</b>이라 한다.","o":["조선어 학회 사건","진단 학회 사건","브나로드 사건","가갸날 사건"],"a":0,"e":"<b>조선어 학회 사건(1942)</b>입니다. 이로써 《우리말 큰사전》 편찬 작업도 중단되었습니다.","trap":"민족 말살 정책이 절정에 달한 시기와 겹칩니다."},{"type":"choice","q":"식민 사관의 논리로 보기 어려운 것은?","o":["타율성론","정체성론","당파성론","세계사적 보편성론"],"a":3,"e":"한국사도 세계사의 보편적 발전 과정을 거쳤다는 주장은 <b>백남운</b>의 사회 경제 사학으로, 오히려 정체성론을 반박한 것입니다.","trap":"‘반박 논리’를 식민 사관에 끼워 넣는 함정입니다."},{"type":"ox","q":"백남운은 한국사도 세계사의 보편적 발전 단계를 거쳤음을 밝혀 정체성론을 비판했다.","a":0,"e":"맞습니다. 사회 경제 사학의 대표적 성과로, 일제의 <b>정체성론</b>을 정면으로 반박했습니다.","trap":"박은식·신채호(민족주의 사학)와 계열이 다르다는 점을 구분하세요."},{"type":"choice","q":"저항 문학 작품과 작가가 바르게 연결된 것은?","o":["<빼앗긴 들에도 봄은 오는가> – 심훈","<그날이 오면> – 이상화","<빼앗긴 들에도 봄은 오는가> – 이상화","<그날이 오면> – 이육사"],"a":2,"e":"<b>이상화</b>의 〈빼앗긴 들에도 봄은 오는가〉(1926), <b>심훈</b>의 〈그날이 오면〉(1930)입니다.","trap":"작가와 작품을 뒤바꾸는 문항이 자주 나옵니다."}],"sources":[{"h":"저항 시 두 편","from":"이상화 〈빼앗긴 들에도 봄은 오는가〉(1926) / 심훈 〈그날이 오면〉(1930)","art":["지금은 남의 땅, 빼앗긴 들에도 봄은 오는가?","그날이 오면, 그날이 오면은 / 삼각산이 일어나 더덩실 춤이라도 추고 ……"],"ask":"두 작품에서 ‘빼앗긴 들’과 ‘그날’은 각각 무엇을 뜻할까요?","ans":"<b>‘빼앗긴 들’</b>은 국권을 잃은 조국, 곧 식민지가 된 우리 땅을 뜻합니다. 봄이라는 계절은 어김없이 오지만 그 땅이 이미 남의 것이 되었다는 물음을 던져, 자연의 순환과 대비되는 <b>식민지 현실의 비극</b>을 드러냅니다.<br><br><b>‘그날’</b>은 <b>광복의 날</b>입니다. 산이 일어나 춤을 춘다는 과장된 표현은 그날의 기쁨이 얼마나 클지를 나타내며, 동시에 그날이 아직 오지 않았다는 절박함을 드러냅니다. 같은 시기 이육사·윤동주의 시와 함께, 문학이 곧 저항의 방식이었음을 보여 줍니다."}],"keywords":["문맹 퇴치","조선일보","1929","한글 원본","브나로드","동아일보","1931","야학","조선어 연구회","1921","가갸날","조선어 학회","한글 맞춤법 통일안","우리말 큰사전","1942","식민 사관","타율성론","정체성론","당파성론","조선사 편수회","박은식","신채호","백남운","진단 학회","이육사","이상화","심훈"]});
+UNITS.push({"group":"Ⅰ-04 사회·문화의 변화와 대중 운동","no":4,"title":"다양한 분야의 대중 운동","page":58,"id":"I-04-4","scenes":[{"yr":"1920년대","t":"청년과 어린이","html":"\n<p>3·1 운동을 전후해 청년이 근대화의 주체로 떠올라 전국에 청년회가 조직되었습니다. 청년회는 강연회·토론회·운동회를 열고 야학을 운영하며 풍속 개선과 민중 계몽에 힘썼습니다. 사회주의를 받아들이며 점차 급진적으로 바뀌었고, <span class=\"k\" data-t=\"조선 청년 총동맹(1924)\" data-d=\"식민 교육을 비판하고 노동 운동 · 농민 운동을 적극 지원한 전국적 청년 조직입니다.\">조선 청년 총동맹(1924)</span>은 식민 교육을 비판하며 노동·농민 운동을 지원했습니다.</p>\n<p>아이들의 처지는 열악했습니다. 제대로 교육받지 못하고 공장과 농촌에서 힘든 노동에 시달렸습니다. 이에 <span class=\"k\" data-t=\"방정환과 천도교 소년회\" data-d=\"방정환은 아이들을 인격적으로 대우하자는 뜻에서 ‘어린이’라는 말을 쓸 것을 제안했습니다.\">방정환의 주도로 천도교 소년회</span>가 조직되어 소년 운동이 일어났습니다. 방정환은 아이들을 인격적으로 대우하자는 뜻에서 <b>‘어린이’</b>라는 말을 쓰자고 제안했고, 어린이날이 제정되고 잡지 《어린이》가 발간되었습니다.</p>"},{"yr":"1923 – 1930년대","t":"소작료를 내려라","html":"\n<p>1920년대 사회주의 확산으로 의식이 성장한 농민들은 식민지 지주제로 생존이 어려워지자 소작료 인하 등을 내걸고 <span class=\"k\" data-t=\"소작 쟁의\" data-d=\"소작 농민이 소작 조건 개선을 위해 벌인 투쟁.\">소작 쟁의</span>를 일으켰습니다.</p>\n<p>대표적인 것이 <span class=\"k\" data-t=\"암태도 소작 쟁의(1923~1924)\" data-d=\"전남 암태도 농민들이 고율 소작료에 맞서 벌인 쟁의. 일제 경찰이 지주 편에서 탄압했으나 농민들이 끝내 소작료 인하를 이끌어 냈습니다.\">암태도 소작 쟁의</span>(1923~1924)입니다. 전남 암태도 농민들이 높은 소작료를 걷는 지주에 맞섰고, 일제 경찰이 지주 편에서 농민들을 체포했지만 결국 <b>소작료 인하에 성공</b>했습니다. 이 승리는 전국의 농민 운동을 자극했습니다.</p>\n<p>조직도 갖춰졌습니다. 전국적인 농민·노동 운동 조직인 <b>조선 노농 총동맹</b>(1924)이 만들어졌고, 여기서 갈라져 나온 <b>조선 농민 총동맹</b>(1927)이 농민 운동을 이끌었습니다.</p>"},{"yr":"1929 – 1931","t":"공장에서 을밀대까지","html":"\n<p>노동자들은 임금 인상과 노동 시간 단축을 요구하며 노동 운동을 벌였습니다. 대표적인 것이 <span class=\"k\" data-t=\"원산 총파업(1929)\" data-d=\"원산에서 시작해 국내외로 알려진 일제 식민지 시기 최대 규모의 노동 쟁의입니다.\">원산 총파업</span>(1929)으로, 원산에서 시작해 국내외로 퍼진 최대 규모의 노동 쟁의였습니다.</p>\n<p>1931년 평양 평원 고무 공장 노동자들은 임금 삭감에 맞서 단식 파업에 들어갔고, <span class=\"k\" data-t=\"강주룡\" data-d=\"평양 평원 고무 공장 파업을 주도하며 을밀대 지붕 위에 올라가 농성했습니다. 한국 최초의 고공 농성으로 알려져 있습니다.\">강주룡</span>은 파업을 이끌며 <b>을밀대</b> 위에 올라가 농성했습니다. 한국 최초의 고공 농성이었습니다.</p>"},{"yr":"1923 – 1927","t":"저울처럼 평등하게","html":"\n<p>갑오개혁으로 신분제는 폐지되었지만 <span class=\"k\" data-t=\"백정에 대한 차별\" data-d=\"호적에 붉은 점을 표시하고, 백정 부모를 둔 자녀가 차별받는 등 사회적 차별이 계속되었습니다.\">백정에 대한 차별</span>은 여전했습니다. 호적에 붉은 점을 표시했고 자녀들도 차별을 받았습니다.</p>\n<p>이에 경남 진주의 백정들이 <span class=\"k\" data-t=\"조선 형평사(1923)\" data-d=\"저울(衡)처럼 평등한 세상을 만들자는 뜻. 언론과 사회주의 계열의 지지를 받아 전국으로 확산되었습니다.\">조선 형평사</span>를 조직해, 저울처럼 평등한 세상을 만들자는 <b>형평 운동</b>을 벌였습니다(1923). 언론과 사회주의 계열의 지지를 받아 전국으로 퍼졌고, 그 결과 호적에서 백정의 신분 표시가 삭제되는 등 제도적 차별이 완화되었습니다. 다만 이를 반대하는 ‘반(反)형평’ 움직임이 있을 만큼 편견은 쉽게 사라지지 않았습니다.</p>\n<p>여성 운동도 활발했습니다. 근대 교육을 받은 <b>‘신여성’</b>들이 여성 해방과 차별 철폐를 주장했고, 1927년 신간회 결성에 발맞춰 민족주의와 사회주의 세력이 연대해 <span class=\"k\" data-t=\"근우회(1927)\" data-d=\"신간회의 자매 단체 격인 여성 운동 단체. 김활란 등 기독교계와 허정숙 등 사회주의 인사가 함께 결성했습니다.\">근우회</span>를 결성했습니다. 김활란 등 기독교계와 허정숙 등 사회주의 인사가 함께했고, 여성 교육·조혼 폐지·임금 차별 철폐를 내걸었습니다.</p>"}],"cards":[{"tag":"연도 세트","hook":"23 · 27 · 29","why":"1923 암태도·형평사 / 1927 근우회 / 1929 원산 총파업","t":"대중 운동 연표","li":["1923 <b>암태도 소작 쟁의</b> · <b>조선 형평사</b>(진주)","1924 조선 노농 총동맹 · 조선 청년 총동맹","1927 <b>근우회</b> · 조선 농민 총동맹","1929 <b>원산 총파업</b>"]},{"tag":"소년 운동","hook":"어린이라<br>부르자","why":"방정환이 인격 존중의 뜻으로 제안한 말","t":"소년 운동","li":["<b>방정환</b> 주도, <b>천도교 소년회</b> 조직","‘<b>어린이</b>’라는 말 사용 제안","어린이날 제정, 잡지 《어린이》 발간"]},{"tag":"농민 운동","hook":"암태도가<br>이겼다","why":"경찰이 지주 편에 섰는데도 소작료 인하를 얻어 낸 승리 사례","t":"암태도 소작 쟁의(1923~1924)","li":["전남 암태도, 고율 소작료에 맞선 쟁의","일제 경찰이 지주 편에서 농민 체포","끝내 <b>소작료 인하</b> 성공 → 전국 농민 운동 자극"]},{"tag":"노동 운동","hook":"원산 →<br>을밀대","why":"1929 원산 총파업(최대 규모) / 1931 강주룡 고공 농성","t":"노동 운동","li":["<b>원산 총파업</b>(1929) — 식민지 시기 최대 규모","요구 — 임금 인상, 노동 시간 단축","<b>강주룡</b>(1931) — 평양 평원 고무 공장, 을밀대 고공 농성"]},{"tag":"형평 운동","hook":"저울 형(衡)","why":"저울처럼 평등한 세상 — 이름에 목표가 들어 있다","t":"형평 운동(1923)","li":["경남 <b>진주</b>에서 <b>조선 형평사</b> 조직","백정에 대한 사회적 차별 철폐 요구","언론 · 사회주의 계열의 지지로 전국 확산","호적의 신분 표시 삭제 등 성과"]},{"tag":"여성 운동","hook":"신간회 옆<br>근우회","why":"1927년 같은 해, 같은 연대 방식(민족주의+사회주의)","t":"근우회(1927)","li":["신간회 결성에 발맞춘 여성 운동 단체","<b>김활란</b>(기독교계) · <b>허정숙</b>(사회주의) 등 참여","여성 교육 · 조혼 폐지 · <b>임금 차별 철폐</b> 요구"]}],"quiz":[{"type":"cloze","q":"1923년 경남 진주에서 백정에 대한 차별 철폐를 내걸고 조직된 단체는 <b>( ? )</b>이다.","o":["조선 형평사","근우회","조선 노농 총동맹","천도교 소년회"],"a":0,"e":"<b>조선 형평사</b>입니다. 저울(衡)처럼 평등한 세상을 만들자는 뜻에서 형평 운동이라 불렀습니다.","trap":"‘형평’의 말뜻을 물으면 저울=평등입니다."},{"type":"choice","q":"암태도 소작 쟁의에 대한 설명으로 옳은 것은?","o":["일제 경찰의 지원으로 쉽게 해결되었다","농민들이 투쟁 끝에 소작료 인하를 얻어 냈다","아무 성과 없이 끝났다","노동자들이 임금 인상을 요구한 쟁의이다"],"a":1,"e":"경찰이 지주 편에서 농민들을 체포했지만, 농민들은 끝내 <b>소작료 인하</b>에 성공했고 이 승리가 전국 농민 운동을 자극했습니다.","trap":"소작 쟁의(농민)와 파업(노동자)을 구분하세요."},{"type":"cloze","q":"1929년 원산에서 시작되어 국내외로 알려진, 식민지 시기 최대 규모의 노동 쟁의는 <b>( ? )</b>이다.","o":["암태도 소작 쟁의","원산 총파업","평원 고무 공장 파업","광주 학생 항일 운동"],"a":1,"e":"<b>원산 총파업(1929)</b>입니다. 평원 고무 공장 파업(1931)은 강주룡의 을밀대 고공 농성으로 유명합니다.","trap":"두 노동 쟁의의 연도와 장소를 구분해 두세요."},{"type":"choice","q":"방정환의 활동으로 옳은 것은?","o":["조선 형평사 조직","천도교 소년회를 조직하고 ‘어린이’라는 말을 제안","근우회 결성 주도","원산 총파업 지도"],"a":1,"e":"<b>천도교 소년회</b>를 조직하고, 아이들을 인격적으로 대우하자는 뜻에서 <b>‘어린이’</b>라는 말을 쓰자고 제안했습니다.","trap":"어린이날 제정, 잡지 《어린이》 발간도 함께 기억하세요."},{"type":"ox","q":"근우회는 신간회와 같은 해에 민족주의·사회주의 세력이 연대해 결성한 여성 운동 단체이다.","a":0,"e":"맞습니다. 1927년 결성되었고 김활란 등 기독교계와 허정숙 등 사회주의 인사가 함께했습니다.","trap":"근우회 행동 강령도 사료로 자주 나옵니다."},{"type":"ox","q":"형평 운동의 결과 호적에서 백정의 신분 표시가 삭제되는 등 제도적 차별이 완화되었다.","a":0,"e":"맞습니다. 다만 형평 운동을 반대하는 ‘반(反)형평’ 움직임도 있었을 만큼 사회적 편견은 쉽게 사라지지 않았습니다.","trap":"‘신분제 폐지=차별 소멸’이 아니라는 점이 이 단원의 핵심입니다."}],"sources":[{"h":"근우회 행동 강령","from":"《동아일보》, 1929. 7. 25.","art":["1. 여성에 대한 사회적·법률적 일체 차별 철폐","2. 일체 봉건적 인습과 미신 타파","3. 조혼 폐지 및 결혼의 자유","6. 부인 노동의 임금 차별 철폐 및 산전·산후 임금 지불","7. 부인 및 소년공의 위험 노동 및 야근 금지"],"ask":"이 강령이 다루는 문제를 두 갈래로 나누어 설명해 보세요.","ans":"두 갈래로 나뉩니다. 첫째는 <b>봉건적 인습에 대한 저항</b>입니다. 조혼 폐지와 결혼의 자유, 미신 타파 요구는 가부장제 같은 전통적 관습에서 여성을 해방하려는 것입니다.<br><br>둘째는 <b>노동자로서의 권리 요구</b>입니다. 임금 차별 철폐, 산전·산후 임금 지불, 위험 노동과 야근 금지는 공장에서 일하던 여성 노동자의 현실을 반영합니다.<br><br>즉 근우회는 여성 문제를 ‘신분·관습’과 ‘계급·노동’ 양쪽에서 함께 다루었고, 이는 근우회가 <b>민족주의 세력과 사회주의 세력의 연대</b>로 만들어진 단체였기 때문입니다."}],"keywords":["조선 청년 총동맹","방정환","천도교 소년회","어린이","소작 쟁의","암태도","1923","조선 노농 총동맹","원산 총파업","1929","강주룡","을밀대","형평 운동","조선 형평사","진주","백정","신여성","근우회","1927","김활란","허정숙"]});
+UNITS.push({"group":"Ⅰ-05 광복을 위한 노력","no":1,"title":"한중 연대와 민족 운동 세력의 결집","page":63,"id":"I-05-1","scenes":[{"yr":"1930년대 초","t":"같은 적을 둔 두 나라","html":"\n<p>1931년 만주 사변으로 일본이 중국 동북 지역을 장악하자, 만주의 독립군과 중국 항일 무장 세력은 <span class=\"k\" data-t=\"한중 연합 작전\" data-d=\"일본이라는 공동의 적에 맞서 한국 독립군과 중국 항일군이 함께 벌인 작전입니다.\">한중 연합 작전</span>을 폈습니다. 적이 같아졌기 때문입니다.</p>\n<p>북만주에서는 <span class=\"k\" data-t=\"지청천의 한국 독립군\" data-d=\"북만주에서 활동. 쌍성보 · 대전자령 · 동경성 전투에서 승리했습니다.\">지청천의 한국 독립군</span>이 <b>쌍성보 전투</b>와 <b>대전자령 전투</b>에서 큰 승리를 거두었습니다. 남만주에서는 <span class=\"k\" data-t=\"양세봉의 조선 혁명군\" data-d=\"남만주에서 활동. 영릉가 · 흥경성 전투에서 승리했습니다.\">양세봉의 조선 혁명군</span>이 <b>영릉가 전투</b>와 <b>흥경성 전투</b>에서 이겼습니다.</p>"},{"yr":"1935 – 1938","t":"흩어진 힘을 하나로","html":"\n<p>만주에서 무장 투쟁을 이어 가기 어려워지자 독립군들은 <b>중국 관내</b>로 이동해 여러 항일 전선을 하나로 묶으려 했습니다. 그 결과 1935년 난징에서 김원봉의 의열단이 중심이 되고 조소앙·지청천 등이 참여한 <span class=\"k\" data-t=\"조선 민족 혁명당(1935)\" data-d=\"민족 혁명당 · 한국 민족 혁명당으로도 불립니다. 김구는 참여하지 않았고, 조소앙 · 지청천 등 민족주의계 일부는 의열단이 당을 주도하자 탈당했습니다.\">조선 민족 혁명당</span>이 결성되었습니다.</p>\n<p>그러나 김구는 참여하지 않았고, 조소앙·지청천 등 민족주의계 일부는 의열단이 당을 주도하자 탈당했습니다. <b>통합은 완전하지 않았습니다.</b></p>\n<p>1937년 중일 전쟁이 일어나자 조선 민족 혁명당은 중도 좌파 단체들과 함께 난징에서 <b>조선 민족 전선 연맹</b>을 만들었고, 이듬해 우한에서 산하 무장 조직인 <span class=\"k\" data-t=\"조선 의용대(1938)\" data-d=\"중국 관내 최초의 한인 무장 부대. 중국 국민당의 지원을 받아 일본군에 대한 심리전, 포로 심문, 후방 공작을 맡았습니다.\">조선 의용대</span>를 창설했습니다. <b>중국 관내 최초의 한인 무장 부대</b>였습니다.</p>\n<p>조선 의용대는 중국 국민당의 지원을 받아 심리전과 포로 심문, 후방 공작을 맡았습니다. 그러나 더 적극적인 투쟁을 원한 많은 대원은 만주와 가까운 <b>화북</b> 지방으로 옮겨 갔습니다.</p>"},{"yr":"1940","t":"임시 정부, 군대를 갖다","html":"\n<p>김구는 한국 국민당을 세우고 한국광복운동단체연합회를 조직한 뒤, 이를 기반으로 1940년 <span class=\"k\" data-t=\"한국 독립당(1940)\" data-d=\"김구 계열이 결집해 결성한 정당. 대한민국 임시 정부를 통해 항일 운동을 전개했습니다.\">한국 독립당</span>을 결성했습니다. 한국 독립당은 대한민국 임시 정부를 통해 항일 운동을 이어 갔습니다.</p>\n<p>같은 해 임시 정부는 중국 국민당 정부와 교섭해 <span class=\"k\" data-t=\"한국광복군(1940)\" data-d=\"지청천을 총사령관으로 창설된 대한민국 임시 정부의 정규군입니다.\">지청천을 총사령관으로 하는 한국광복군</span>을 창설했습니다. 뒤에 <b>조선 의용대 일부가 합류</b>하면서 임시 정부는 좌우익을 아우르게 되었습니다.</p>"},{"yr":"1936 – 1940","t":"만주의 또 다른 전선","html":"\n<p>만주의 사회주의 계열 한국인들은 중국 공산당과 함께 동북 인민 혁명군을 조직했고, 이는 <span class=\"k\" data-t=\"동북 항일 연군\" data-d=\"동북 인민 혁명군이 재조직된 부대. 소속 한국인 무장 부대들이 유격 활동과 국내 진공 작전을 벌였습니다.\">동북 항일 연군</span>으로 재조직되었습니다.</p>\n<p>이들 한국인 부대는 활발한 유격 활동과 함께 <b>국내 진공 작전</b>도 폈습니다. 1937년 일부 유격대가 국경을 넘어 함경남도 <span class=\"k\" data-t=\"보천보 습격(1937)\" data-d=\"동북 항일 연군 소속 한국인 부대가 국경을 넘어 함경남도 보천보를 공격한 사건. 국내 진공 작전의 대표 사례입니다.\">보천보</span>를 공격한 것이 대표적입니다.</p>\n<p>그러나 일본군의 대공세로 활동이 어려워지자, 남은 세력 대부분은 1940년 무렵 <b>소련</b>으로 이동했습니다.</p>"}],"cards":[{"tag":"한중 연합","hook":"북 지청천,<br>남 양세봉","why":"북만주=한국 독립군(지청천) / 남만주=조선 혁명군(양세봉)","t":"1930년대 한중 연합 작전","li":["<b>지청천</b> 한국 독립군(북만주) — <b>쌍성보 · 대전자령</b>","<b>양세봉</b> 조선 혁명군(남만주) — <b>영릉가 · 흥경성</b>","공동의 적 일본에 맞선 한중 연대"]},{"tag":"통합 시도","hook":"35 당,<br>38 대","why":"1935 조선 민족 혁명당(당) → 1938 조선 의용대(부대)","t":"중국 관내의 결집","li":["1935 난징 <b>조선 민족 혁명당</b> — 김원봉 의열단 중심","김구 불참, 조소앙 · 지청천 탈당 → 완전한 통합 실패","1937 조선 민족 전선 연맹","1938 우한 <b>조선 의용대</b> — 중국 관내 <b>최초</b>의 한인 무장 부대"]},{"tag":"1940년 두 가지","hook":"당 하나,<br>군 하나","why":"1940년에 한국 독립당(정당)과 한국광복군(군대)이 함께 만들어졌다","t":"1940년의 임시 정부","li":["<b>한국 독립당</b> 결성 — 김구 계열 결집","<b>한국광복군</b> 창설 — 총사령관 <b>지청천</b>","뒤에 조선 의용대 일부 합류 → 좌우익 통합"]},{"tag":"만주 사회주의 계열","hook":"37년<br>보천보","why":"동북 항일 연군의 국내 진공 작전 = 보천보 습격(1937)","t":"동북 항일 연군","li":["동북 인민 혁명군 → <b>동북 항일 연군</b>으로 재조직","유격 활동과 <b>국내 진공 작전</b>","1937 함경남도 <b>보천보</b> 공격","일본군 대공세로 1940년 무렵 소련으로 이동"]},{"tag":"인물 정리","hook":"원봉 · 청천 ·<br>세봉 · 구","why":"김원봉(의용대) · 지청천(광복군) · 양세봉(조선 혁명군) · 김구(한국 독립당)","t":"헷갈리는 인물 4명","li":["<b>김원봉</b> — 의열단 → 조선 민족 혁명당 → 조선 의용대","<b>지청천</b> — 한국 독립군 → <b>한국광복군 총사령관</b>","<b>양세봉</b> — 조선 혁명군(남만주)","<b>김구</b> — 한인 애국단 → 한국 독립당"]}],"quiz":[{"type":"choice","q":"1930년대 한중 연합 작전에서 부대와 전투가 바르게 연결된 것은?","o":["한국 독립군 – 영릉가 전투","조선 혁명군 – 쌍성보 전투","한국 독립군 – 대전자령 전투","조선 혁명군 – 청산리 대첩"],"a":2,"e":"지청천의 <b>한국 독립군</b>은 쌍성보·<b>대전자령</b>·동경성 전투에서, 양세봉의 <b>조선 혁명군</b>은 영릉가·흥경성 전투에서 승리했습니다.","trap":"부대와 전투를 뒤바꾸는 문항이 가장 자주 나옵니다. 청산리는 1920년입니다."},{"type":"cloze","q":"1938년 우한에서 창설된, 중국 관내 최초의 한인 무장 부대는 <b>( ? )</b>이다.","o":["한국광복군","조선 의용대","한국 독립군","동북 항일 연군"],"a":1,"e":"<b>조선 의용대</b>입니다. 조선 민족 전선 연맹 산하 조직으로, 중국 국민당의 지원을 받았습니다.","trap":"한국광복군은 1940년 임시 정부가 창설한 부대입니다."},{"type":"ox","q":"조선 민족 혁명당(1935)에는 김구를 비롯한 모든 민족 운동 세력이 참여해 완전한 통합이 이루어졌다.","a":1,"e":"김구는 참여하지 않았고, 조소앙·지청천 등 민족주의계 일부는 의열단이 당을 주도하자 <b>탈당</b>했습니다. 통합은 완전하지 않았습니다.","trap":"‘통일 전선 결성=완전 통합’으로 읽으면 틀립니다."},{"type":"choice","q":"1940년에 일어난 일로 옳은 것을 모두 고르면?","o":["한국 독립당 결성과 한국광복군 창설","조선 의용대 창설과 보천보 습격","조선 민족 혁명당 결성","동북 항일 연군 조직"],"a":0,"e":"1940년에 김구 계열이 <b>한국 독립당</b>을 결성했고, 임시 정부가 지청천을 총사령관으로 <b>한국광복군</b>을 창설했습니다.","trap":"조선 의용대 1938, 보천보 1937, 조선 민족 혁명당 1935입니다."},{"type":"cloze","q":"1937년 동북 항일 연군의 한국인 부대가 국경을 넘어 공격한 함경남도의 지역은 <b>( ? )</b>이다.","o":["보천보","봉오동","청산리","훙커우"],"a":0,"e":"<b>보천보</b>입니다. 동북 항일 연군의 국내 진공 작전을 보여 주는 대표 사례입니다.","trap":"봉오동·청산리는 1920년 만주에서의 전투입니다."},{"type":"ox","q":"한국광복군의 초대 총사령관은 지청천이었다.","a":0,"e":"맞습니다. 지청천은 1930년대 초 북만주에서 한국 독립군을 이끌었던 인물이기도 합니다.","trap":"김원봉은 조선 의용대를 이끌었고, 뒤에 광복군에 합류합니다."}],"sources":[{"h":"조선 의용대 창립","from":"1938년 중국 우한, 조선 의용대 창립 기념식 자료","art":["창립식에서 한국과 중국은 힘을 합쳐 일본에 맞서기로 결의했다.","조선 의용대는 중국 국민당의 지원을 받아 일본군에 대한 심리전, 포로 심문, 후방 공작 활동을 전개했다."],"ask":"조선 의용대의 의의와, 많은 대원이 화북으로 이동한 이유를 설명해 보세요.","ans":"<b>의의</b>는 <b>중국 관내 최초의 한인 무장 부대</b>라는 점입니다. 만주에서의 무장 투쟁이 어려워진 상황에서, 중국 관내로 옮긴 독립운동 세력이 통일 전선(조선 민족 전선 연맹)을 만들고 그 산하에 실제 <b>군사 조직</b>을 갖추었다는 데 의미가 있습니다. 한중 연대의 성과이기도 합니다.<br><br><b>화북 이동의 이유</b>는 활동의 성격 때문입니다. 조선 의용대의 임무는 심리전·포로 심문·후방 공작 등 <b>간접적인 지원 활동</b>에 머물렀는데, 많은 대원은 일본군과 직접 싸우기를 원했습니다. 그래서 만주와 가까워 실전이 가능한 <b>화북</b>으로 이동했고, 이들은 뒤에 조선 독립 동맹의 <b>조선 의용군</b>으로 이어집니다. 한편 남은 일부는 1940년대에 <b>한국광복군</b>에 합류했습니다."}],"keywords":["한중 연합 작전","지청천","한국 독립군","쌍성보","대전자령","양세봉","조선 혁명군","영릉가","흥경성","조선 민족 혁명당","1935","김원봉","조선 민족 전선 연맹","조선 의용대","1938","우한","한국 독립당","한국광복군","1940","동북 항일 연군","보천보","1937"]});
+UNITS.push({"group":"Ⅰ-05 광복을 위한 노력","no":2,"title":"건국 준비 활동과 연합국의 한국 독립 확인","page":66,"id":"I-05-2","scenes":[{"yr":"1941 – 1945","t":"한국광복군, 전선에 서다","html":"\n<p>1941년 일제가 태평양 전쟁을 일으키자 대한민국 임시 정부는 <span class=\"k\" data-t=\"대일 선전 포고(1941)\" data-d=\"임시 정부가 일본에 정식으로 선전 포고를 하고 연합군과 합동 작전을 폈습니다. 연합국의 일원으로 싸웠다는 근거가 됩니다.\">대일 선전 포고</span>를 하고 연합군과 합동 작전을 폈습니다.</p>\n<p>한국광복군은 영국군의 요청으로 <span class=\"k\" data-t=\"인도 · 미얀마 전선\" data-d=\"일본군 포로 심문, 전단 살포 같은 선전 활동, 정보 수집 등을 담당했습니다.\">인도·미얀마 전선</span>에 대원을 보내 포로 심문, 전단 살포, 정보 수집을 맡았습니다. <b>김준엽·장준하</b>처럼 일본군에 끌려갔다 탈출한 청년들도 광복군에 합류했습니다.</p>\n<p>태평양 전쟁이 끝나갈 무렵 광복군 일부는 미국 전략 첩보국(<span class=\"k\" data-t=\"OSS 특수 훈련\" data-d=\"미국 전략 첩보국(OSS)의 특수 훈련. 무전 기술 등을 익힌 요원을 중심으로 국내 정진군을 조직했습니다.\">OSS</span>)의 특수 훈련을 받았습니다. 임시 정부는 훈련을 마친 요원으로 <b>국내 정진군</b>을 만들어 <span class=\"k\" data-t=\"국내 진공 작전\" data-d=\"국내로 들어가 일본군과 싸울 계획이었으나, 일본의 항복으로 실행되지 못했습니다. ‘계획했으나 실행되지 못함’이 핵심입니다.\">국내 진공 작전</span>을 계획했지만, <b>일본의 항복으로 실행되지 못했습니다.</b></p>"},{"yr":"1942 – 1944","t":"국내외에서 나라를 준비하다","html":"\n<p>1942년 조선 의용대와 한인 사회주의자들은 화북에서 <span class=\"k\" data-t=\"조선 독립 동맹(1942)\" data-d=\"위원장은 김두봉. 민족 통일 전선을 지향했고, 산하 무장 조직으로 조선 의용군을 두었습니다.\">조선 독립 동맹</span>을 결성하고 <b>김두봉</b>을 위원장으로 뽑았습니다. 산하 무장 조직이 <b>조선 의용군</b>입니다.</p>\n<p>국내에서는 여운형이 비밀리에 <span class=\"k\" data-t=\"조선 건국 동맹(1944)\" data-d=\"여운형이 조직. 민족주의자와 사회주의자를 아우른 민족 연합 전선으로, 전국 10개 도에 지방 조직을 갖추었습니다.\">조선 건국 동맹</span>을 조직했습니다(1944). 일제의 패망을 확신하고 <b>건국을 준비</b>한 단체로, 민족주의자와 사회주의자를 아우른 민족 연합 전선이었으며 중앙 조직과 함께 전국 10개 도에 지방 조직을 두었습니다.</p>\n<p>조선 건국 동맹은 무장봉기를 계획하고 국외 세력과 손잡으려 했습니다. 화북의 <b>조선 독립 동맹</b>과 연계하고 충칭의 <b>임시 정부</b>와도 연락하려 노력했습니다. 국내와 국외, 좌와 우가 광복을 앞두고 서로를 향해 움직이고 있었던 것입니다.</p>"},{"yr":"1943 – 1945","t":"“적절한 절차를 거쳐”","html":"\n<p>제2차 세계 대전에서 연합국의 승리가 유력해지자, 1943년 미국·영국·중국의 정상이 이집트에 모여 <span class=\"k\" data-t=\"카이로 회담(1943)\" data-d=\"미 · 영 · 중 정상이 참여. 카이로 선언에서 한국의 독립을 국제적으로 처음 약속했습니다.\">카이로 회담</span>을 열었습니다.</p>\n<p>카이로 선언에서 세 나라는 일본이 무조건 항복할 때까지 싸우기로 뜻을 모으고, 한국인의 노예 상태에 유의해 <span class=\"k\" data-t=\"‘적절한 절차를 거쳐’\" data-d=\"한국의 즉각적 독립이 아니라 일정한 과정을 거친 독립을 뜻합니다. 뒤에 신탁 통치 논의로 이어지는 단서가 됩니다.\">적절한 절차를 거쳐</span> 한국을 자유 독립하게 할 것을 확인했습니다. <b>한국의 독립이 국제적으로 처음 약속된 순간</b>이었습니다.</p>\n<p>다만 ‘적절한 절차를 거쳐’라는 표현은 <b>즉각적인 독립이 아니라는</b> 뜻이기도 했습니다. 이 단서는 광복 이후 문제로 되돌아옵니다.</p>\n<p>1945년 2월 미국·영국·소련 정상이 만난 <b>얄타 회담</b>에서는 독일 패망 이후의 문제가 논의되었고, 같은 해 <b>포츠담 선언</b>에서 카이로 선언의 내용이 다시 확인되었습니다.</p>"}],"cards":[{"tag":"광복군 활동","hook":"인도 · 미얀마<br>그리고 OSS","why":"영국군과는 인도·미얀마 전선, 미국과는 OSS 훈련","t":"한국광복군의 활동","li":["1941 임시 정부 <b>대일 선전 포고</b>","영국군 요청 → <b>인도 · 미얀마</b> 전선 파견","포로 심문 · 전단 살포 · 정보 수집","미국 <b>OSS</b> 특수 훈련 → 국내 정진군"]},{"tag":"아쉬운 결말","hook":"계획했으나<br>못 했다","why":"국내 진공 작전은 일본의 항복으로 실행되지 못했다","t":"국내 진공 작전","li":["OSS 훈련을 마친 요원으로 <b>국내 정진군</b> 조직","국내로 진입해 일본군과 싸울 계획","<b>일본의 항복으로 실행되지 못함</b>"]},{"tag":"세 조직","hook":"동맹 · 동맹 ·<br>광복군","why":"조선 독립 동맹(화북) · 조선 건국 동맹(국내) · 한국광복군(충칭)","t":"광복 직전의 세 세력","li":["<b>조선 독립 동맹</b>(1942, 화북) — 김두봉, 조선 의용군","<b>조선 건국 동맹</b>(1944, 국내) — <b>여운형</b>, 10개 도 조직","<b>한국광복군</b>(충칭) — 임시 정부 정규군","서로 연계를 시도"]},{"tag":"국제 회담","hook":"카 → 얄 → 포","why":"1943 카이로 → 1945.2 얄타 → 1945 포츠담","t":"연합국의 한국 독립 약속","li":["<b>카</b>이로 회담(1943, 미 · 영 · 중) — 한국 독립 <b>최초</b> 약속","<b>얄</b>타 회담(1945. 2., 미 · 영 · 소)","<b>포</b>츠담 선언(1945) — 카이로 선언 재확인"]},{"tag":"결정적 문구","hook":"적절한 절차<br>= 즉시 아님","why":"카이로 선언의 단서가 뒤에 신탁 통치 논의로 이어진다","t":"카이로 선언의 단서","li":["“한국인의 노예 상태에 유의해”","“<b>적절한 절차를 거쳐</b> 자유 독립하게 할 것”","즉각적 독립이 아니라는 뜻","광복 이후 문제로 되돌아옴"]}],"quiz":[{"type":"cloze","q":"1944년 국내에서 여운형이 비밀리에 조직해 건국을 준비한 단체는 <b>( ? )</b>이다.","o":["조선 독립 동맹","조선 건국 동맹","한국 독립당","조선 민족 혁명당"],"a":1,"e":"<b>조선 건국 동맹</b>입니다. 민족주의자와 사회주의자를 아우른 민족 연합 전선으로 전국 10개 도에 지방 조직을 두었습니다.","trap":"조선 독립 동맹(1942)은 화북에서 김두봉을 위원장으로 결성된 단체입니다."},{"type":"choice","q":"한국광복군의 활동으로 옳지 않은 것은?","o":["임시 정부의 대일 선전 포고 후 연합군과 합동 작전","영국군 요청으로 인도·미얀마 전선에 파견","미국 OSS의 특수 훈련","국내 진공 작전을 실행해 일본군을 몰아냄"],"a":3,"e":"국내 진공 작전은 <b>계획되었으나 일본의 항복으로 실행되지 못했습니다</b>.","trap":"‘계획’과 ‘실행’을 바꿔 놓는 것이 이 단원 최대의 함정입니다."},{"type":"choice","q":"한국의 독립을 국제적으로 처음 약속한 회담은?","o":["카이로 회담","얄타 회담","포츠담 회담","파리 강화 회의"],"a":0,"e":"<b>카이로 회담(1943)</b>입니다. 미국·영국·중국 정상이 참여했습니다.","trap":"얄타(1945. 2.)와 포츠담(1945)은 그 뒤의 회담입니다."},{"type":"ox","q":"카이로 선언은 한국의 즉각적이고 무조건적인 독립을 약속했다.","a":1,"e":"“<b>적절한 절차를 거쳐</b>” 자유 독립하게 한다고 했습니다. 즉각적 독립이 아니라는 단서가 붙은 것이며, 이는 뒤에 신탁 통치 논의로 이어집니다.","trap":"이 문구는 서술형 단골입니다. 반드시 그대로 인용할 수 있어야 합니다."},{"type":"cloze","q":"1942년 화북에서 결성된 조선 독립 동맹의 위원장은 <b>( ? )</b>이며, 산하 무장 조직은 조선 의용군이다.","o":["김두봉","여운형","김원봉","김구"],"a":0,"e":"<b>김두봉</b>입니다. 조선 의용대와 한인 사회주의자들이 결성했습니다.","trap":"여운형은 조선 건국 동맹(국내, 1944)입니다."},{"type":"ox","q":"조선 건국 동맹은 국외의 조선 독립 동맹, 충칭의 임시 정부와 연계하려 노력했다.","a":0,"e":"맞습니다. 광복을 앞두고 국내외의 좌·우 세력이 서로 손을 잡으려 움직이고 있었습니다.","trap":"광복 이후의 분단을 미리 전제하고 읽으면 이 시기의 통합 노력을 놓치게 됩니다."}],"sources":[{"h":"카이로 선언","from":"1943년, 미국·영국·중국 정상 회담","art":["세 나라는 일본이 무조건 항복할 때까지 싸울 것을 결의한다.","앞의 세 나라는 한국인의 노예 상태에 유의해, 적절한 절차를 거쳐 한국을 자유 독립하게 할 것을 확인한다."],"ask":"이 선언의 의의와 한계를 각각 설명해 보세요.","ans":"<b>의의</b>는 한국의 독립이 <b>국제적으로 처음 약속</b>되었다는 점입니다. 임시 정부의 대일 선전 포고와 한국광복군의 연합군 합동 작전, 그리고 오랜 독립운동이 국제 사회에서 인정받은 결과이기도 합니다. 이 약속은 1945년 <b>포츠담 선언</b>에서 다시 확인됩니다.<br><br><b>한계</b>는 “<b>적절한 절차를 거쳐</b>”라는 단서입니다. 즉각적인 독립이 아니라 일정한 과정을 거친 독립을 뜻하는 표현으로, 한국인의 자치 능력을 낮게 본 시각이 담겨 있습니다. 이 문구는 광복 이후 <b>신탁 통치</b> 논의로 이어지며 큰 갈등의 씨앗이 됩니다."}],"keywords":["대일 선전 포고","1941","한국광복군","인도","미얀마","김준엽","장준하","OSS","국내 정진군","국내 진공 작전","조선 독립 동맹","1942","김두봉","조선 의용군","조선 건국 동맹","1944","여운형","카이로 회담","1943","적절한 절차","얄타","포츠담"]});
+/* ═══ 검증 장치용 추가 데이터 ═══ */
+const EXTRA = {};
+
+EXTRA["I-01-1"] = {
+recall:[
+ {q:"조선 총독이 행사한 네 가지 권한을 모두 쓰시오.", a:["입법 사법 행정 군사","입법사법행정군사","입법·사법·행정·군사"], key:["입법","사법","행정","군사"], hint:"연상어 「입사행군」", e:"총독은 입법·사법·행정에 더해 <b>군사권</b>까지 행사했습니다."},
+ {q:"헌병 분대장이나 경찰서장이 재판 없이 처벌할 수 있게 한 1910년의 법령은?", a:["범죄 즉결례","범죄즉결례","즉결례"], hint:"‘즉시 결정’이라는 뜻", e:"<b>범죄 즉결례(1910)</b>입니다. 재판 절차 자체를 생략했습니다."},
+ {q:"한국인에게만 태형을 적용한 1912년의 법령은?", a:["조선 태형령","조선태형령","태형령"], hint:"제13조에 적용 대상이 명시", e:"<b>조선 태형령(1912)</b>. 제13조에 “조선인에 한해 적용한다”고 못 박았습니다."},
+ {q:"군인인 헌병이 일반 경찰 업무까지 담당한 제도의 이름은?", a:["헌병 경찰제","헌병경찰제","헌병 경찰 제도"], hint:"1910년대 무단 통치의 상징", e:"<b>헌병 경찰제</b>. 지배가 군사적 성격을 띠었음을 보여 줍니다."},
+ {q:"1911년 공포되어 일본어와 일본 역사를 ‘국어’·‘국사’로 가르치게 한 법령은?", a:["제1차 조선 교육령","1차 조선 교육령","조선 교육령"], hint:"교육 관련 법령", e:"<b>제1차 조선 교육령(1911)</b>입니다."},
+ {q:"1919년 기준 일본인과 한국인의 취학률을 각각 쓰시오. (숫자만, 예: 00.0 / 0.0)", a:["91.5 3.7","915 37","91.5% 3.7%"], key:["91.5","3.7"], hint:"‘열에 아홉 대 백에 셋’", e:"일본인 <b>91.5%</b>, 한국인 <b>3.7%</b>입니다."},
+ {q:"1910년대에 유일하게 남겨진 한국어 신문(총독부 기관지)의 이름은?", a:["매일신보","매일 신보"], hint:"1920년대 동아·조선일보와 대비", e:"<b>《매일신보》</b>만 남기고 나머지 한국어 신문은 폐간했습니다."},
+ {q:"총독부가 한국인의 정치 참여를 선전하려고 설치했으나 실권이 없던 자문 기관은?", a:["중추원"], hint:"이름만 ‘중추’", e:"<b>중추원</b>. 참여한 한국인도 이완용·송병준 등 친일파가 대부분이었습니다."}
+],
+fix:[
+ {s:"조선 총독은 ⟦입법⟧·⟦사법⟧·⟦행정⟧권을 가졌으나 ⟦군사권⟧은 조선 주둔군 사령관이 행사했다.", a:3, right:["군사권도 행사했다","군사권까지 행사했다","군사권도 가졌다","군사권"], e:"총독은 <b>군사에 관한 권한까지</b> 직접 행사했습니다. 권한을 셋으로 줄이는 것이 대표적 오답 유형입니다."},
+ {s:"일제는 ⟦1912년⟧ 조선 태형령을 제정해 ⟦한국인과 일본인 모두⟧에게 ⟦태형⟧을 적용했으며, 이는 ⟦재판 없이⟧ 집행되었다.", a:1, right:["한국인에게만","조선인에 한해","한국인만"], e:"제13조에 “<b>조선인에 한해</b> 적용한다”고 명시되어 있습니다. 명백한 민족 차별 법령입니다."},
+ {s:"1910년대 일제는 ⟦언론·출판⟧과 ⟦집회·결사⟧의 자유를 ⟦일부 허용⟧했고, ⟦《매일신보》⟧만을 남겨 두었다.", a:2, right:["허용하지 않았다","전혀 허용하지 않았다","불허했다","금지했다"], e:"1910년대에는 <b>아예 허용하지 않았습니다</b>. ‘일부 허용’은 1920년대 문화 정치의 표현입니다."},
+ {s:"제1차 조선 교육령에 따라 일본인 소학교는 ⟦6년제⟧, 한국인 보통학교는 ⟦6년제⟧였으며 한국인에게는 주로 ⟦초등·실업 교육⟧이 실시되었다.", a:1, right:["4년제","4년"], e:"한국인 <b>보통학교는 4년제</b>로 2년 짧았습니다. ‘6년 대 4년’ 짝으로 외우세요."},
+ {s:"일제는 애국 계몽 단체와 학회를 해산시켰으나 친일 단체인 ⟦일진회⟧는 ⟦그대로 존속⟧시켰고, 관리와 ⟦교사⟧에게 ⟦제복과 칼⟧을 착용하게 했다.", a:1, right:["해산시켰다","함께 해산시켰다","해산"], e:"친일 단체인 <b>일진회마저 해산</b>시켰습니다. 어떤 조직도 남기지 않으려 한 통제의 강도를 보여 줍니다."}
+],
+rubric:[
+ ["제13조를 지목했는가","‘조선인에 한해 적용’ = 민족 차별임을 지적했는가","범죄 즉결례와 연결해 ‘재판 없이’ 집행됨을 언급했는가","사법 절차가 무력화된 폭력적 통치라고 마무리했는가"],
+ ["‘국민’이 일본 제국의 신민을 뜻함을 밝혔는가","목적 ① 일본어 보급과 동화를 썼는가","목적 ② 초등·실업 교육으로 고등 교육을 차단했음을 썼는가","보통학교 4년제 또는 취학률 수치를 근거로 들었는가"],
+ ["두 사례가 독립운동과 무관한 일상 행위임을 지적했는가","통제가 일상생활 전반에 미쳤음을 언급했는가","재판 없는 즉결 처벌이라는 점을 덧붙였는가"]
+]
+};
+
+EXTRA["I-01-2"] = {
+recall:[
+ {q:"일제가 무단 통치를 접고 ‘문화 정치’로 방향을 바꾼 직접적 계기가 된 사건은?", a:["3·1 운동","3.1 운동","삼일 운동","31 운동"], hint:"1919년", e:"<b>3·1 운동(1919)</b>입니다. 통치 방식 전환 문제의 정답은 언제나 이것입니다."},
+ {q:"1925년에 제정되어 사상과 표현의 자유를 억압한 법은?", a:["치안 유지법","치안유지법"], hint:"‘문화’ 정치기의 탄압법", e:"<b>치안 유지법(1925)</b>. 문화 정치가 위장이었음을 보여 주는 증거입니다."},
+ {q:"1920년대에 창간된 두 한국어 신문의 이름을 쓰시오.", a:["동아일보 조선일보","조선일보 동아일보"], key:["동아일보","조선일보"], hint:"검열·정간의 대상이 됨", e:"<b>《동아일보》</b>와 <b>《조선일보》</b>입니다. 창간은 허용되었지만 검열은 계속되었습니다."},
+ {q:"문화 정치기에 규정은 바뀌었으나 실제로는 한 명도 임명되지 않은 자리는?", a:["문관 총독","문관출신 총독","문관"], hint:"‘규정 변경’과 ‘실제 임명’의 차이", e:"<b>문관 총독</b>. 식민 통치가 끝날 때까지 단 한 명도 임명되지 않았습니다."},
+ {q:"1920년대 지방에 설치되었으나 의결 권한 없이 자문 역할만 한 두 기구를 쓰시오.", a:["도 평의회 부 면 협의회","도평의회 부면협의회"], key:["도 평의회","협의회"], hint:"선거는 있었지만 납세액 제한", e:"<b>도 평의회</b>와 <b>부·면 협의회</b>입니다. 선거권은 일정액 이상 납세자에게만 주어졌습니다."},
+ {q:"문화 정치의 본질을 네 글자로 표현하면?", a:["민족 분열","민족분열","민족 분열 정책"], hint:"친일 세력을 길러 내부를 갈라놓음", e:"<b>민족 분열</b> 정책입니다. 서술형에 이 표현을 그대로 쓰세요."},
+ {q:"윌슨의 14개조 평화 원칙에 담긴, 피지배 민족이 스스로 미래를 결정해야 한다는 원칙은?", a:["민족 자결주의","민족자결주의","민족 자결"], hint:"승전국 식민지에는 적용되지 않음", e:"<b>민족 자결주의</b>. 동유럽 등 일부에만 적용되어 한국은 대상이 되지 못했습니다."}
+],
+fix:[
+ {s:"3·1 운동 이후 일제는 ⟦헌병 경찰제⟧를 폐지하고 ⟦보통 경찰제⟧를 실시했으며, 그 결과 경찰의 수도 ⟦크게 줄었다⟧.", a:2, right:["늘었다","오히려 늘었다","증가했다","더 늘었다"], e:"제도만 바뀌었을 뿐 경찰 수는 <b>오히려 늘었습니다</b>. 문화 정치가 위장이었다는 대표 근거입니다."},
+ {s:"⟦1925년⟧ 제정된 ⟦치안 유지법⟧은 사상과 표현의 자유를 ⟦보장⟧하기 위한 법이었다.", a:2, right:["억압","탄압","억압하기 위한","제한"], e:"치안 유지법은 사상·표현의 자유를 <b>억압</b>하고 민족 운동과 사회주의 운동 탄압을 강화한 법입니다."},
+ {s:"⟦도 평의회⟧와 ⟦부·면 협의회⟧는 의원 일부를 선거로 뽑았고 ⟦의결 권한⟧을 가진 기구였다.", a:2, right:["자문 역할만 했다","의결 권한이 없었다","자문 기구였다","자문"], e:"<b>의결 권한 없이 자문 역할만</b> 했습니다. 1910년대 중추원과 성격이 같습니다."},
+ {s:"제1차 세계 대전에서 일본은 ⟦영일 동맹⟧을 근거로 ⟦연합국⟧으로 참전해 승리했고, ⟦국제 연맹⟧에서 ⟦식민지를 모두 잃었다⟧.", a:3, right:["상임 이사국이 되었다","식민지를 넓혔다","독일의 태평양 식민지를 위임받았다"], e:"식민지를 잃고 배상금을 문 것은 <b>독일</b>입니다. 일본은 상임 이사국이 되고 지배 영역을 넓혔습니다."}
+],
+rubric:[
+ ["제5조에 민족 자결주의가 담겼음을 밝혔는가","적용 범위가 동유럽 등 일부에 그쳤음을 지적했는가","일본이 승전국이라 한국은 대상이 아니었음을 설명했는가","그럼에도 3·1 운동의 배경이 되었음을 덧붙였는가"]
+]
+};
+
+EXTRA["I-01-3"] = {
+recall:[
+ {q:"일본의 침략 확대 과정을 세 사건과 연도로 순서대로 쓰시오.", a:["만주 사변 1931 중일 전쟁 1937 태평양 전쟁 1941"], key:["만주 사변","1931","중일 전쟁","1937","태평양 전쟁","1941"], hint:"연상어 「만 → 중 → 태」", e:"1931 <b>만주 사변</b> → 1937 <b>중일 전쟁</b> → 1941 <b>태평양 전쟁</b>."},
+ {q:"1938년 제정되어 인적·물적 자원을 전쟁에 동원할 근거가 된 법은?", a:["국가 총동원법","국가총동원법"], hint:"제4조 징용, 제8조 물자 통제", e:"<b>국가 총동원법(1938)</b>입니다."},
+ {q:"1940년 일제가 성과 이름을 일본식으로 바꾸도록 강요한 정책은?", a:["창씨개명","창씨 개명"], hint:"불응 시 배급·입학·취업 불이익", e:"<b>창씨개명(1940)</b>입니다."},
+ {q:"가정을 10호씩 묶어 주민을 감시하고 물자를 배급한 말단 조직은?", a:["애국반"], hint:"국민정신 총동원 조선 연맹의 말단", e:"<b>애국반</b>입니다. ‘10호’라는 숫자도 함께 기억하세요."},
+ {q:"군인 동원 제도를 연도와 함께 세 단계로 쓰시오.", a:["지원병제 1938 학도 지원병제 1943 징병제 1944"], key:["1938","학도","1943","징병","1944"], hint:"연상어 「지 → 학 → 징」", e:"1938 육군 특별 <b>지원병제</b> → 1943 <b>학도 지원병제</b> → 1944 <b>징병제</b>."},
+ {q:"죄를 지을 ‘가능성’만으로 미리 가둘 수 있게 한 1941년의 법령은?", a:["조선 사상범 예방 구금령","사상범 예방 구금령","예방 구금령"], hint:"1936년 보호 관찰령과 짝", e:"<b>조선 사상범 예방 구금령(1941)</b>입니다. 1936년은 보호 관찰령입니다."},
+ {q:"일본에도 없던 것을 한국인에게만 외우도록 강제한 맹세문의 이름은?", a:["황국 신민 서사","황국신민서사"], hint:"‘내선일체’ 구호와 어긋나는 증거", e:"<b>황국 신민 서사</b>입니다."},
+ {q:"1940년 일제가 폐간시킨 두 한국어 신문은?", a:["동아일보 조선일보","조선일보 동아일보"], key:["동아일보","조선일보"], hint:"1920년대에 창간되었던 신문", e:"<b>《동아일보》</b>와 <b>《조선일보》</b>가 1940년 폐간되었습니다."}
+],
+fix:[
+ {s:"일제는 ⟦내선일체⟧를 내세워 한국인을 ⟦황국 신민⟧으로 만들려 했고, ⟦1938년⟧ 조선 교육령을 개정해 한국어와 한국사 과목을 ⟦필수화⟧했다.", a:3, right:["사실상 폐지","폐지","없앴다","사실상 없앴다"], e:"한국어와 한국사 과목을 <b>사실상 폐지</b>하고 학교·관공서에서 한국어 사용을 금지했습니다."},
+ {s:"⟦국민 징용령⟧에 따라 동원된 한국인은 ⟦국내에만⟧ 배치되었으며, 그 수는 ⟦100만 명⟧이 넘었다.", a:1, right:["국외로도","일본 등 국외로","국외에도"], e:"일본을 비롯한 <b>국외로만 100만 명 이상</b>이 동원되어 탄광·공사장·공장에서 강제 노동에 시달렸습니다."},
+ {s:"일본군 ‘위안부’ 문제는 ⟦중일 전쟁⟧ 이후 ⟦처음 시작⟧되었으며, 동원된 여성들은 ⟦중국·동남아시아⟧ 전선에 배치되었다.", a:1, right:["확대되었다","더욱 조직적으로 확대","조직적으로 확대되었다"], e:"일본군은 <b>1930년대 초부터</b> 군 위안소를 운영했고, 전쟁이 확대되자 더욱 조직적으로 <b>확대</b>했습니다. ‘시작’이 아니라 ‘확대’입니다."},
+ {s:"창씨개명을 따르지 않은 한국인은 ⟦식량 배급⟧에서 제외되고 ⟦자녀 입학⟧을 거부당했으며 ⟦태형⟧에 처해지기도 했다.", a:2, right:["취업 불이익","취업에서 불이익","취업 제한"], e:"태형(조선 태형령)은 <b>1910년대 무단 통치기</b>의 형벌입니다. 창씨개명 불응에는 배급·입학·<b>취업</b> 불이익을 주었습니다."},
+ {s:"대공황 이후 산업 기반이 약하고 식민지가 적었던 ⟦이탈리아·독일·일본⟧에서 ⟦파시즘⟧이 대두했고, 이들은 ⟦뉴딜 정책⟧으로 위기를 넘으려 했다.", a:2, right:["대외 침략","내부 결속과 대외 침략","침략 전쟁"], e:"뉴딜 정책은 <b>미국</b>의 대응입니다. 파시즘 국가들은 내부 결속과 <b>대외 침략</b>으로 위기를 넘으려 했습니다."}
+],
+rubric:[
+ ["목적 ① 민족의식 말살과 동화를 썼는가","‘대일본 제국의 신민’이라는 표현을 근거로 들었는가","목적 ② 전쟁 동원 준비를 썼는가","‘인고 단련’ 등 제3조를 근거로 들었는가","일본 본토에는 없던 차별적 강요임을 지적했는가"]
+]
+};
+/* ═══ Ⅰ-02 ═══ */
+EXTRA["I-02-1"]={
+recall:[
+ {q:"1910년부터 1918년까지 일제가 지세 확보와 일본인의 토지 소유를 위해 실시한 사업은?", a:["토지 조사 사업","토지조사사업"], hint:"기한부 신고주의", e:"<b>토지 조사 사업(1910~1918)</b>입니다."},
+ {q:"토지 조사 사업의 목적 두 가지를 쓰시오.", a:["지세 확보 일본인 토지 소유"], key:["지세","일본인"], hint:"돈과 땅", e:"① <b>지세</b>를 안정적으로 확보해 통치 재정 기반 마련 ② <b>일본인</b>의 토지 소유를 쉽게 하기 위함."},
+ {q:"총독부가 국유지로 편입한 토지를 넘겨받아 관리·매각한 대표적 기관은?", a:["동양 척식 주식회사","동척"], hint:"나석주 의거의 대상", e:"<b>동양 척식 주식회사</b>입니다."},
+ {q:"1910년 회사 설립에 조선 총독의 허가를 받도록 한 법령은?", a:["회사령"], hint:"1920년에 폐지", e:"<b>회사령(1910)</b>. 1920년 폐지되어 신고제로 바뀝니다."},
+ {q:"1914년 완공되어 X 자형 간선 철도망을 완성한 두 노선은?", a:["경원선 호남선","호남선 경원선"], key:["경원선","호남선"], hint:"경부·경의 다음", e:"<b>경원선</b>과 <b>호남선</b>입니다."},
+ {q:"통감부가 세운 한국은행을 개편해 화폐를 발행한 기관의 이름은?", a:["조선은행","조선 은행"], hint:"조선은행권 발행", e:"<b>조선은행</b>입니다. 산업 개발 자금은 조선 식산 은행이 담당했습니다."},
+ {q:"1911년 17.0%였던 한국인 공업 회사 납입 자본액 비중은 1917년 몇 %로 떨어졌는가? (숫자만)", a:["12.7","127"], hint:"일본인은 32.0 → 83.2", e:"<b>12.7%</b>로 떨어졌고, 일본인 비중은 32.0%에서 <b>83.2%</b>로 급증했습니다."}
+],
+fix:[
+ {s:"토지 조사 사업은 ⟦소유권⟧을 확정하면서 농민이 대대로 경작해 온 ⟦관행상의 권리⟧도 ⟦함께 인정⟧했고, 총독부의 ⟦지세 수입⟧은 크게 늘었다.", a:2, right:["인정하지 않았다","인정하지 않음","불인정"], e:"소유권만 확정하고 <b>경작 관행은 인정하지 않았습니다</b>. 이 때문에 많은 농민이 권리를 잃었습니다."},
+ {s:"⟦회사령⟧은 회사 설립을 ⟦신고제⟧로 규정했으며, ⟦1920년⟧에 폐지되었다.", a:1, right:["허가제","총독의 허가"], e:"1910년 회사령은 <b>허가제</b>였습니다. 1920년 폐지되면서 신고제로 바뀝니다. 방향을 뒤집지 마세요."},
+ {s:"일제가 놓은 철도와 도로는 ⟦항구⟧로 이어져 ⟦한국의 물자⟧를 실어 냈고, 남북으로 뻗은 간선 철도망은 ⟦만주⟧까지 닿아 ⟦한국인의 편의⟧를 높였다.", a:3, right:["대륙 침략의 발판","침략의 발판","대륙 침략"], e:"간선 철도망은 <b>대륙 침략의 발판</b>이 되었습니다. ‘근대 시설=발전’으로 읽으면 안 됩니다."},
+ {s:"토지 조사 사업으로 늘어난 ⟦국유지⟧는 ⟦동양 척식 주식회사⟧나 ⟦일본인 지주⟧에게 팔렸고, 사업 기간은 ⟦1920년부터 1934년⟧까지였다.", a:3, right:["1910년부터 1918년","1910~1918"], e:"토지 조사 사업은 <b>1910~1918년</b>입니다. 1920~1934년은 산미 증식 계획입니다."}
+],
+rubric:[["기한부 신고주의(제4조)를 설명했는가","신고하지 못한 토지·관행상 경작지가 국유지로 편입된 결과를 썼는가","회사령이 허가제이며 해산까지 명할 수 있었음을 지적했는가","한국인 자본 비중 17.0%→12.7% 등 수치를 근거로 들었는가"]]
+};
+
+EXTRA["I-02-2"]={
+recall:[
+ {q:"1920년부터 1934년까지 일본의 쌀 부족을 한국에서 해결하려 한 정책은?", a:["산미 증식 계획","산미증식계획"], hint:"쌀 소동이 배경", e:"<b>산미 증식 계획(1920~1934)</b>입니다."},
+ {q:"산미 증식 계획의 배경이 된, 일본에서 쌀값 폭등으로 일어난 사건은?", a:["쌀 소동","쌀소동"], hint:"도시화·산업화로 쌀 수요 급증", e:"<b>쌀 소동</b>입니다."},
+ {q:"1930년대 일제가 방직 공장 원료 확보를 위해 남부에는 면화를, 북부에는 양을 기르게 한 정책은?", a:["남면북양 정책","남면북양"], hint:"이름에 답이 들어 있음", e:"<b>남면북양 정책</b>입니다."},
+ {q:"노구치 재벌이 함경남도 흥남에 세운 대표적 공장의 이름은?", a:["조선 질소 비료 공장","조선질소비료공장","질소 비료 공장"], hint:"부전강 수력 발전소와 함께", e:"<b>조선 질소 비료 공장</b>(1927)입니다. 흥남은 신흥 공업 도시가 되었습니다."},
+ {q:"1932년부터 일제가 근검절약을 내세워 추진한 관제 농촌 운동은?", a:["농촌 진흥 운동","농촌진흥운동"], hint:"가난을 개인 탓으로", e:"<b>농촌 진흥 운동(1932~)</b>입니다."},
+ {q:"1934년 소작 기간을 3년 이상으로 정하도록 한 법령은?", a:["조선 농지령","농지령"], hint:"고율 소작료는 손대지 않음", e:"<b>조선 농지령(1934)</b>입니다."},
+ {q:"1937년 소련이 연해주 한국인을 중앙아시아로 강제 이주시켰을 때의 인원은? (숫자만, 예: 00만)", a:["17만","170000","17"], hint:"이주 중 11,000여 명 사망", e:"약 <b>17만 명</b>이며 이주 과정에서 11,000여 명이 목숨을 잃었습니다."},
+ {q:"1923년 한국인 학살이 벌어진, 일본에서 일어난 자연재해의 이름은?", a:["간토 대지진","관동 대지진","간토대지진"], hint:"허위 사실 유포", e:"<b>간토 대지진(1923)</b>입니다."}
+],
+fix:[
+ {s:"산미 증식 계획으로 쌀 ⟦생산량⟧은 계획만큼 늘지 않았으나 일본으로의 ⟦반출⟧은 예정대로 이루어져, 한국인 1인당 쌀 소비량은 ⟦늘어났다⟧.", a:2, right:["줄었다","감소했다","줄어들었다"], e:"1인당 쌀 소비량은 <b>줄어</b> 만주에서 들여온 잡곡으로 끼니를 때웠습니다."},
+ {s:"⟦수리 조합비⟧와 ⟦비룟값⟧ 등 산미 증식 계획의 비용은 ⟦총독부⟧가 부담했다.", a:2, right:["농민","농민이 부담","농민에게 전가"], e:"비용은 <b>농민</b>에게 전가되었고 지주들은 소작료까지 올렸습니다."},
+ {s:"1930년대 식민지 공업화는 ⟦북부 지방⟧을 중심으로 ⟦일본 독점 자본⟧이 주도했고, 그 결과 한국 경제의 일본 종속은 ⟦완화⟧되었다.", a:2, right:["심해졌다","더 심해졌다","강화되었다"], e:"공업화로 일본 종속은 오히려 <b>더 심해졌고</b> 이익도 일본 자본에 집중되었습니다."},
+ {s:"⟦조선 농지령⟧은 소작 기간을 ⟦3년 이상⟧으로 정했으나 ⟦고율의 소작료⟧ 문제까지 ⟦함께 해결⟧했다.", a:3, right:["다루지 않았다","손대지 않았다","해결하지 못했다"], e:"고율 소작료와 지세 전가 문제는 <b>다루지 않아</b> 한계가 뚜렷했습니다."},
+ {s:"⟦회사령⟧이 ⟦1920년⟧ 폐지된 것은 ⟦한국인 기업⟧의 성장을 돕기 위한 조치였다.", a:2, right:["일본 자본","일본 자본의 진출","일본 기업"], e:"목적은 축적된 <b>일본 자본</b>의 한국 진출을 돕기 위한 것이었습니다."}
+],
+rubric:[["소작 기간 3년 이상 의무화라는 도움을 썼는가","지주의 자의적 소작권 박탈을 막았음을 지적했는가","고율 소작료 문제를 다루지 않았다는 한계를 썼는가","지세 전가 관행이 그대로였음을 언급했는가","소작 쟁의 무마 성격임을 덧붙였는가"]]
+};
+
+EXTRA["I-02-3"]={
+recall:[
+ {q:"일제가 한국을 대륙 침략에 필요한 군수 물자 공급 기지로 삼으려 한 정책은?", a:["병참 기지화 정책","병참기지화 정책","병참 기지화"], hint:"1937년 중일 전쟁이 기준", e:"<b>병참 기지화 정책</b>입니다."},
+ {q:"전시 통제 경제기에 집중 지원을 받은 세 공업 분야는?", a:["금속 기계 화학"], key:["금속","기계","화학"], hint:"전쟁 물자를 만드는 산업", e:"<b>금속·기계·화학</b> 공업입니다."},
+ {q:"1938년 제정되어 인적·물적 자원을 통제·운용할 근거가 된 법은?", a:["국가 총동원법","국가총동원법"], hint:"제4조 징용, 제8조 물자", e:"<b>국가 총동원법(1938)</b>입니다."},
+ {q:"생산한 곡식을 헐값에 당국에 의무적으로 넘기게 한 제도는?", a:["미곡 공출제","공출제","공출"], hint:"‘내어놓을 공(供)’", e:"<b>미곡 공출제</b>입니다. 받는 쪽은 식량 배급제입니다."},
+ {q:"금속 공출의 대상이 된 물건을 세 가지만 쓰시오.", a:["놋그릇 가마솥 불상"], key:["놋그릇","솥","불상"], hint:"밥그릇부터 절의 물건까지", e:"농기구·<b>놋그릇</b>·<b>가마솥</b>은 물론 교회의 종과 사찰의 <b>불상</b>까지 빼앗았습니다."},
+ {q:"전시에 군량미를 마련하려고 중단되었던 정책을 다시 시행했는데, 그 정책의 이름은?", a:["산미 증식 계획","산미증식계획"], hint:"1920~1934년에도 있었던 정책", e:"<b>산미 증식 계획</b>을 재개했습니다. 두 번 등장한다는 점이 시험 포인트입니다."}
+],
+fix:[
+ {s:"⟦국가 총동원법⟧ 제1조는 ⟦인적 자원⟧만을 통제 대상으로 삼았고, 제8조는 ⟦물자의 생산·배급⟧에 관한 명령 권한을 규정했다.", a:1, right:["인적·물적 자원","인적 물적 자원","인적과 물적 자원"], e:"제1조는 <b>인적·물적 자원</b>을 모두 통제·운용한다고 명시했습니다."},
+ {s:"전시 통제 경제로 ⟦군수 산업⟧이 성장하는 한편 ⟦소비재 산업⟧은 ⟦크게 발전⟧했고, 한국인 공장은 문을 닫았다.", a:2, right:["위축되었다","위축","쇠퇴했다"], e:"소비재 산업은 <b>위축</b>되었고 군수 산업에 끼지 못한 한국인 공장은 폐업했습니다."},
+ {s:"일제는 전쟁 자금을 마련하려고 한국인에게 ⟦강제 저축⟧과 ⟦국방헌금⟧을 ⟦자율에 맡겼다⟧.", a:2, right:["강요했다","강요","강제했다"], e:"강제 저축과 국방헌금을 <b>강요</b>했습니다."},
+ {s:"⟦병참 기지화 정책⟧은 ⟦1931년 만주 사변⟧ 이후 본격화되었으며 ⟦군수 물자⟧ 공급을 목적으로 했다.", a:1, right:["1937년 중일 전쟁","중일 전쟁","1937"], e:"전시 통제 경제와 병참 기지화의 기준 시점은 <b>1937년 중일 전쟁</b>입니다."}
+],
+rubric:[["제4조를 인적 동원으로 해석했는가","국민 징용령·지원병제·징병제 등 구체적 사례를 들었는가","제8조를 물적 동원으로 해석했는가","공출과 배급이라는 구체적 사례를 들었는가"]]
+};
+/* ═══ Ⅰ-03 ═══ */
+EXTRA["I-03-1"]={
+recall:[
+ {q:"3·1 운동의 배경이 된, 도쿄 유학생들이 1919년 발표한 선언은?", a:["2·8 독립 선언","2.8 독립 선언","28 독립 선언"], hint:"3·1 운동의 직접적 도화선", e:"<b>2·8 독립 선언(1919)</b>입니다."},
+ {q:"신한 청년당이 파리 강화 회의에 대표로 파견한 인물은?", a:["김규식"], hint:"뒤에 임시 정부 전권 대사", e:"<b>김규식</b>입니다."},
+ {q:"3월 1일 민족 대표 33인이 독립 선언식을 한 장소와, 학생·시민이 모인 장소를 각각 쓰시오.", a:["태화관 탑골 공원"], key:["태화관","탑골"], hint:"둘을 바꾸면 오답", e:"민족 대표는 <b>태화관</b>, 학생·시민은 <b>탑골 공원</b>입니다."},
+ {q:"1919년 4월 일본군이 만세 시위 주민을 학살한 경기도의 지역은?", a:["제암리"], hint:"교회에 모아 놓고 학살", e:"<b>제암리</b>입니다."},
+ {q:"3·1 운동의 결과를 세 가지로 쓰시오.", a:["문화 정치 임시 정부 세계 약소민족"], key:["문화 정치","임시 정부","약소민족"], hint:"연상어 「문·임·세」", e:"① <b>문화 정치</b>로 통치 전환 ② 대한민국 <b>임시 정부</b> 수립의 계기 ③ 세계 <b>약소민족</b> 운동에 자극."},
+ {q:"북간도 대종교 계열의 중광단은 뒤에 어떤 부대로 발전했는가?", a:["북로 군정서","북로군정서"], hint:"청산리 대첩의 주역", e:"<b>북로 군정서</b>로 발전했습니다."},
+ {q:"연해주 블라디보스토크의 한인 집단 거주지 이름은?", a:["신한촌"], hint:"권업회의 근거지", e:"<b>신한촌</b>입니다."},
+ {q:"3·1 운동의 참여 인원은 대략 몇 명인가? (숫자만, 예: 000만)", a:["100만","1067866","106만"], hint:"국사편찬위원회 집계 1,067,866명", e:"<b>100만 명</b>이 넘습니다(1,067,866명)."}
+],
+fix:[
+ {s:"3·1 운동은 ⟦고종⟧의 장례식에 즈음해 계획되었고, ⟦민족 대표 33인⟧은 ⟦탑골 공원⟧에서 독립 선언식을 한 뒤 연행되었다.", a:2, right:["태화관"], e:"민족 대표는 <b>태화관</b>에서 선언식을 했습니다. 탑골 공원은 학생·시민이 모인 곳입니다."},
+ {s:"3·1 운동은 ⟦도시⟧에서 시작해 ⟦농촌⟧으로 확산되었고, 3월 말~4월 초 절정기에는 ⟦농민·노동자⟧의 참여가 ⟦거의 없었다⟧.", a:3, right:["폭발적으로 늘었다","크게 늘었다","폭발적으로 증가"], e:"농민과 노동자의 참여가 <b>폭발적으로 늘었습니다</b>. 이것이 ‘모든 계층의 운동’이라는 평가의 근거입니다."},
+ {s:"⟦민족 자결주의⟧는 ⟦윌슨⟧의 14개조 평화 원칙에 담겼고, ⟦승전국 식민지⟧에도 ⟦적용되었다⟧.", a:3, right:["적용되지 않았다","적용되지 않음"], e:"승전국의 식민지는 대부분 그대로 유지되어 한국은 <b>적용 대상이 아니었습니다</b>."},
+ {s:"1910년대 국내 민족 운동은 ⟦비밀 결사⟧ 형태로 전개되었고, 국외에서는 ⟦독립운동 기지⟧를 세워 ⟦외교 활동⟧에 주력했다.", a:2, right:["독립군을 길렀다","독립군 양성","무장 투쟁 준비"], e:"독립운동 기지의 목표는 <b>독립군 양성</b>이었습니다."},
+ {s:"서울에서 시위를 경험한 학생 ⟦유관순⟧은 고향으로 내려가 시위를 이끌었으며, 일본군은 ⟦1919년 4월⟧ ⟦암태도⟧에서 주민을 학살했다.", a:2, right:["제암리"], e:"<b>제암리</b> 학살입니다. 암태도는 1923년 소작 쟁의가 일어난 곳입니다."}
+],
+rubric:[["참여자 100만 명이라는 규모를 언급했는가","피고인 직업이 여러 분야에 걸쳐 있음을 지적했는가","‘모든 계층이 참여한 거국적 민족 운동’이라고 정리했는가","농업 비중이 큰 점을 농촌 확산과 연결했는가"]]
+};
+
+EXTRA["I-03-2"]={
+recall:[
+ {q:"1917년 상하이에서 발표되어 주권이 국민에게 있음을 밝힌 선언은?", a:["대동단결 선언","대동단결선언"], hint:"최고 기관 수립 제안", e:"<b>〈대동단결 선언〉(1917)</b>입니다."},
+ {q:"1919년 9월 통합 대한민국 임시 정부가 수립된 도시는?", a:["상하이","상해"], hint:"대한 국민 의회·한성 정부를 통합", e:"중국 <b>상하이</b>입니다."},
+ {q:"임시 정부가 국내와 연결하기 위해 만든 비밀 행정 조직과 통신 기관의 이름을 각각 쓰시오.", a:["연통제 교통국"], key:["연통제","교통국"], hint:"행정과 통신", e:"<b>연통제</b>(행정)와 <b>교통국</b>(통신)입니다. 1921년 발각되어 사실상 붕괴했습니다."},
+ {q:"임시 정부가 독립운동 자금을 마련하려고 발행한 채권의 이름은?", a:["독립 공채","독립공채"], hint:"의연금과 함께", e:"<b>독립 공채</b>입니다."},
+ {q:"1923년 임시 정부의 활동 방향을 논의한 회의의 이름은?", a:["국민 대표 회의","국민대표회의"], hint:"창조파와 개조파의 대립", e:"<b>국민 대표 회의(1923)</b>입니다."},
+ {q:"국민 대표 회의에서 대립한 두 세력의 이름을 쓰시오.", a:["창조파 개조파"], key:["창조파","개조파"], hint:"부수자 vs 고치자", e:"<b>창조파</b>(해산 후 새 정부)와 <b>개조파</b>(존속 후 개조)입니다."},
+ {q:"1925년 이승만 탄핵 후 제2대 임시 대통령으로 추대된 인물은?", a:["박은식"], hint:"《한국통사》의 저자", e:"<b>박은식</b>입니다."},
+ {q:"1925년 헌법 개정으로 대통령제는 무엇으로 바뀌었는가?", a:["국무령제","국무령"], hint:"집단 지도 체제 도입", e:"<b>국무령제</b>로 바뀌었습니다."}
+],
+fix:[
+ {s:"임시 정부는 국내와 연결하기 위해 비밀 행정 조직인 ⟦교통국⟧과 통신 기관인 ⟦연통제⟧를 두었으며, 이들은 ⟦1921년⟧ 사실상 붕괴했다.", a:0, right:["연통제"], e:"행정 조직이 <b>연통제</b>, 통신 기관이 <b>교통국</b>입니다. 역할이 뒤바뀌어 있습니다."},
+ {s:"⟦국민 대표 회의⟧는 ⟦1923년⟧ 개최되어 ⟦창조파⟧와 ⟦개조파⟧의 합의로 임시 정부를 성공적으로 개편했다.", a:3, right:["성과 없이 결렬되었다","결렬되었다","합의하지 못했다"], e:"두 세력이 대립하다 <b>성과 없이 결렬</b>되었고 독립운동가들이 대거 이탈했습니다."},
+ {s:"임시 대통령 ⟦이승만⟧이 미국에 보낸 ⟦위임 통치 청원서⟧는 ⟦즉각적 독립⟧을 요구한 것이어서 큰 지지를 받았다.", a:2, right:["국제 연맹의 위임 통치","위임 통치를 요청","위임 통치"], e:"청원서는 <b>국제 연맹의 위임 통치</b>를 요청한 것이어서 독립 정신 훼손이라는 비판을 받았습니다."},
+ {s:"3·1 운동을 전후해 ⟦연해주⟧의 대한 국민 의회, ⟦국내⟧의 한성 정부, ⟦상하이⟧의 임시 정부가 세워졌고 ⟦1920년 9월⟧ 통합되었다.", a:3, right:["1919년 9월","1919. 9.","1919"], e:"통합 임시 정부 수립은 <b>1919년 9월</b>입니다."}
+],
+rubric:[["청원 내용이 즉각 독립이 아니라 위임 통치였음을 지적했는가","위임 통치가 사실상 다른 나라의 통치임을 설명했는가","이동휘·박용만 등의 비판을 언급했는가","국민 대표 회의 소집·이승만 탄핵으로 이어졌음을 썼는가"]]
+};
+
+EXTRA["I-03-3"]={
+recall:[
+ {q:"1920년 6월 홍범도가 이끄는 부대가 일본군을 격파한 전투는?", a:["봉오동 전투","봉오동"], hint:"청산리보다 넉 달 앞", e:"<b>봉오동 전투(1920. 6.)</b>입니다."},
+ {q:"1920년 10월 김좌진의 북로 군정서 등이 큰 승리를 거둔 전투는?", a:["청산리 대첩","청산리 전투","청산리"], hint:"독립군 최대 규모의 승리", e:"<b>청산리 대첩(1920. 10.)</b>입니다."},
+ {q:"청산리 대첩에 대한 보복으로 일본군이 간도 한인을 학살한 사건은?", a:["간도 참변","간도참변"], hint:"1920년 10월~1921년 초", e:"<b>간도 참변</b>입니다."},
+ {q:"1921년 6월 부대 통합 과정의 지휘권 갈등으로 독립군이 큰 피해를 입은 사건은?", a:["자유시 참변","자유시참변"], hint:"러시아 스보보드니", e:"<b>자유시 참변(1921. 6.)</b>입니다."},
+ {q:"만주로 돌아온 독립군이 이룬 3부의 이름을 모두 쓰시오.", a:["참의부 정의부 신민부"], key:["참의부","정의부","신민부"], hint:"연상어 「참·정·신」", e:"<b>참의부·정의부·신민부</b>입니다."},
+ {q:"의열단원 나석주가 폭탄을 던진 두 기관은?", a:["조선 식산 은행 동양 척식 주식회사"], key:["식산 은행","동양 척식"], hint:"1926년", e:"<b>조선 식산 은행</b>과 <b>동양 척식 주식회사</b>입니다."},
+ {q:"의열단의 활동 지침이 된 〈조선 혁명 선언〉(1923)을 쓴 사람은?", a:["신채호"], hint:"김원봉의 요청", e:"<b>신채호</b>입니다."},
+ {q:"1931년 김구가 조직한 의열 투쟁 단체의 이름은?", a:["한인 애국단","한인애국단"], hint:"이봉창·윤봉길", e:"<b>한인 애국단(1931)</b>입니다."},
+ {q:"1932년 상하이 훙커우 공원에서 의거를 일으킨 인물은?", a:["윤봉길"], hint:"중국 국민당의 지원 계기", e:"<b>윤봉길</b>입니다. 같은 해 이봉창은 도쿄에서 의거했습니다."}
+],
+fix:[
+ {s:"1920년 ⟦6월⟧ ⟦홍범도⟧의 대한 독립군이 봉오동에서, 같은 해 ⟦10월⟧ ⟦홍범도⟧의 북로 군정서가 청산리에서 승리했다.", a:3, right:["김좌진"], e:"북로 군정서를 이끈 사람은 <b>김좌진</b>입니다. 홍범도는 대한 독립군을 이끌었습니다."},
+ {s:"⟦간도 참변⟧은 ⟦일본군의 보복⟧으로 일어났고, ⟦자유시 참변⟧은 ⟦일본군의 기습⟧으로 일어났다.", a:3, right:["지휘권 갈등","내부 갈등","부대 통합 과정의 갈등"], e:"자유시 참변은 부대 통합 과정의 <b>지휘권 갈등</b>이 원인입니다. 두 참변의 성격이 다릅니다."},
+ {s:"⟦조선 혁명 선언⟧은 ⟦외교론⟧과 ⟦실력 양성론⟧을 ⟦가장 효과적인 방법⟧으로 제시했다.", a:3, right:["비판했다","비판","반대했다"], e:"두 노선을 <b>비판</b>하고 민중의 직접 혁명을 주장했습니다."},
+ {s:"의열단원 ⟦김익상⟧은 조선 총독부에, ⟦김상옥⟧은 종로 경찰서에, ⟦나석주⟧는 ⟦일본 왕궁⟧에 폭탄을 던졌다.", a:3, right:["동양 척식 주식회사","조선 식산 은행과 동양 척식 주식회사","동양 척식"], e:"나석주는 조선 식산 은행과 <b>동양 척식 주식회사</b>에 폭탄을 던졌습니다. 일본 왕궁은 김지섭입니다."},
+ {s:"⟦한인 애국단⟧은 ⟦김원봉⟧이 조직했으며 ⟦이봉창⟧과 ⟦윤봉길⟧이 소속되어 있었다.", a:1, right:["김구"], e:"한인 애국단은 <b>김구</b>가 조직했습니다. 김원봉은 의열단입니다."}
+],
+rubric:[["외교 운동론을 비판했음을 지적했는가","실력 양성론을 비판했음을 지적했는가","각각 왜 비판했는지 이유를 설명했는가","민중의 직접 혁명(암살·파괴·폭동)을 대안으로 제시했음을 썼는가","의열단의 지침이 되었음을 언급했는가"]]
+};
+
+EXTRA["I-03-4"]={
+recall:[
+ {q:"1918년 이동휘를 중심으로 조직된, 한국인 최초의 사회주의 정당은?", a:["한인 사회당","한인사회당"], hint:"‘최초’라는 말이 나오면", e:"<b>한인 사회당(1918)</b>입니다."},
+ {q:"1920년 평양에서 조만식 등이 조직해 물산 장려 운동을 시작한 단체는?", a:["조선 물산 장려회","물산 장려회"], hint:"‘내 살림 내 것으로’", e:"<b>조선 물산 장려회</b>입니다."},
+ {q:"물산 장려 운동의 구호를 하나 쓰시오.", a:["내 살림 내 것으로","조선 사람 조선 것"], hint:"두 가지 중 하나", e:"‘<b>내 살림 내 것으로</b>’, ‘<b>조선 사람 조선 것</b>’입니다."},
+ {q:"민립 대학 설립 운동을 위해 1923년 조직된 단체의 이름은?", a:["조선 민립 대학 기성회","민립 대학 기성회"], hint:"1천만 원 모금", e:"<b>조선 민립 대학 기성회</b>입니다."},
+ {q:"민립 대학 설립 운동을 사실상 좌절시킨, 총독부가 세운 대학은?", a:["경성 제국 대학","경성제국대학"], hint:"요구를 들어준 것이 아니라 무력화", e:"<b>경성 제국 대학</b>입니다."},
+ {q:"1924년 《동아일보》에 〈민족적 경륜〉을 실어 자치 운동을 주장한 인물은?", a:["이광수"], hint:"‘허용하는 범위 내에서’", e:"<b>이광수</b>입니다."},
+ {q:"일제의 지배를 인정한 채 자치 정부·자치 의회를 만들자는 주장을 무엇이라 하는가?", a:["자치 운동","자치운동"], hint:"타협 노선", e:"<b>자치 운동</b>입니다."}
+],
+fix:[
+ {s:"물산 장려 운동은 ⟦1920년⟧ ⟦평양⟧에서 ⟦조만식⟧ 등이 시작했으며, ⟦사회주의 세력의 전폭적 지지⟧를 받아 성공했다.", a:3, right:["사회주의 세력의 비판","비판을 받았다","자본가만의 이익이라는 비판"], e:"일부 사회주의 세력은 <b>자본가만의 이익</b>을 위한 운동이라고 비판했고 운동은 쇠퇴했습니다."},
+ {s:"물산 장려 운동은 한국인 기업의 ⟦생산력 부족⟧으로 수요를 감당하지 못해 상품 ⟦가격이 내려⟧ 소비자의 외면을 받았다.", a:1, right:["가격이 올라","가격 상승","값이 올라"], e:"상품 <b>가격이 올라</b> 소비자가 등을 돌렸습니다."},
+ {s:"⟦민립 대학 설립 운동⟧은 ⟦1923년⟧ 기성회를 조직해 ⟦1천만 원⟧ 모금을 추진했으나, 총독부가 ⟦민립 대학을 설립⟧하면서 좌절되었다.", a:3, right:["경성 제국 대학을 설립","경성 제국 대학"], e:"총독부는 <b>경성 제국 대학</b>을 세워 운동을 무력화했습니다."},
+ {s:"⟦자치 운동⟧은 ⟦이광수·김성수·최린⟧ 등이 주장했고, ⟦총독부⟧는 민족 운동 분열을 노려 이를 ⟦탄압⟧했다.", a:3, right:["부추겼다","조장했다","오히려 부추겼다"], e:"총독부는 오히려 자치 운동을 <b>부추겼습니다</b>. 분열이 목적이었기 때문입니다."}
+],
+rubric:[["‘허용하는 범위 내’가 자치 운동 주장임을 밝혔는가","일제 지배를 전제로 한 주장임을 지적했는가","비타협적 민족주의·사회주의 세력의 비판을 설명했는가","총독부가 분열을 노려 부추겼음을 언급했는가","일부가 친일로 돌아섰음을 덧붙였는가"]]
+};
+
+EXTRA["I-03-5"]={
+recall:[
+ {q:"1926년 순종의 장례를 계기로 일어난 만세 운동은?", a:["6·10 만세 운동","6.10 만세 운동","610 만세 운동"], hint:"고종은 3·1 운동", e:"<b>6·10 만세 운동(1926)</b>입니다."},
+ {q:"1927년 창립된 신간회의 회장과 부회장을 각각 쓰시오.", a:["이상재 홍명희"], key:["이상재","홍명희"], hint:"회장이 먼저", e:"회장 <b>이상재</b>, 부회장 <b>홍명희</b>입니다."},
+ {q:"신간회의 최대 회원 수는 대략 몇 명인가? (숫자만, 예: 0만)", a:["4만","40000","4"], hint:"일제 강점기 최대 규모", e:"약 <b>4만여 명</b>입니다."},
+ {q:"신간회가 내세운 세 가지 주장을 쓰시오.", a:["식민 통치 비판 한국인 본위 교육 타협적 정치 운동 반대"], key:["본위 교육","타협"], hint:"비판·본위·반대", e:"식민 통치 정책 <b>비판</b>, 한국인 <b>본위 교육</b> 실시, <b>타협적 정치 운동 반대</b>."},
+ {q:"1929년 광주 학생 항일 운동 때 신간회가 확산시키려 계획했으나 발각된 행사는?", a:["민중 대회","민중대회"], hint:"간부 대거 체포로 무산", e:"<b>민중 대회</b>입니다. 계획 단계에서 무산되었습니다."},
+ {q:"1925년 설립되어 6·10 만세 운동을 이끈 학생 단체는?", a:["조선 학생 과학 연구회","학생 과학 연구회"], hint:"학생이 주체가 된 운동", e:"<b>조선 학생 과학 연구회</b>입니다."},
+ {q:"1920년대 학생들의 대표적 저항 방식은?", a:["동맹 휴학","동맹휴학"], hint:"1920년대에 건수 급증", e:"<b>동맹 휴학</b>입니다."},
+ {q:"1927년 신간회 창립에 발맞춰 만들어진 여성 운동 단체는?", a:["근우회"], hint:"김활란·허정숙", e:"<b>근우회(1927)</b>입니다."}
+],
+fix:[
+ {s:"⟦6·10 만세 운동⟧은 ⟦고종⟧의 장례를 계기로 준비되었고, ⟦민족주의⟧와 ⟦사회주의⟧ 세력이 함께 참여했다.", a:1, right:["순종"], e:"6·10 만세 운동은 <b>순종</b>의 장례가 계기입니다. 고종은 3·1 운동입니다."},
+ {s:"신간회는 ⟦1927년⟧ 창립되어 ⟦자치 운동⟧과 같은 타협적 정치 운동을 ⟦지지⟧했으며, 회원 수는 ⟦4만여 명⟧에 이르렀다.", a:2, right:["반대","반대했다","반대했습니다"], e:"신간회는 타협적 정치 운동을 <b>반대</b>했습니다. 비타협적 민족주의 세력과 사회주의 세력의 연합이기 때문입니다."},
+ {s:"1929년 광주 학생 항일 운동이 일어나자 신간회는 ⟦진상 조사단⟧을 파견하고 ⟦민중 대회⟧를 ⟦성공적으로 개최⟧했다.", a:2, right:["계획했으나 무산되었다","계획했다","사전 발각되어 무산"], e:"민중 대회는 사전에 발각되어 <b>무산</b>되었고 간부들이 대거 체포되었습니다. ‘개최’로 쓰면 틀립니다."},
+ {s:"신간회는 ⟦1931년⟧ 해소되었는데, 새 집행부의 ⟦타협적 합법 운동⟧ 모색에 지회가 반발하고 ⟦코민테른⟧ 노선 변화로 ⟦민족주의 세력⟧이 이탈한 것이 원인이었다.", a:3, right:["사회주의 세력","사회주의"], e:"코민테른 노선 변화로 이탈하고 해소를 주장한 것은 <b>사회주의 세력</b>입니다. 비타협적 민족주의 세력은 해소에 반대했습니다."}
+],
+rubric:[["학생들의 목적이 독립이었음을 밝혔는가","재판정에서의 당당한 태도를 언급했는가","민족주의·사회주의 세력이 함께한 첫 경험임을 지적했는가","신간회 창립으로 이어졌음을 썼는가","학생이 항일 운동의 주역이 되었음을 언급했는가"]]
+};
+/* ═══ Ⅰ-04 ═══ */
+EXTRA["I-04-1"]={
+recall:[
+ {q:"땅을 파거나 나뭇가지·가마니로 지은 집에 살던 도시 빈민을 무엇이라 부르는가?", a:["토막민"], hint:"도시 외곽 빈민촌", e:"<b>토막민</b>입니다. 날품팔이·지게꾼·인력거꾼으로 생계를 이었습니다."},
+ {q:"산속에 들어가 불을 질러 밭을 일군 농민을 무엇이라 하는가?", a:["화전민"], hint:"빈농 중 가장 빈곤", e:"<b>화전민</b>입니다."},
+ {q:"일제 강점기 경성에서 일본인이 주로 살던 지역과 한국인이 살던 지역의 이름은?", a:["남촌 북촌"], key:["남촌","북촌"], hint:"방향으로 나뉨", e:"일본인은 <b>남촌</b>, 한국인은 <b>북촌</b>입니다."},
+ {q:"일제가 효율적인 식민 지배를 위해 새로 낸 도로를 무엇이라 하는가?", a:["신작로"], hint:"전차·버스·자동차가 다님", e:"<b>신작로</b>입니다."},
+ {q:"농촌 사람들이 물건을 사고팔고 공연이나 영화도 즐긴 5일장 같은 공간을 무엇이라 하는가?", a:["장시","장터"], hint:"정보 교환과 오락의 공간", e:"<b>장시</b>입니다."},
+ {q:"1930년대 이후 성장한 공업 도시는 주로 어느 지방에 있었는가?", a:["북부","북부 지방","북부지방"], hint:"지하자원과 수력이 풍부", e:"<b>북부 지방</b>입니다."}
+],
+fix:[
+ {s:"도시에는 ⟦신작로⟧가 놓이고 ⟦백화점⟧이 들어섰으나, 그 화려함은 ⟦모든 한국인⟧에게 ⟦고르게 돌아갔다⟧.", a:3, right:["돌아가지 않았다","고르지 않았다","일부에게만 돌아갔다"], e:"근대적 외양은 주로 일본인 거주지와 일부 부유층에 집중되었고 <b>고르게 돌아가지 않았습니다</b>."},
+ {s:"농민들이 농촌을 떠난 원인은 ⟦토지 조사 사업⟧, ⟦산미 증식 계획⟧, ⟦높은 소작료⟧, ⟦조선 농지령의 소작료 인하⟧였다.", a:3, right:["빚","세금과 빚","무거운 세금"], e:"조선 농지령은 <b>고율 소작료를 다루지 않았습니다</b>. 농민을 떠나게 한 것은 세금과 빚입니다."},
+ {s:"도시 발달은 ⟦철도 교통의 중심지⟧와 ⟦항만⟧을 축으로 이루어졌고, ⟦1910년대⟧부터 ⟦북부 공업 도시⟧가 성장했다.", a:2, right:["1930년대","1930년대 이후"], e:"북부 공업 도시의 성장은 <b>1930년대 이후</b>입니다."}
+],
+rubric:[["발전과 빈곤이 한 공간에 공존했음을 지적했는가","남촌·북촌의 격차를 설명했는가","도시 시설이 식민 지배와 물자 수송을 위한 것이었음을 썼는가","도시 빈민의 상당수가 농촌에서 밀려난 농민임을 연결했는가"]]
+};
+
+EXTRA["I-04-2"]={
+recall:[
+ {q:"1926년 단성사에서 개봉해 민족 정서로 큰 인기를 끈 나운규의 영화는?", a:["아리랑"], hint:"식민지 현실의 아픔", e:"영화 <b>〈아리랑〉(1926)</b>입니다."},
+ {q:"1927년 개국한 라디오 방송국의 이름은?", a:["경성 방송국","경성방송국"], hint:"대중가요 인기의 배경", e:"<b>경성 방송국(1927)</b>입니다."},
+ {q:"윤심덕이 부른 대표적 대중가요의 제목은?", a:["사의 찬미","사의찬미"], hint:"1920년대 유행가", e:"<b>〈사의 찬미〉</b>입니다."},
+ {q:"1920년대 발행된 한국어 잡지를 두 가지만 쓰시오.", a:["개벽 신여성"], key:["개벽","신여성"], hint:"별건곤·삼천리도 정답", e:"《<b>개벽</b>》·《<b>신여성</b>》·《별건곤》·《삼천리》 등입니다."},
+ {q:"전통 무용의 현대화에 힘써 인기를 끈 무용가는?", a:["최승희"], hint:"1930년대 활동", e:"<b>최승희</b>입니다."},
+ {q:"서양식 옷차림과 생활 방식을 따른 젊은이들을 부르던 말은?", a:["모던 걸 모던 보이","모던걸 모던보이"], key:["모던"], hint:"‘못된 걸’이라 비판받기도", e:"<b>모던 걸·모던 보이</b>입니다."}
+],
+fix:[
+ {s:"3·1 운동 이후 신문·잡지 발행이 ⟦허가⟧되었으나 총독부의 ⟦정간·압수·삭제⟧는 ⟦사라졌다⟧.", a:2, right:["계속되었다","계속","이어졌다"], e:"검열과 통제는 <b>계속되었습니다</b>. ‘허용하되 통제한다’는 문화 정치의 방식입니다."},
+ {s:"⟦1926년⟧ 나운규의 영화 ⟦<아리랑>⟧이 개봉했고, ⟦1927년⟧ ⟦단성사⟧가 개국해 라디오 방송을 시작했다.", a:3, right:["경성 방송국"], e:"라디오 방송국은 <b>경성 방송국</b>입니다. 단성사는 〈아리랑〉이 개봉한 극장입니다."},
+ {s:"⟦중일 전쟁⟧ 이후 일제는 침략 전쟁을 선전하는 ⟦가요⟧를 만들어 부르게 하는 등 대중문화에 ⟦간섭하지 않았다⟧.", a:2, right:["노골적으로 간섭했다","간섭했다","직접 간섭했다"], e:"전시 동원 체제는 문화 영역까지 통제 대상으로 삼아 <b>노골적으로 간섭했습니다</b>."}
+],
+rubric:[["더 많은 사람이 읽고 쓸 수 있게 하려는 목적임을 밝혔는가","독자가 참여하는 공론의 장이라는 의미를 설명했는가","우리말·글의 사용을 넓히려는 노력임을 지적했는가","문맹 퇴치 운동과 연결했는가"]]
+};
+
+EXTRA["I-04-3"]={
+recall:[
+ {q:"《동아일보》가 1931년부터 전개한 문맹 퇴치 운동의 이름은?", a:["브나로드 운동","브나로드"], hint:"‘민중 속으로’", e:"<b>브나로드 운동(1931)</b>입니다."},
+ {q:"《조선일보》가 1929년부터 내건 문맹 퇴치 구호를 쓰시오.", a:["아는 것이 힘이다 배워야 산다"], key:["아는 것이 힘","배워야"], hint:"두 문장", e:"‘<b>아는 것이 힘이다, 배워야 산다</b>’입니다."},
+ {q:"1921년 주시경의 제자들이 조직한 한글 연구 단체는?", a:["조선어 연구회","조선어연구회"], hint:"뒤에 조선어 학회로", e:"<b>조선어 연구회(1921)</b>입니다."},
+ {q:"조선어 연구회가 정한, 한글날의 시초가 된 기념일의 이름은?", a:["가갸날"], hint:"음력 9월 29일", e:"<b>가갸날</b>입니다."},
+ {q:"1942년 조선어 학회가 강제 해산된 사건의 이름은?", a:["조선어 학회 사건","조선어학회 사건"], hint:"《우리말 큰사전》 편찬 중단", e:"<b>조선어 학회 사건(1942)</b>입니다."},
+ {q:"식민 사관의 세 가지 논리를 쓰시오.", a:["타율성론 정체성론 당파성론"], key:["타율","정체","당파"], hint:"연상어 「타·정·당」", e:"<b>타율성론·정체성론·당파성론</b>입니다."},
+ {q:"한국사도 세계사의 보편적 발전 단계를 거쳤음을 밝혀 정체성론을 반박한 사회 경제 사학자는?", a:["백남운"], hint:"민족주의 사학과 계열이 다름", e:"<b>백남운</b>입니다."},
+ {q:"《한국통사》와 《한국독립운동지혈사》를 쓴 민족주의 사학자는?", a:["박은식"], hint:"임시 정부 제2대 대통령", e:"<b>박은식</b>입니다."},
+ {q:"〈빼앗긴 들에도 봄은 오는가〉(1926)를 쓴 시인은?", a:["이상화"], hint:"〈그날이 오면〉은 심훈", e:"<b>이상화</b>입니다."}
+],
+fix:[
+ {s:"⟦《조선일보》⟧는 ⟦1929년⟧부터 문자 보급 운동을, ⟦《동아일보》⟧는 ⟦1929년⟧부터 브나로드 운동을 전개했다.", a:3, right:["1931년","1931"], e:"브나로드 운동은 <b>1931년</b>부터입니다. 조선일보 1929, 동아일보 1931로 구분하세요."},
+ {s:"⟦조선어 학회⟧는 ⟦한글 맞춤법 통일안⟧과 표준어를 정하고 ⟦《우리말 큰사전》⟧과 ⟦《조선사》⟧를 편찬했다.", a:3, right:["편찬하지 않았다","조선사는 조선사 편수회","조선사 편수회가 편찬"], e:"《조선사》는 총독부 <b>조선사 편수회</b>가 식민 사관에 따라 편찬한 것입니다. 성격이 정반대입니다."},
+ {s:"⟦백남운⟧의 사회 경제 사학은 한국사가 ⟦세계사의 보편적 발전⟧을 거쳤음을 밝혀 ⟦타율성론⟧을 반박했다.", a:2, right:["정체성론"], e:"백남운이 반박한 것은 발전 없이 정체되었다는 <b>정체성론</b>입니다."},
+ {s:"⟦이상화⟧는 <빼앗긴 들에도 봄은 오는가>를, ⟦이육사⟧는 <그날이 오면>을 썼으며 ⟦윤동주⟧도 저항 시인으로 꼽힌다.", a:1, right:["심훈"], e:"〈그날이 오면〉(1930)은 <b>심훈</b>의 작품입니다."},
+ {s:"문맹 퇴치 운동에서 학생과 청년들은 마을마다 ⟦야학⟧과 ⟦한글 강습소⟧를 열었으나, 일제는 이를 ⟦적극 지원⟧했다.", a:2, right:["중단시켰다","탄압했다","금지했다"], e:"일제는 민족의식을 고취한다는 이유로 이 운동을 <b>중단</b>시켰습니다."}
+],
+rubric:[["‘빼앗긴 들’이 국권을 잃은 조국임을 밝혔는가","자연의 순환과 식민지 현실의 대비를 설명했는가","‘그날’이 광복의 날임을 밝혔는가","과장된 표현에 담긴 절박함을 지적했는가","문학이 저항의 방식이었음을 정리했는가"]]
+};
+
+EXTRA["I-04-4"]={
+recall:[
+ {q:"1923년 경남 진주에서 백정 차별 철폐를 내걸고 조직된 단체는?", a:["조선 형평사","형평사"], hint:"저울처럼 평등하게", e:"<b>조선 형평사(1923)</b>입니다."},
+ {q:"1923~1924년 전남에서 농민들이 소작료 인하를 이끌어 낸 소작 쟁의는?", a:["암태도 소작 쟁의","암태도"], hint:"경찰이 지주 편에 섰음에도 승리", e:"<b>암태도 소작 쟁의</b>입니다."},
+ {q:"1929년 일제 강점기 최대 규모의 노동 쟁의가 일어난 지역은?", a:["원산"], hint:"총파업", e:"<b>원산</b> 총파업(1929)입니다."},
+ {q:"1931년 평양 평원 고무 공장 파업 때 을밀대 지붕에서 고공 농성을 한 인물은?", a:["강주룡"], hint:"한국 최초의 고공 농성", e:"<b>강주룡</b>입니다."},
+ {q:"천도교 소년회를 조직하고 ‘어린이’라는 말을 쓰자고 제안한 인물은?", a:["방정환"], hint:"잡지 《어린이》 발간", e:"<b>방정환</b>입니다."},
+ {q:"1927년 신간회에 발맞춰 결성된 여성 운동 단체와 참여 인물 두 명을 쓰시오.", a:["근우회 김활란 허정숙"], key:["근우회","김활란","허정숙"], hint:"기독교계와 사회주의", e:"<b>근우회</b>, <b>김활란</b>(기독교계)과 <b>허정숙</b>(사회주의)입니다."},
+ {q:"1924년 결성된 전국적인 농민·노동 운동 조직의 이름은?", a:["조선 노농 총동맹","노농 총동맹"], hint:"1927년 조선 농민 총동맹으로 분리", e:"<b>조선 노농 총동맹(1924)</b>입니다."}
+],
+fix:[
+ {s:"⟦암태도 소작 쟁의⟧에서 일제 경찰은 ⟦지주⟧ 편에서 농민을 체포했으나, 농민들은 끝내 ⟦소작료 인하⟧에 ⟦실패⟧했다.", a:3, right:["성공했다","성공","성공하였다"], e:"농민들은 끝내 <b>소작료 인하에 성공</b>했고 이 승리가 전국 농민 운동을 자극했습니다."},
+ {s:"⟦형평 운동⟧의 결과 호적에서 ⟦백정의 신분 표시⟧가 삭제되는 등 제도적 차별이 완화되었고, ⟦사회적 편견⟧도 ⟦곧바로 사라졌다⟧.", a:3, right:["쉽게 사라지지 않았다","남아 있었다","계속되었다"], e:"‘반(反)형평’ 움직임이 있을 만큼 편견은 <b>쉽게 사라지지 않았습니다</b>."},
+ {s:"⟦원산 총파업⟧은 ⟦1929년⟧ 일어난 ⟦소작 쟁의⟧로, 임금 인상과 노동 시간 단축을 요구했다.", a:2, right:["노동 쟁의","노동 운동","파업"], e:"원산 총파업은 <b>노동 쟁의</b>입니다. 소작 쟁의는 농민의 투쟁입니다."},
+ {s:"⟦방정환⟧은 ⟦천도교 소년회⟧를 조직하고 아이들을 ⟦인격적으로 대우⟧하자는 뜻에서 ⟦‘소년’⟧이라는 말을 쓰자고 제안했다.", a:3, right:["어린이","‘어린이’"], e:"방정환이 제안한 말은 ‘<b>어린이</b>’입니다."}
+],
+rubric:[["봉건적 인습에 대한 저항이라는 갈래를 짚었는가","조혼 폐지·결혼의 자유·미신 타파를 예로 들었는가","노동자로서의 권리 요구라는 갈래를 짚었는가","임금 차별 철폐·산전산후 임금·야근 금지를 예로 들었는가","민족주의와 사회주의의 연대 단체임을 연결했는가"]]
+};
+
+/* ═══ Ⅰ-05 ═══ */
+EXTRA["I-05-1"]={
+recall:[
+ {q:"1930년대 북만주에서 한국 독립군을 이끈 인물과 대표 전투 두 개를 쓰시오.", a:["지청천 쌍성보 대전자령"], key:["지청천","쌍성보","대전자령"], hint:"남만주는 양세봉", e:"<b>지청천</b>의 한국 독립군이 <b>쌍성보·대전자령</b>에서 승리했습니다."},
+ {q:"남만주에서 조선 혁명군을 이끈 인물은?", a:["양세봉"], hint:"영릉가·흥경성 전투", e:"<b>양세봉</b>입니다."},
+ {q:"1935년 난징에서 김원봉의 의열단이 중심이 되어 결성된 정당은?", a:["조선 민족 혁명당","민족 혁명당"], hint:"김구는 불참", e:"<b>조선 민족 혁명당(1935)</b>입니다."},
+ {q:"1938년 우한에서 창설된, 중국 관내 최초의 한인 무장 부대는?", a:["조선 의용대","조선의용대"], hint:"조선 민족 전선 연맹 산하", e:"<b>조선 의용대(1938)</b>입니다."},
+ {q:"1940년 창설된 한국광복군의 총사령관은?", a:["지청천"], hint:"1930년대 초 한국 독립군을 이끌었던 인물", e:"<b>지청천</b>입니다."},
+ {q:"1937년 동북 항일 연군의 한국인 부대가 국내 진공 작전으로 공격한 함경남도의 지역은?", a:["보천보"], hint:"국내 진공 작전의 대표 사례", e:"<b>보천보</b>입니다."},
+ {q:"1940년 김구 계열이 결집해 결성한 정당의 이름은?", a:["한국 독립당","한국독립당"], hint:"같은 해 한국광복군도 창설", e:"<b>한국 독립당(1940)</b>입니다."}
+],
+fix:[
+ {s:"⟦지청천⟧의 한국 독립군은 ⟦영릉가⟧ 전투에서, ⟦양세봉⟧의 조선 혁명군은 ⟦흥경성⟧ 전투에서 승리했다.", a:1, right:["쌍성보","대전자령","쌍성보·대전자령"], e:"한국 독립군은 <b>쌍성보·대전자령</b>, 조선 혁명군은 영릉가·흥경성입니다."},
+ {s:"⟦조선 민족 혁명당⟧에는 ⟦김원봉⟧의 의열단이 중심이 되었고 ⟦김구⟧도 ⟦적극 참여⟧했다.", a:3, right:["참여하지 않았다","불참했다","참여하지 않음"], e:"김구는 <b>참여하지 않았고</b> 조소앙·지청천 등도 뒤에 탈당해 통합은 완전하지 않았습니다."},
+ {s:"⟦조선 의용대⟧는 ⟦1938년⟧ ⟦우한⟧에서 창설된 ⟦만주 최초⟧의 한인 무장 부대였다.", a:3, right:["중국 관내 최초","관내 최초"], e:"<b>중국 관내 최초</b>의 한인 무장 부대입니다."},
+ {s:"⟦1940년⟧ 임시 정부는 중국 국민당 정부와 교섭해 ⟦김원봉⟧을 총사령관으로 하는 ⟦한국광복군⟧을 창설했다.", a:1, right:["지청천"], e:"한국광복군의 총사령관은 <b>지청천</b>입니다. 김원봉은 조선 의용대를 이끌었고 뒤에 광복군에 합류합니다."}
+],
+rubric:[["중국 관내 최초의 한인 무장 부대라는 의의를 썼는가","통일 전선 아래 실제 군사 조직을 갖췄다는 점을 지적했는가","활동이 심리전·포로 심문 등 간접 지원에 머물렀음을 설명했는가","직접 싸우려 화북으로 이동했음을 썼는가","이후 조선 의용군·한국광복군으로 이어짐을 언급했는가"]]
+};
+
+EXTRA["I-05-2"]={
+recall:[
+ {q:"1941년 태평양 전쟁이 일어나자 대한민국 임시 정부가 일본에 대해 한 조치는?", a:["대일 선전 포고","선전 포고"], hint:"연합군과 합동 작전", e:"<b>대일 선전 포고(1941)</b>입니다."},
+ {q:"한국광복군이 영국군의 요청으로 대원을 파견한 전선은?", a:["인도 미얀마","인도·미얀마"], key:["인도","미얀마"], hint:"포로 심문·전단 살포", e:"<b>인도·미얀마</b> 전선입니다."},
+ {q:"한국광복군 일부가 특수 훈련을 받은 미국 기관의 약칭은?", a:["OSS","oss","전략 첩보국"], hint:"국내 정진군 조직", e:"미국 전략 첩보국 <b>OSS</b>입니다."},
+ {q:"1942년 화북에서 결성된 조선 독립 동맹의 위원장과 산하 무장 조직을 쓰시오.", a:["김두봉 조선 의용군"], key:["김두봉","조선 의용군"], hint:"국내는 여운형", e:"위원장 <b>김두봉</b>, 산하 조직은 <b>조선 의용군</b>입니다."},
+ {q:"1944년 국내에서 여운형이 비밀리에 조직한 건국 준비 단체는?", a:["조선 건국 동맹","건국 동맹"], hint:"전국 10개 도에 조직", e:"<b>조선 건국 동맹(1944)</b>입니다."},
+ {q:"한국의 독립을 국제적으로 처음 약속한 1943년의 회담은?", a:["카이로 회담","카이로"], hint:"미·영·중 정상", e:"<b>카이로 회담(1943)</b>입니다."},
+ {q:"카이로 선언에서 한국 독립에 붙은 단서 표현을 쓰시오.", a:["적절한 절차를 거쳐","적절한 절차"], hint:"즉각 독립이 아님", e:"“<b>적절한 절차를 거쳐</b>”입니다. 뒤에 신탁 통치 논의로 이어집니다."},
+ {q:"1945년 2월 미·영·소 정상이 만난 회담의 이름은?", a:["얄타 회담","얄타"], hint:"카이로 다음, 포츠담 앞", e:"<b>얄타 회담(1945. 2.)</b>입니다."}
+],
+fix:[
+ {s:"한국광복군은 ⟦OSS⟧ 훈련을 마친 요원으로 ⟦국내 정진군⟧을 조직해 ⟦국내 진공 작전⟧을 ⟦실행했다⟧.", a:3, right:["실행하지 못했다","계획했으나 실행되지 못했다","일본의 항복으로 무산되었다"], e:"국내 진공 작전은 <b>일본의 항복으로 실행되지 못했습니다</b>. ‘계획’과 ‘실행’을 구분하세요."},
+ {s:"⟦조선 독립 동맹⟧은 ⟦1942년⟧ ⟦국내⟧에서 결성되었으며 위원장은 ⟦김두봉⟧이었다.", a:2, right:["화북","중국 화북"], e:"조선 독립 동맹은 <b>화북</b>에서 결성되었습니다. 국내 조직은 조선 건국 동맹(여운형)입니다."},
+ {s:"⟦카이로 회담⟧은 ⟦1943년⟧ ⟦미·영·소⟧ 정상이 참여해 한국 독립을 처음 약속했다.", a:2, right:["미·영·중","미국 영국 중국"], e:"카이로 회담은 <b>미·영·중</b>입니다. 미·영·소는 얄타 회담입니다."},
+ {s:"⟦조선 건국 동맹⟧은 ⟦여운형⟧이 조직했고 ⟦민족주의자만⟧으로 구성된 조직이었다.", a:2, right:["민족주의자와 사회주의자","좌우를 아우른","민족 연합 전선"], e:"<b>민족주의자와 사회주의자를 아우른</b> 민족 연합 전선이었습니다."}
+],
+rubric:[["한국 독립이 국제적으로 처음 약속된 의의를 썼는가","독립운동과 대일 선전 포고 등 노력의 결과임을 연결했는가","‘적절한 절차를 거쳐’라는 단서를 한계로 지적했는가","즉각적 독립이 아니라는 점을 설명했는가","신탁 통치 논의로 이어졌음을 썼는가"]]
+};
+
+/* ═══ 저장 : 3중 안전장치 ═══
+   ① window.storage(앱 내부) ② localStorage(브라우저) ③ 메모리
+   가능한 곳 모두에 동시에 저장하고, 불러올 때는 최신 것을 고른다. */
+const KEY = "hs2:unit1:v3";
+let S = { _v:3, _t:0, u:{} };
+let memBlob = null;
+
+const canLS = (()=>{ try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return true; }catch(e){ return false; } })();
+const canWS = !!(window.storage && window.storage.get);
+
+async function loadAll(){
+  const cands=[];
+  if(canWS){ try{ const r=await window.storage.get(KEY); if(r&&r.value) cands.push(JSON.parse(r.value)); }catch(e){} }
+  if(canLS){ try{ const v=localStorage.getItem(KEY); if(v) cands.push(JSON.parse(v)); }catch(e){} }
+  if(memBlob) cands.push(memBlob);
+  if(!cands.length) return null;
+  cands.sort((a,b)=>(b._t||0)-(a._t||0));
+  return cands[0];
+}
+let tmr, saving=false;
+function save(){ clearTimeout(tmr); tmr=setTimeout(saveNow,350); }
+async function saveNow(){
+  S._t = Date.now();
+  const blob = JSON.stringify(S);
+  memBlob = JSON.parse(blob);
+  let okLS=false, okWS=false;
+  if(canLS){ try{ localStorage.setItem(KEY, blob); okLS=true; }catch(e){} }
+  if(canWS){ try{ await window.storage.set(KEY, blob); okWS=true; }catch(e){} }
+  flagSaved(okLS||okWS);
+}
+function flagSaved(ok){
+  const el=document.getElementById("savebar"); if(!el) return;
+  const t=new Date();
+  const hh=String(t.getHours()).padStart(2,"0"), mm=String(t.getMinutes()).padStart(2,"0");
+  el.className = "savebar " + (ok?"ok":"warn");
+  el.innerHTML = ok
+    ? `저장됨 · ${hh}:${mm} <button onclick="openBackup()">기록 백업</button>`
+    : `이 환경에서는 자동 저장이 되지 않습니다. <button onclick="openBackup()">기록 백업하기</button>`;
+}
+
+function st(id){
+  if(!S.u[id]) S.u[id]={read:[], m:{}, blank:"", rub:{}};
+  const o=S.u[id];
+  if(!o.m) o.m={}; if(!o.rub) o.rub={};
+  return o;
+}
+function it(uid,k){ const s=st(uid); return (s.m[k] = s.m[k] || {d:[], w:0, log:[]}); }
+const today = () => new Date().toISOString().slice(0,10);
+function dayLabel(ds){
+  if(ds===today()) return "오늘";
+  const a=new Date(ds+"T00:00:00"), b=new Date(today()+"T00:00:00");
+  const n=Math.round((b-a)/86400000);
+  if(n===1) return "어제"; if(n===2) return "그저께";
+  return n+"일 전";
+}
+
+/* ═══ 숙달 엔진 ═══ */
+const NEED = 2;
+function mark(uid,key,ok,countable,detail){
+  const o=it(uid,key), t=today();
+  o.log = (o.log||[]).filter(x=>x.t!==t);
+  o.log.push(Object.assign({t, ok:ok?1:0}, detail||{}));
+  if(o.log.length>14) o.log=o.log.slice(-14);
+  if(ok){ if(countable && !o.d.includes(t)) o.d.push(t); }
+  else { o.w=(o.w||0)+1; o.d=[]; }
+  save();
+  return o;
+}
+function lvl(uid,k){ const o=st(uid).m[k]; return o?o.d.length:0; }
+function mastered(uid,k){ return lvl(uid,k)>=NEED; }
+function logOf(uid,k){ const o=st(uid).m[k]; return (o&&o.log)||[]; }
+function lastLog(uid,k){ const L=logOf(uid,k); return L.length?L[L.length-1]:null; }
+function doneToday(uid,k){ const l=lastLog(uid,k); return !!l && l.t===today(); }
+function tried(uid,k){ return logOf(uid,k).length>0; }
+function dots(n){ let h='<span class="dots">'; for(let i=0;i<NEED;i++) h+=`<i class="${i<n?'f':''}"></i>`; return h+'</span>'; }
+function mstrLabel(uid,k){
+  const n=lvl(uid,k), l=lastLog(uid,k);
+  let s;
+  if(n>=NEED) s=`<b>숙달</b>${dots(n)}`;
+  else if(n===1) s=`1회 · 다른 날 한 번 더${dots(1)}`;
+  else s=`미숙달${dots(0)}`;
+  if(l) s += ` <span class="ago">${dayLabel(l.t)} ${l.ok?"정답":"오답"}</span>`;
+  return s;
+}
+/* 지난 기록 배지 : 오늘 아직 안 풀었고 이전 기록이 있을 때 */
+function pastBadge(uid,k){
+  const l=lastLog(uid,k);
+  if(!l || l.t===today()) return "";
+  const my = l.ans ? ` · 내가 쓴 답 <b>${esc(l.ans)}</b>` : (l.pickTxt?` · 내가 고른 답 <b>${esc(l.pickTxt)}</b>`:"");
+  return `<div class="past ${l.ok?'p-ok':'p-no'}">${dayLabel(l.t)}에 <b>${l.ok?"맞혔던":"틀렸던"}</b> 문항${my}</div>`;
+}
+const esc = s => (s||"").replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+
+/* ═══ 채점 ═══ */
+const norm = s => (s||"").toLowerCase()
+  .replace(/[\s·,.、·\-–—_'"“”‘’()《》〈〉「」『』]/g,"")
+  .replace(/제(\d+)차/g,"$1차").replace(/년|월|일/g,"");
+function gradeText(input,item){
+  const u=norm(input); if(!u) return "wrong";
+  if((item.a||[]).some(a=>norm(a)===u)) return "right";
+  if(item.key&&item.key.length){
+    const got=item.key.filter(k=>u.includes(norm(k))).length;
+    if(got===item.key.length) return "right";
+    if(got>=Math.ceil(item.key.length/2)) return "part";
+  }
+  if((item.a||[]).some(a=>{const n=norm(a);return n.length>=3&&(n.includes(u)||u.includes(n))&&u.length>=Math.min(3,n.length-2);})) return "part";
+  return "wrong";
+}
+
+/* ═══ 집계 ═══ */
+function keysOf(u){
+  const ks=[];
+  u.cards.forEach((c,i)=>ks.push("c"+i));
+  (u.recall||[]).forEach((x,i)=>ks.push("r"+i));
+  (u.fix||[]).forEach((x,i)=>ks.push("f"+i));
+  u.quiz.forEach((q,i)=>ks.push("q"+i));
+  return ks;
+}
+function stats(u){
+  const ks=keysOf(u);
+  const m=ks.filter(k=>mastered(u.id,k)).length;
+  const t=ks.filter(k=>tried(u.id,k)).length;
+  return {total:ks.length,m,t,mp:Math.round(m/ks.length*100),tp:Math.round(t/ks.length*100)};
+}
+function itemInfo(u,k){
+  const i=+k.slice(1);
+  if(k[0]==="c") return {lab:"연상 카드 · "+u.cards[i].tag, q:u.cards[i].hook.replace(/<br>/g," ")+" — "+u.cards[i].t, a:u.cards[i].li.join(" · ").replace(/<\/?b>/g,"")};
+  if(k[0]==="r") return {lab:"직접 입력 · R"+String(i+1).padStart(2,"0"), q:u.recall[i].q, a:"정답 "+u.recall[i].a[0]};
+  if(k[0]==="f") return {lab:"함정 고치기 · F"+String(i+1).padStart(2,"0"), q:u.fix[i].s.replace(/⟦|⟧/g,""), a:"바른 표현 "+u.fix[i].right[0]};
+  return {lab:"확인 문제 · Q"+String(i+1).padStart(2,"0"), q:u.quiz[i].q, a:u.quiz[i].e.replace(/<\/?b>/g,"")};
+}
+function pending(u){
+  return keysOf(u).filter(k=>tried(u.id,k)&&!mastered(u.id,k)).map(k=>{
+    const info=itemInfo(u,k), l=lastLog(u.id,k);
+    return {k, lab:info.lab, txt:info.q, fix:info.a, l};
+  });
+}
+
+/* ═══ 홈 ═══ */
+function renderHome(){
+  const box=document.getElementById("groups");
+  const gs=[];
+  UNITS.forEach(u=>{ let g=gs.find(x=>x.name===u.group); if(!g){g={name:u.group,us:[]};gs.push(g);} g.us.push(u); });
+  box.innerHTML=gs.map(g=>{
+    const [code,...rest]=g.name.split(" ");
+    const gt=g.us.reduce((a,u)=>a+stats(u).total,0), gm=g.us.reduce((a,u)=>a+stats(u).m,0);
+    return `<div class="gr">
+      <h2><em>${code}</em>${rest.join(" ")}<span class="gp">${Math.round(gm/gt*100)}%</span></h2>
+      <div class="ulist">${g.us.map(u=>{
+        const s=stats(u), cls=s.mp>=100?"done":(s.tp>0?"started":"");
+        return `<button class="ucard ${cls}" data-id="${u.id}">
+          <span class="no">${s.mp>=100?"✓":u.no}</span>
+          <span class="body"><span class="t">${u.title}</span>
+          <span class="m">${u.page}쪽 · 연상 ${u.cards.length} · 직접입력 ${(u.recall||[]).length} · 함정 ${(u.fix||[]).length} · 문제 ${u.quiz.length}</span></span>
+          <span class="ring"><b>${s.mp}%</b>숙달 ${s.m}/${s.total}</span></button>`;
+      }).join("")}</div></div>`;
+  }).join("");
+  box.querySelectorAll(".ucard").forEach(b=>b.onclick=()=>openUnit(b.dataset.id));
+  const T=UNITS.reduce((a,u)=>a+stats(u).total,0),
+        M=UNITS.reduce((a,u)=>a+stats(u).m,0),
+        A=UNITS.reduce((a,u)=>a+stats(u).t,0);
+  document.getElementById("obarM").style.width=(M/T*100)+"%";
+  document.getElementById("obarP").style.width=((A-M)/T*100)+"%";
+  document.getElementById("opct").textContent=`숙달 ${Math.round(M/T*100)}% · 진행 ${Math.round(A/T*100)}%`;
+}
+function goHome(){
+  document.getElementById("study").style.display="none";
+  document.getElementById("home").style.display="block";
+  renderHome(); window.scrollTo({top:0});
+}
+
+/* ═══ 탭 ═══ */
+const TABS=[["story","이야기"],["mnem","연상 암기"],["recall","정확 암기"],["quiz","확인 문제"],["src","사료 서술"],["blank","백지 복습"],["review","복습·기록"]];
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=TABS.map(([id,l],i)=>`<button data-id="${id}"${i===0?' class="on"':''}>${l}${id==="review"?'<span class="badge" id="rbadge">0</span>':''}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.id));
+}
+function go(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  if(id==="review") renderReview();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ═══ 단원 열기 ═══ */
+let cur=null;
+function openUnit(id){
+  cur=UNITS.find(u=>u.id===id); if(!cur) return;
+  document.getElementById("home").style.display="none";
+  document.getElementById("study").style.display="block";
+  document.getElementById("upill").textContent=cur.id;
+  document.getElementById("upage").textContent="교과서 "+cur.page+"쪽";
+  document.getElementById("utitle").textContent=cur.title;
+  buildNav(); renderStory(); renderCards(); renderRecall(); renderFix(); renderQuiz(); renderSrc(); renderBlank();
+  go("story"); prog(); scoreQ(); scoreR(); window.scrollTo({top:0});
+}
+
+/* ═══ 이야기 ═══ */
+function renderStory(){
+  const s=st(cur.id), rail=document.getElementById("rail"); rail.innerHTML="";
+  cur.scenes.forEach((sc,i)=>{
+    const d=document.createElement("div");
+    d.className="scene"+(s.read.includes(i)?" read":"");
+    d.innerHTML=`<div class="knot">${String(i+1).padStart(2,"0")}</div>
+      <div class="yr">${sc.yr}</div><h3>${sc.t}</h3>
+      <div class="story">${sc.html}</div>
+      <button class="done">${s.read.includes(i)?"✓ 이해 완료":"이 장면 이해했어요"}</button>`;
+    d.querySelector(".done").onclick=()=>{
+      if(!s.read.includes(i)){s.read.push(i);d.classList.add("read");d.querySelector(".done").textContent="✓ 이해 완료";}
+      else{s.read=s.read.filter(x=>x!==i);d.classList.remove("read");d.querySelector(".done").textContent="이 장면 이해했어요";}
+      save();
+    };
+    rail.appendChild(d);
+  });
+}
+const pop=document.getElementById("pop");
+document.addEventListener("click",e=>{
+  const k=e.target.closest(".k");
+  if(k){pop.querySelector(".t").textContent=k.dataset.t;pop.querySelector(".d").textContent=k.dataset.d;pop.classList.add("on");}
+  else if(!e.target.closest("#pop")) pop.classList.remove("on");
+});
+function closePop(){pop.classList.remove("on");}
+
+/* ═══ 연상 카드 ═══ */
+function renderCards(){
+  const box=document.getElementById("cards"); box.innerHTML="";
+  cur.cards.forEach((c,i)=>{
+    const key="c"+i;
+    const d=document.createElement("div"); d.className="card";
+    d.innerHTML=`<div class="inner">
+      <div class="face front"><div class="tag">${c.tag}</div><div class="hook">${c.hook}</div>
+        <div class="why">${c.why}</div><div class="tap">떠올린 뒤 누르기</div></div>
+      <div class="face back"><div class="t">${c.t}</div><ul>${c.li.map(x=>`<li>${x}</li>`).join("")}</ul>
+        <div class="mark"><button class="ok">떠올렸다</button><button class="no">못 떠올렸다</button></div>
+        <div class="mstr"></div></div></div>`;
+    const lab=d.querySelector(".mstr");
+    const paint=()=>{
+      lab.innerHTML=mstrLabel(cur.id,key);
+      d.classList.toggle("todayed", doneToday(cur.id,key));
+    };
+    d.onclick=e=>{ if(!e.target.closest(".mark")) d.classList.toggle("flip"); };
+    d.querySelector(".ok").onclick=()=>{ mark(cur.id,key,true,true); paint(); prog(); };
+    d.querySelector(".no").onclick=()=>{ mark(cur.id,key,false,true); paint(); prog(); };
+    paint(); box.appendChild(d);
+  });
+}
+
+/* ═══ 직접 입력 ═══ */
+function renderRecall(){
+  const box=document.getElementById("recall"); box.innerHTML="";
+  (cur.recall||[]).forEach((r,i)=>{
+    const key="r"+i, done=doneToday(cur.id,key), last=lastLog(cur.id,key);
+    const d=document.createElement("div"); d.className="q";
+    d.innerHTML=`<div class="num"><span>R${String(i+1).padStart(2,"0")}</span><span class="mstr">${mstrLabel(cur.id,key)}</span></div>
+      ${pastBadge(cur.id,key)}
+      <div class="body">${r.q}</div>
+      <div class="inbox"><input type="text" placeholder="답을 직접 쓰세요" autocomplete="off" spellcheck="false"><button class="go">채점</button></div>
+      ${r.hint?`<button class="hintbtn">힌트 보기</button><div class="hinttxt">${r.hint}</div>`:""}
+      <div class="verdict"></div>
+      <div class="exp">${r.e}</div>
+      <button class="again">다시 풀기</button>`;
+    const inp=d.querySelector("input"), vd=d.querySelector(".verdict"), ex=d.querySelector(".exp"),
+          lab=d.querySelector(".mstr"), ag=d.querySelector(".again");
+    const show=(v,ans)=>{
+      inp.value=ans; inp.disabled=true;
+      inp.className=""; inp.classList.add(v==="right"?"right":v==="part"?"part":"wrong");
+      vd.className="verdict on "+(v==="right"?"v-right":v==="part"?"v-part":"v-wrong");
+      vd.innerHTML = v==="right" ? "정답입니다."
+        : (v==="part"?`거의 맞았습니다. 정확한 답 <span class="ans">${r.a[0]}</span>`
+                     :`아쉽습니다. 정답 <span class="ans">${r.a[0]}</span>`);
+      ex.classList.add("on"); ag.classList.add("on"); d.querySelector(".go").disabled=true;
+    };
+    const grade=()=>{
+      const v=gradeText(inp.value,r);
+      mark(cur.id,key, v==="right", true, {ans:inp.value.trim(), v});
+      show(v, inp.value.trim());
+      lab.innerHTML=mstrLabel(cur.id,key); prog(); scoreR();
+    };
+    d.querySelector(".go").onclick=grade;
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter") grade(); });
+    const hb=d.querySelector(".hintbtn"); if(hb) hb.onclick=()=>d.querySelector(".hinttxt").classList.toggle("on");
+    ag.onclick=()=>{ inp.disabled=false; inp.value=""; inp.className=""; vd.className="verdict";
+      ex.classList.remove("on"); ag.classList.remove("on"); d.querySelector(".go").disabled=false; inp.focus(); };
+    if(done && last) show(last.v||(last.ok?"right":"wrong"), last.ans||"");
+    box.appendChild(d);
+  });
+}
+function scoreR(){
+  const ks=(cur.recall||[]).map((x,i)=>"r"+i).concat((cur.fix||[]).map((x,i)=>"f"+i));
+  document.getElementById("rsc").textContent=`${ks.filter(k=>mastered(cur.id,k)).length} / ${ks.length}`;
+}
+
+/* ═══ 함정 고치기 ═══ */
+function renderFix(){
+  const box=document.getElementById("fixes"); box.innerHTML="";
+  (cur.fix||[]).forEach((f,i)=>{
+    const key="f"+i, done=doneToday(cur.id,key), last=lastLog(cur.id,key);
+    let idx=0;
+    const html=f.s.replace(/⟦([^⟧]+)⟧/g,(m,w)=>`<span class="tok" data-j="${idx++}">${w}</span>`);
+    const d=document.createElement("div"); d.className="q";
+    d.innerHTML=`<div class="num"><span>F${String(i+1).padStart(2,"0")}</span><span class="mstr">${mstrLabel(cur.id,key)}</span></div>
+      ${pastBadge(cur.id,key)}
+      <div class="fixq">틀린 곳을 하나 골라 누르세요.</div>
+      <div class="fixs">${html}</div>
+      <div class="step2"><div class="fixq">바르게 고쳐 쓰세요.</div>
+        <div class="inbox"><input type="text" placeholder="바른 표현" autocomplete="off" spellcheck="false"><button class="go">채점</button></div></div>
+      <div class="verdict"></div>
+      <div class="exp">${f.e}</div>
+      <button class="again">다시 풀기</button>`;
+    const lab=d.querySelector(".mstr"), s2=d.querySelector(".step2"), ex=d.querySelector(".exp"),
+          vd=d.querySelector(".verdict"), ag=d.querySelector(".again"), inp=s2.querySelector("input");
+    let picked=false;
+    const finish=(ok,txt)=>{
+      vd.className="verdict on "+(ok?"v-right":"v-wrong"); vd.innerHTML=txt;
+      ex.classList.add("on"); ag.classList.add("on"); inp.disabled=true; s2.querySelector(".go").disabled=true;
+      lab.innerHTML=mstrLabel(cur.id,key); prog(); scoreR();
+    };
+    const lockToks=(pick)=>{
+      picked=true;
+      d.querySelectorAll(".tok").forEach(x=>x.classList.add("dead"));
+      const rightTok=d.querySelector(`.tok[data-j="${f.a}"]`);
+      rightTok.classList.remove("dead"); rightTok.classList.add("iscorrect");
+      if(pick!=null && pick!==f.a){
+        const p=d.querySelector(`.tok[data-j="${pick}"]`);
+        p.classList.remove("dead"); p.classList.add("picked");
+      }
+    };
+    d.querySelectorAll(".tok").forEach(t=>{
+      t.onclick=()=>{
+        if(picked) return;
+        const j=+t.dataset.j;
+        lockToks(j);
+        if(j===f.a){ s2.classList.add("on"); inp.focus(); }
+        else{
+          mark(cur.id,key,false,true,{pickTxt:t.textContent, ans:""});
+          finish(false,`틀린 곳은 다른 부분이었습니다. 바른 표현 <span class="ans">${f.right[0]}</span>`);
+        }
+      };
+    });
+    const grade=()=>{
+      const v=gradeText(inp.value,{a:f.right}), ok=(v!=="wrong");
+      inp.className=""; inp.classList.add(ok?"right":"wrong");
+      mark(cur.id,key,ok,true,{ans:inp.value.trim(), pick:f.a});
+      finish(ok, ok?"정확합니다.":`아쉽습니다. 바른 표현 <span class="ans">${f.right[0]}</span>`);
+    };
+    s2.querySelector(".go").onclick=grade;
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter") grade(); });
+    ag.onclick=()=>{
+      picked=false; d.querySelectorAll(".tok").forEach(x=>{x.className="tok";});
+      s2.classList.remove("on"); inp.value=""; inp.disabled=false; inp.className="";
+      s2.querySelector(".go").disabled=false; vd.className="verdict";
+      ex.classList.remove("on"); ag.classList.remove("on");
+    };
+    if(done && last){
+      lockToks(last.pick!=null?last.pick:(last.pickTxt?null:f.a));
+      if(last.ans){ s2.classList.add("on"); inp.value=last.ans; inp.disabled=true; inp.className=last.ok?"right":"wrong"; }
+      finish(!!last.ok, last.ok?"정확합니다.":`바른 표현 <span class="ans">${f.right[0]}</span>`);
+    }
+    box.appendChild(d);
+  });
+}
+
+/* ═══ 확인 문제 (확신도) ═══ */
+function renderQuiz(){
+  const box=document.getElementById("quiz"); box.innerHTML="";
+  cur.quiz.forEach((q,i)=>{
+    const key="q"+i, done=doneToday(cur.id,key), last=lastLog(cur.id,key);
+    const opts=q.type==="ox"?["○ 맞다","✕ 아니다"]:q.o;
+    const d=document.createElement("div"); d.className="q";
+    d.innerHTML=`<div class="num"><span>Q${String(i+1).padStart(2,"0")}</span><span class="mstr">${mstrLabel(cur.id,key)}</span></div>
+      ${pastBadge(cur.id,key)}
+      <div class="body">${q.q}</div>
+      <div class="conf"><span class="l">확신도</span><button data-c="sure">확실해요</button><button data-c="maybe">애매해요</button></div>
+      <div class="opts locked ${q.type==="ox"?"ox":""}">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${q.type==="ox"?o:(j+1)+". "+o}</button>`).join("")}</div>
+      <div class="exp">${q.e}<span class="trap">함정 주의 · ${q.trap}</span></div>
+      <button class="again">다시 풀기</button>`;
+    const lab=d.querySelector(".mstr"), optbox=d.querySelector(".opts"), ex=d.querySelector(".exp"),
+          ag=d.querySelector(".again"), confBtns=d.querySelectorAll(".conf button");
+    let conf=null, extra=null;
+    const lock=(pick,cf)=>{
+      d.querySelectorAll(".opt").forEach((x,xi)=>{x.disabled=true; if(xi===q.a)x.classList.add("right");});
+      if(pick!=null && pick!==q.a) d.querySelectorAll(".opt")[pick].classList.add("wrong");
+      confBtns.forEach(x=>{x.disabled=true; x.classList.toggle("on", x.dataset.c===cf);});
+      optbox.classList.remove("locked");
+      ex.classList.add("on"); ag.classList.add("on");
+      if(pick===q.a && cf==="maybe"){
+        if(!extra){ extra=document.createElement("span"); extra.className="trap"; ex.appendChild(extra); }
+        extra.textContent="맞혔지만 ‘애매’로 표시했습니다. 확실해질 때까지 복습 대기에 남깁니다.";
+      }
+    };
+    confBtns.forEach(b=>{ b.onclick=()=>{ conf=b.dataset.c; confBtns.forEach(x=>x.classList.toggle("on",x===b)); optbox.classList.remove("locked"); }; });
+    d.querySelectorAll(".opt").forEach(b=>{
+      b.onclick=()=>{
+        const j=+b.dataset.j, ok=(j===q.a);
+        mark(cur.id,key,ok, !(ok&&conf==="maybe"), {pick:j, pickTxt:opts[j], conf});
+        lock(j,conf); lab.innerHTML=mstrLabel(cur.id,key); prog(); scoreQ();
+      };
+    });
+    ag.onclick=()=>{
+      conf=null;
+      d.querySelectorAll(".opt").forEach(x=>{x.disabled=false;x.classList.remove("right","wrong");});
+      confBtns.forEach(x=>{x.disabled=false;x.classList.remove("on");});
+      optbox.classList.add("locked"); ex.classList.remove("on"); ag.classList.remove("on");
+      if(extra){ extra.remove(); extra=null; }
+    };
+    if(done && last) lock(last.pick, last.conf);
+    box.appendChild(d);
+  });
+}
+function scoreQ(){
+  const ks=cur.quiz.map((x,i)=>"q"+i);
+  document.getElementById("sc").textContent=`${ks.filter(k=>mastered(cur.id,k)).length} / ${ks.length}`;
+}
+
+/* ═══ 사료 + 루브릭 ═══ */
+function renderSrc(){
+  const s=st(cur.id), box=document.getElementById("srcs"); box.innerHTML="";
+  (cur.sources||[]).forEach((x,i)=>{
+    const rb=(cur.rubric&&cur.rubric[i])||[];
+    const d=document.createElement("div"); d.className="src";
+    d.innerHTML=`<h4>${x.h}</h4><div class="from">${x.from}</div>
+      <div class="art">${x.art.map(a=>`<div>${a}</div>`).join("")}</div>
+      <div class="ask">${x.ask}</div>
+      <textarea placeholder="여기에 답안을 직접 써 보세요."></textarea>
+      <div><button class="rbtn">다 썼어요 · 채점하기</button></div>
+      <div class="rub"><div class="rt">채점 항목</div><div class="rs">내가 쓴 답안에 들어 있는 항목에 체크하세요.</div>
+        ${rb.map((t,j)=>`<label><input type="checkbox" data-j="${j}"><span>${t}</span></label>`).join("")}
+        <div class="rscore"></div>
+        <div><button class="rbtn ghost" style="margin-top:12px">모범 답안 보기</button></div></div>
+      <div class="ans">${x.ans}</div>`;
+    const ta=d.querySelector("textarea"), rub=d.querySelector(".rub"), ans=d.querySelector(".ans"), rs=d.querySelector(".rscore");
+    ta.value=s.rub["t"+i]||"";
+    ta.oninput=()=>{ s.rub["t"+i]=ta.value; save(); };
+    const upd=()=>{
+      const on=[...d.querySelectorAll(".rub input")].map(c=>c.checked);
+      s.rub["c"+i]=on; s.rub["d"+i]=today(); save();
+      const n=on.filter(Boolean).length, tot=rb.length;
+      rs.innerHTML= tot? `${n} / ${tot} 항목 — `+(n===tot?"완벽합니다. 서술형 만점 답안입니다.":n>=Math.ceil(tot*0.7)?"거의 다 왔습니다. 빠뜨린 항목만 보완하세요.":"핵심 요소가 빠졌습니다. 모범 답안과 비교해 보세요.")
+        + (s.rub["d"+i]&&s.rub["d"+i]!==today()?` <span class="ago">${dayLabel(s.rub["d"+i])} 기록</span>`:"") : "";
+    };
+    (s.rub["c"+i]||[]).forEach((v,j)=>{const c=d.querySelector(`.rub input[data-j="${j}"]`); if(c)c.checked=v;});
+    d.querySelectorAll(".rub input").forEach(c=>c.onchange=upd);
+    d.querySelectorAll(".rbtn")[0].onclick=e=>{ rub.classList.add("on"); e.target.style.display="none"; upd(); };
+    d.querySelectorAll(".rbtn")[1].onclick=e=>{ ans.classList.toggle("on"); e.target.textContent=ans.classList.contains("on")?"모범 답안 숨기기":"모범 답안 보기"; };
+    if(s.rub["c"+i]){ rub.classList.add("on"); d.querySelectorAll(".rbtn")[0].style.display="none"; upd(); }
+    box.appendChild(d);
+  });
+}
+
+/* ═══ 백지 복습 ═══ */
+function renderBlank(){
+  const s=st(cur.id), ta=document.getElementById("ta"), chips=document.getElementById("chips");
+  chips.innerHTML=cur.keywords.map(k=>`<span class="chip" data-k="${k}">${k}</span>`).join("");
+  ta.value=s.blank||"";
+  ta.oninput=()=>{
+    s.blank=ta.value; save();
+    const t=ta.value.replace(/\s/g,""); let n=0;
+    chips.querySelectorAll(".chip").forEach(c=>{const on=t.includes(c.dataset.k.replace(/\s/g,""));c.classList.toggle("hit",on);if(on)n++;});
+    const tot=cur.keywords.length;
+    document.getElementById("bhint").textContent=n===0?"":
+      `핵심어 ${n} / ${tot} 개.`+(n>=tot*0.8?" 이 정도면 서술형도 충분합니다.":n>=tot*0.45?" 남은 회색 칩을 보고 무엇을 빠뜨렸는지 확인해 보세요.":" 이야기 탭의 장면 순서를 떠올리며 이어 써 보세요.");
+  };
+  ta.dispatchEvent(new Event("input"));
+}
+
+/* ═══ 복습 · 기록 ═══ */
+function renderReview(){
+  const box=document.getElementById("revlist");
+  const p=pending(cur);
+
+  /* 날짜별 기록 집계 */
+  const byDay={};
+  keysOf(cur).forEach(k=>{
+    logOf(cur.id,k).forEach(l=>{
+      (byDay[l.t]=byDay[l.t]||{ok:0,no:0,items:[]});
+      byDay[l.t][l.ok?"ok":"no"]++;
+      if(!l.ok) byDay[l.t].items.push({k, ...itemInfo(cur,k), ans:l.ans, pickTxt:l.pickTxt});
+    });
+  });
+  const days=Object.keys(byDay).sort().reverse();
+
+  let h="";
+  h += p.length
+    ? `<p class="lead">지금 <b>${p.length}개</b>가 숙달 전입니다. 오늘 한 번, 그리고 <b>다른 날</b> 한 번 더 맞히면 넘어갑니다.</p>`
+      + p.map(x=>`<div class="rev"><div class="lab">${x.lab}${x.l?` · ${dayLabel(x.l.t)} ${x.l.ok?"정답":"오답"}`:""}</div>
+        <div class="txt">${x.txt}</div>
+        ${x.l&&!x.l.ok&&(x.l.ans||x.l.pickTxt)?`<div class="mine">내가 쓴 답 <b>${esc(x.l.ans||x.l.pickTxt)}</b></div>`:""}
+        <div class="fix">${x.fix}</div></div>`).join("")
+    : `<div class="empty"><div class="big">복습 대기가 비었습니다</div>아직 숙달되지 않은 항목이 여기에 모입니다.</div>`;
+
+  h += `<h3 style="font-size:16px;margin:34px 0 6px">학습 기록</h3>`;
+  if(!days.length){
+    h += `<p class="lead">아직 기록이 없습니다. 문항을 풀면 날짜별로 쌓입니다.</p>`;
+  } else {
+    h += days.map(dd=>{
+      const g=byDay[dd], tot=g.ok+g.no;
+      return `<div class="dayblk">
+        <div class="dayhd"><b>${dayLabel(dd)}</b> <span>${dd}</span>
+          <span class="dstat">${tot}문항 · 정답 ${g.ok} · 오답 ${g.no} · 정답률 ${Math.round(g.ok/tot*100)}%</span></div>
+        ${g.items.length? g.items.map(x=>`<div class="wrongrow"><span class="wl">${x.lab}</span>
+            <span class="wq">${x.q}</span>
+            ${(x.ans||x.pickTxt)?`<span class="wm">내 답 ${esc(x.ans||x.pickTxt)}</span>`:""}
+            <span class="wa">${x.a}</span></div>`).join("")
+          : `<div class="allok">이날 틀린 문항이 없습니다.</div>`}
+      </div>`;
+    }).join("");
+  }
+  box.innerHTML=h;
+}
+
+/* ═══ 진도 ═══ */
+function prog(){
+  if(!cur) return;
+  const s=stats(cur);
+  document.getElementById("pbarM").style.width=s.mp+"%";
+  document.getElementById("pbarP").style.width=(s.tp-s.mp)+"%";
+  const b=document.getElementById("rbadge"); if(b) b.textContent=pending(cur).length;
+}
+
+/* ═══ 백업 / 복원 ═══ */
+function openBackup(){
+  const dlg=document.getElementById("backup");
+  document.getElementById("bkText").value=JSON.stringify(S);
+  dlg.classList.add("on");
+}
+function closeBackup(){ document.getElementById("backup").classList.remove("on"); }
+function copyBackup(){
+  const t=document.getElementById("bkText"); t.select();
+  try{ document.execCommand("copy"); document.getElementById("bkMsg").textContent="복사했습니다. 메모장이나 메모 앱에 붙여 두세요."; }
+  catch(e){ document.getElementById("bkMsg").textContent="길게 눌러 직접 복사해 주세요."; }
+}
+function restoreBackup(){
+  try{
+    const o=JSON.parse(document.getElementById("bkText").value);
+    if(!o||!o.u) throw 0;
+    S=o; saveNow();
+    document.getElementById("bkMsg").textContent="복원했습니다.";
+    if(cur) openUnit(cur.id); else renderHome();
+  }catch(e){ document.getElementById("bkMsg").textContent="붙여 넣은 내용을 읽을 수 없습니다. 백업 코드 전체를 넣었는지 확인해 주세요."; }
+}
+
+/* ═══ 시작 ═══ */
+UNITS.forEach(u=>{ const e=EXTRA[u.id]; if(e){ u.recall=e.recall; u.fix=e.fix; u.rubric=e.rubric; } });
+(async()=>{
+  const sv=await loadAll();
+  if(sv && sv.u) S=sv;
+  else if(sv && !sv.u) S={_v:3,_t:0,u:sv};   /* 옛 형식 이관 */
+  renderHome();
+  flagSaved(canLS||canWS);
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) saveNow(); });
+  window.addEventListener("pagehide", saveNow);
+  window.addEventListener("beforeunload", ()=>{ try{ if(canLS) localStorage.setItem(KEY, JSON.stringify(Object.assign(S,{_t:Date.now()}))); }catch(e){} });
+})();
+</script>
+</body>
+</html>
